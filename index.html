@@ -316,6 +316,7 @@ main{max-width:none;padding:18px 0 80px}
     <select id="voiceSel" aria-label="Stimme wählen"></select>
     <label class="rate">Tempo <input type="range" id="voiceRate" min="0.8" max="1.1" step="0.05" value="0.95"></label>
     <button class="bbtn" id="voiceTest">▶ Stimme testen</button>
+    <small id="voiceCount" style="color:var(--red)"></small>
     <small>Am natürlichsten klingen die „Premium“- bzw. „Erweitert“-Stimmen. Auf dem iPad lädst du sie unter <b>Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch</b> (z. B. „Anna (Premium)“) und lädst danach das eBook neu. Wo eine Lehrkraft die Texte eingesprochen hat, hörst du automatisch ihre Stimme.</small>
     <h3 style="margin:10px 0 0">🎙 Einsprech-Modus (Lehrkraft)</h3>
     <button class="bbtn" id="recModeBtn">🎙 Einsprech-Modus einschalten</button>
@@ -711,7 +712,8 @@ function rankVoice(v){const n=v.name.toLowerCase();let s=0;
   if(/eloquence|grandma|grandpa|oma|opa|flo\b|reed|rocko|sandy|shelley|eddy|albert|bad news|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|bahh|fred|junior|kathy|ralph/.test(n))s-=100;return s}
 function loadVoices(){try{VOICES=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('de')).sort((a,b)=>rankVoice(b)-rankVoice(a))}catch(e){VOICES=[]}
   const sel=$('#voiceSel');if(!sel)return;sel.innerHTML=VOICES.length?VOICES.map(v=>`<option value="${v.voiceURI.replace(/"/g,'&quot;')}">${v.name.replace(/</g,'')}${rankVoice(v)>=40?' ★':''}</option>`).join(''):'<option>Keine deutsche Stimme gefunden</option>';
-  if(voicePref&&VOICES.some(v=>v.voiceURI===voicePref))sel.value=voicePref}
+  if(voicePref&&VOICES.some(v=>v.voiceURI===voicePref))sel.value=voicePref;
+  const vc=$('#voiceCount');if(vc)vc.textContent=VOICES.length<2?`Auf diesem Gerät ist ${VOICES.length?'nur eine deutsche Stimme':'keine deutsche Stimme'} installiert. Weitere Stimmen (z. B. Helena, Martin, Petra, Markus oder Anna in Premium-Qualität) lädst du kostenlos in den iPad-Einstellungen (siehe unten); danach Safari bzw. das eBook neu öffnen.`:`${VOICES.length} deutsche Stimmen gefunden – ★ = besonders natürlich.`}
 try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
 get('voicePref').then(v=>{voicePref=v||null;loadVoices()});get('voiceRate').then(v=>{if(v){rate=+v;$('#voiceRate').value=v}});
 setTimeout(loadVoices,400);setTimeout(loadVoices,1500);
