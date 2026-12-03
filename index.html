@@ -203,7 +203,10 @@ ol.steps li{margin:6px 0}
 .score{font-weight:600;margin-top:10px;color:var(--blue)}
 .check,.reset,.show,.step{background:var(--blue);border-color:var(--blue);color:#fff;margin-top:10px;margin-right:6px}
 .show,.step,.reset{background:#fff;color:var(--blue)}
-.mcols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:12px 84px;position:relative}
+.mcols>svg.mlines{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.ml.done,.mr.done{background:#fff;border-width:2px;color:var(--ink)}
+.ml.done{border-color:var(--pc)}.mr.done{border-color:var(--pc)}
 .mleft,.mright{display:flex;flex-direction:column;gap:8px}
 .ml.sel{background:#fff6d6;border-color:#e0b400}
 select{font:inherit;font-size:16px;padding:4px 8px;border-radius:8px;border:1.5px solid #cbd6e2;background:#fff;margin:2px 0;max-width:100%}
@@ -253,7 +256,7 @@ audio{max-width:100%}
 .toast.show{opacity:.94}
 input[type=file].hid{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .foot{text-align:center;color:var(--muted);font-size:13px;padding:10px}
-@media (max-width:620px){.exp-cols,.mcols{grid-template-columns:1fr}.task,.merke,.safe,.ex,.audio,.self{flex-direction:column;gap:6px}.helpfig{display:none}.nrow{grid-template-columns:1fr 24px}.nrow code{grid-column:1/-1}}
+@media (max-width:620px){.exp-cols{grid-template-columns:1fr}.task,.merke,.safe,.ex,.audio,.self{flex-direction:column;gap:6px}.helpfig{display:none}.nrow{grid-template-columns:1fr 24px}.nrow code{grid-column:1/-1}}
 
 /* ---------- A4-Seiten ---------- */
 :root{--z:1}
@@ -871,14 +874,27 @@ $$('.quiz').forEach(qz=>{const id=qz.dataset.id;let pts=0,ans=0;const qs=$$('.q'
   $('.reset',qz).onclick=()=>{pts=ans=0;qs.forEach(q=>{delete q.dataset.a;$$('.opt',q).forEach(o=>o.classList.remove('right','wrong'));$('.q-ex',q).hidden=true});$('.score',qz).textContent=''};
   get(id).then(v=>{if(v!=null)$('.score',qz).textContent=`Letztes Ergebnis: ${v} von ${qs.length}`});
 });
-// Zuordnen
-$$('.match').forEach(m=>{const sol=JSON.parse(m.dataset.sol);let sel=null,ok=0;const L=$$('.ml',m),R=$$('.mr',m);
+// Zuordnen – mit Verbindungslinien, die stehen bleiben
+const PCOL=['#1F5FBF','#2F9E44','#E07B00','#8E44AD','#C2185B','#00897B','#6D4C41','#5C6BC0'];
+$$('.match').forEach(m=>{const sol=JSON.parse(m.dataset.sol),id=m.dataset.id,cols=$('.mcols',m);let sel=null,pairs={};const L=$$('.ml',m),R=$$('.mr',m);
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','mlines');cols.prepend(svg);
+  function pos(el){let x=0,y=0,e=el;while(e&&e!==cols){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return{x,y,w:el.offsetWidth,h:el.offsetHeight}}
+  function draw(){let s='';Object.entries(pairs).forEach(([lk,rk],n)=>{const l=L[+lk],r=R.find(x=>x.dataset.k===String(rk));if(!l||!r)return;
+      const c=PCOL[n%PCOL.length],a=pos(l),b=pos(r),x1=a.x+a.w,y1=a.y+a.h/2,x2=b.x,y2=b.y+b.h/2;
+      l.style.setProperty('--pc',c);r.style.setProperty('--pc',c);
+      s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="3" stroke-linecap="round"/><circle cx="${x1}" cy="${y1}" r="5" fill="${c}"/><circle cx="${x2}" cy="${y2}" r="5" fill="${c}"/>`});
+    svg.innerHTML=s}
+  function apply(){L.forEach(l=>l.classList.toggle('done',l.dataset.k in pairs));R.forEach(r=>r.classList.toggle('done',Object.values(pairs).map(String).includes(r.dataset.k)));draw();
+    const n=Object.keys(pairs).length;$('.score',m).textContent=n===L.length?'Alles richtig zugeordnet! 🎉':(n?`${n} von ${L.length} zugeordnet`:'')}
+  get(id+':pairs').then(v=>{if(v){pairs=v;apply();if(Object.keys(pairs).length===L.length)solved(id)}});
+  new ResizeObserver(()=>draw()).observe(cols);
   L.forEach(l=>l.onclick=()=>{if(l.classList.contains('done'))return;L.forEach(x=>x.classList.remove('sel'));l.classList.add('sel');sel=l});
   R.forEach(r=>r.onclick=()=>{if(!sel||r.classList.contains('done'))return;
-    if(r.dataset.v===sol[+sel.dataset.k]){sel.classList.remove('sel');sel.classList.add('done');r.classList.add('done');sel.textContent+='  →  '+r.dataset.v;sel=null;ok++;
-      if(ok===L.length){$('.score',m).textContent='Alles richtig zugeordnet! 🎉';solved(m.dataset.id)}}
+    if(r.dataset.v===sol[+sel.dataset.k]){sel.classList.remove('sel');pairs[sel.dataset.k]=r.dataset.k;sel=null;apply();put(id+':pairs',pairs);
+      if(Object.keys(pairs).length===L.length)solved(id)}
     else{r.classList.add('wrong');setTimeout(()=>r.classList.remove('wrong'),500)}});
-  $('.reset',m).onclick=()=>{ok=0;sel=null;L.forEach((l,i)=>{l.classList.remove('done','sel');l.textContent=l.textContent.split('  →  ')[0]});R.forEach(r=>r.classList.remove('done'));$('.score',m).textContent=''};
+  $('.reset',m).onclick=()=>{pairs={};sel=null;L.forEach(l=>l.classList.remove('sel'));apply();put(id+':pairs',pairs)};
+  m._redraw=draw;
 });
 // Lückentext
 $$('.cloze').forEach(c=>{const ss=$$('select',c),id=c.dataset.id;
@@ -978,7 +994,7 @@ function number(){$$('.pg').forEach((p,i)=>{const n=$('.pno',p);if(n)n.textConte
 const allBlocks=()=>flows.flatMap(f=>f._blocks||[...f.children]);
 function paginate(list){
   let anc=null;for(const b of allBlocks()){const r=b.getBoundingClientRect();if(r.bottom>70){anc=[b,r.top];break}}
-  list.forEach(flow);number();
+  list.forEach(flow);number();$$('.match').forEach(x=>x._redraw&&x._redraw());
   if(anc&&scrollY>10){const r=anc[0].getBoundingClientRect();scrollBy(0,r.top-anc[1])}
   recordHeights();
 }
