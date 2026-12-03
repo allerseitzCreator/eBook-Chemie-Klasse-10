@@ -284,6 +284,25 @@ main{max-width:none;padding:18px 0 80px}
 .merke:not(.locked) .lockhint{display:none}
 .merke.just-opened{animation:glow 1.6s ease}
 @keyframes glow{0%{box-shadow:0 0 0 0 rgba(118,194,241,.9)}100%{box-shadow:0 0 0 14px rgba(118,194,241,0)}}
+/* Video-Fenster */
+.vidcard{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:1.5px solid #f0caca;background:linear-gradient(135deg,#fff 0%,#FFF4F2 100%);border-radius:14px;padding:14px 16px;margin:16px 0}
+.vidcard:active{transform:scale(.99)}
+.vc-body{flex:1;display:flex;flex-direction:column}
+.vidcard .lc-kicker{color:var(--red)}
+.vc-play{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--red);color:#fff;font-size:22px;padding-left:4px;box-shadow:0 6px 16px rgba(157,35,35,.35)}
+.vmodal{position:fixed;inset:0;z-index:110;display:none;align-items:center;justify-content:center;background:rgba(10,15,25,.72);padding:16px}
+.vmodal.open{display:flex}
+.vwin{background:#fff;border-radius:18px;width:min(860px,100%);max-height:100%;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.vwin-head{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #eee}
+.vwin-head h3{margin:0;flex:1;font-size:18px;color:var(--red)}
+.vwin-close{border:none;background:#f1f3f6;border-radius:50%;width:40px;height:40px;font-size:20px}
+.vframe{position:relative;aspect-ratio:16/9;background:#000}
+.vframe iframe,.vframe video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vfallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;text-align:center;padding:20px}
+.vfallback a{background:var(--red);color:#fff;text-decoration:none;border-radius:22px;padding:10px 18px;font-weight:600}
+.vwin-info{padding:12px 18px 16px;font-size:15px}
+.vwin-credit{font-size:12px;color:var(--muted);margin-top:8px}
 /* Nomenklatur-Regeln */
 .nomleg{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px;margin:12px 0;padding:8px 12px;background:#F7F8FA;border-radius:10px}
 .nomleg span{display:inline-flex;align-items:center;gap:6px}.nomleg i{width:14px;height:14px;border-radius:4px;display:inline-block}
@@ -306,7 +325,7 @@ table.mini th{background:#1F5FBF}
 @page{size:A4;margin:0}
 @media print{
   body{background:#fff}
-  .bar,.drawer,.scrim,.modal,.write-tools,.hint-row,.check,.show,.reset,.step,.speak,.recbtn,.redo,.toast,.lc-go,.rec,.audio-del,.mv,.foot{display:none!important}
+  .bar,.drawer,.scrim,.modal,.vmodal,.vc-play,.write-tools,.hint-row,.check,.show,.reset,.step,.speak,.recbtn,.redo,.toast,.lc-go,.rec,.audio-del,.mv,.foot{display:none!important}
   main{padding:0}
   .pg{zoom:1!important;box-shadow:none;margin:0;border-radius:0;break-after:page;width:210mm;height:297mm}
   .pg.grow{height:auto}
@@ -383,6 +402,7 @@ table.mini th{background:#1F5FBF}
 <a class="linkcard" href="https://allerseitzcreator.github.io/Organisch-oder-Anorganisch/" target="_blank" rel="noopener"><img class="ic" data-ic="link" alt=""><span class="lc-body"><span class="lc-kicker">Interaktive Anwendung <span class="by">· Markus Seitz</span></span><span class="lc-title">Organisch oder nicht? Alltagsprodukte sortieren</span><span class="lc-desc">Ziehe Alltagsprodukte in das Feld „Organische Stoffe“ und begründe deine Einteilung.</span></span><span class="lc-go">Öffnen ↗</span></a>
 <div class="task"><img class="ic big" data-ic="write" alt=""><div class="task-body"><div class="task-title">Arbeitsauftrag<button class="speak" data-say="Sortiere die Alltagsprodukte in der Anwendung oben. Formuliere, woran du einen organischen Stoff erkannt hast." aria-label="Vorlesen">🔊</button></div><ol><li>Sortiere die Alltagsprodukte in der Anwendung oben.</li><li>Formuliere, woran du einen organischen Stoff erkannt hast.</li></ol></div></div>
 <div class="write" data-id="w1" style="--lines:3"><div class="write-top"><span class="write-label">Mein Kriterium für „organisch“:</span><span class="write-tools"><button class="wt-key on" title="Tippen">⌨︎</button><button class="wt-pen" title="Stift">✎</button><button class="wt-undo" title="Letzten Strich löschen">↶</button></span></div><div class="write-area"><textarea aria-label="Mein Kriterium für „organisch“:"></textarea><canvas></canvas></div></div>
+<button class="vidcard" data-video="{&quot;yt&quot;: &quot;nqDHwd9rG0s&quot;, &quot;local&quot;: &quot;media/zuckerverkohlung.mp4&quot;, &quot;title&quot;: &quot;Video: Zucker verkohlt mit konzentrierter Schwefelsäure&quot;, &quot;info&quot;: &quot;Konzentrierte Schwefelsäure entzieht dem Zucker die Elemente des Wassers. Zurück bleibt eine schwarze, poröse Masse aus &lt;b&gt;Kohlenstoff&lt;/b&gt; – der Wasserdampf bläht sie auf. Zucker ist also eine &lt;b&gt;Kohlenstoffverbindung&lt;/b&gt;: C₁₂H₂₂O₁₁ → 12 C + 11 H₂O.&lt;br&gt;⚠️ Nur als Lehrerversuch unter dem Abzug: Konzentrierte Schwefelsäure ist stark ätzend, es entstehen ätzende Dämpfe.&quot;, &quot;credit&quot;: &quot;Video: „Sugar Snake: Sulfuric Acid and Sugar“, ThirstForScience (YouTube)&quot;}"><img class="ic big" data-ic="film" alt=""><span class="vc-body"><span class="lc-kicker">Video</span><span class="lc-title">Video: Zucker verkohlt mit konzentrierter Schwefelsäure</span><span class="lc-desc">Tippe auf das Bild, um das Video zu öffnen. Beobachte genau: Was bleibt vom weißen Zucker übrig?</span></span><span class="vc-play" aria-hidden="true">▶</span></button>
 <aside class="merke lockable locked" data-id="mk2" data-after="w1"><img class="ic big" data-ic="brain" alt=""><div class="mk-body"><div class="box-title">Merke <span class="lockhint">🔒 Bearbeite zuerst die Aufgabe oben – dann öffnet sich der Merksatz.</span></div><div class="mk-text"><p>Die <b>organische Chemie</b> ist die Chemie der <b>Kohlenstoffverbindungen</b>. Ausgenommen sind einige einfache Verbindungen wie Kohlenstoffmonooxid, Kohlenstoffdioxid, Kohlensäure und ihre Salze (Carbonate) – sie zählt man zur anorganischen Chemie.</p></div></div></aside>
 <h2 id="k1-s2">1.2 Das Kohlenstoff-Atom – ein Baumeister</h2>
 <p>Ein Kohlenstoff-Atom besitzt <b>vier Valenzelektronen</b>. Nach der Edelgasregel bildet es deshalb <b>vier Elektronenpaarbindungen</b> aus (es ist <i>vierbindig</i>). Kohlenstoff-Atome können sich untereinander zu <b>Ketten</b>, <b>Verzweigungen</b> und <b>Ringen</b> verbinden und <b>Mehrfachbindungen</b> eingehen. Deshalb gibt es mehrere Millionen organische Verbindungen.</p>
@@ -686,6 +706,11 @@ table.mini th{background:#1F5FBF}
   <p id="sheetText"></p>
   <div class="sheet-btns"><button class="pill" id="sheetSpeak">🔊 Vorlesen</button><button class="pill recbtn" id="sheetRec">🎙 Einsprechen</button><button class="pill pri" id="sheetClose">Schließen</button><button class="pill" id="sheetExtra" hidden></button></div>
 </div></div>
+<div class="vmodal" id="vmodal" role="dialog" aria-modal="true"><div class="vwin">
+  <div class="vwin-head"><img data-ic="film" class="ic" alt=""><h3 id="vTitle"></h3><button class="vwin-close" id="vClose" aria-label="Schließen">✕</button></div>
+  <div class="vframe" id="vFrame"></div>
+  <div class="vwin-info"><div id="vInfo"></div><div class="vwin-credit" id="vCredit"></div></div>
+</div></div>
 <div class="toast" id="toast"></div>
 <script>document.querySelectorAll("img[data-ic]").forEach(i=>i.src=ICONS[i.dataset.ic]);</script>
 <input type="file" class="hid" id="fileIn">
@@ -845,6 +870,21 @@ fileIn.addEventListener('change',async()=>{const f=fileIn.files[0];if(!f||!camTa
 $$('.cam').forEach(box=>{$('.cam-ph',box).onclick=()=>pick(box);
   $('.cam-ph small',box).onclick=e=>{e.stopPropagation();camTarget=box;fileIn.value='';fileIn.removeAttribute('capture');fileIn.accept=box.dataset.kind==='video'?'video/*':'image/*';fileIn.click()};
   get(box.dataset.id).then(async b=>{if(b)showMedia(box,b,await get(box.dataset.id+':fit'))})});
+
+/* ---------- Video-Fenster ---------- */
+const vm=$('#vmodal');
+async function openVideo(d){$('#vTitle').textContent=d.title;$('#vInfo').innerHTML=d.info;$('#vCredit').textContent=d.credit;const f=$('#vFrame');f.innerHTML='';
+  let local=false;try{const r=await fetch(d.local,{method:'HEAD'});local=r.ok}catch(e){}
+  const yurl='https://www.youtube.com/watch?v='+d.yt;
+  if(local){f.innerHTML=`<video src="${d.local}" controls playsinline autoplay></video>`;$('#vCredit').textContent='Video der Lehrkraft'}
+  else if(framed&&!/github\.io|localhost/.test(location.host)){f.innerHTML=`<div class="vfallback"><div>Im Claude-Viewer können keine YouTube-Videos eingebettet werden.</div><a href="${yurl}" target="_blank" rel="noopener">▶ Video auf YouTube öffnen</a></div>`}
+  else{f.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${d.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${d.title.replace(/"/g,'')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    <noscript><a href="${yurl}">Video öffnen</a></noscript>`}
+  vm.classList.add('open')}
+function closeVideo(){vm.classList.remove('open');$('#vFrame').innerHTML=''}
+$('#vClose').onclick=closeVideo;vm.addEventListener('click',e=>{if(e.target===vm)closeVideo()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&vm.classList.contains('open'))closeVideo()});
+$$('.vidcard').forEach(c=>c.onclick=()=>openVideo(JSON.parse(c.dataset.video)));
 
 /* ---------- Gestufte Hilfen ---------- */
 const modal=$('#modal');let sayText='';
