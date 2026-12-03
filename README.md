@@ -36,4 +36,4 @@ Die gesamte App steckt in einer einzigen Datei: `index.html` (inklusive Schrift,
 
 ## Videos
 
-Kapitel 1.1 öffnet beim Antippen ein Video-Fenster (Zuckerverkohlung mit konzentrierter Schwefelsäure). Standardmäßig wird ein YouTube-Video im datenschutzfreundlichen Modus (youtube-nocookie.com) erst nach dem Antippen geladen. Liegt im Repository die Datei `media/zuckerverkohlung.mp4`, spielt das eBook stattdessen dieses eigene Video ab.
+Kapitel 1.1 öffnet beim Antippen ein Video-Fenster (Zuckerverkohlung mit konzentrierter Schwefelsäure). Das Video wird als `media/zuckerverkohlung.mp4` in dieses Repository hochgeladen (GitHub: Ordner `media` → *Add file → Upload files*). Solange die Datei fehlt, zeigt das Fenster einen Hinweis, dass das Video folgt.
