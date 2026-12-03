@@ -27,3 +27,9 @@ Interaktives Begleitbuch **„Organische Chemie – Klasse 10“** für das Gymn
 Die gesamte App steckt in einer einzigen Datei: `index.html` (inklusive Schrift, Icons und Grafiken, keine externen Abhängigkeiten).
 
 Über GitHub Pages ist das eBook im Browser erreichbar. Auf dem iPad in Safari öffnen und über **Teilen → Zum Home-Bildschirm** als App ablegen.
+
+## Vorlesen und eingesprochene Audios
+
+- Das eBook liest Arbeitsaufträge und Hilfen mit der besten deutschen Stimme des Geräts vor (Auswahl und Tempo im Menü). Formeln und Abkürzungen werden dabei ausgeschrieben gesprochen.
+- Natürlicher klingen die „Premium“-Stimmen: iPad → Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch.
+- **Eigene Aufnahmen:** Im Menü den *Einsprech-Modus* einschalten, Texte über 🎙 einsprechen, dann *Aufnahmen als ZIP exportieren*. ZIP entpacken und den Inhalt des Ordners `audio` (Audiodateien und `index.json`) hier im Repository in den Ordner `audio/` hochladen. Danach hören alle Schülerinnen und Schüler die eingesprochene Stimme statt der Computerstimme.

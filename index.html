@@ -52,6 +52,10 @@ a{color:var(--blue)}
 .prog{float:right;font-size:13px;color:var(--muted)}
 .drawer .tools{display:grid;gap:8px;margin-top:18px;border-top:1px solid #eee;padding-top:14px}
 .drawer .tools button{text-align:left}
+.voice-tools select{font:inherit;font-size:15px;padding:8px;border-radius:10px;border:1px solid #d5dbe2;background:#fff}
+.voice-tools .rate{display:flex;gap:10px;align-items:center;font-size:15px}.voice-tools .rate input{flex:1}
+.recbtn{border:none;background:#FDE7E7;border-radius:20px;padding:2px 9px;font-size:14px;margin-left:4px}.recbtn.on{background:var(--red);color:#fff;animation:pulse 1s infinite}.recbtn.has{background:#E3F5E6}
+body:not(.recmode) .recbtn{display:none}
 .drawer small{color:var(--muted);display:block;margin-top:10px;font-size:13px;line-height:1.4}
 /* ---------- Seiten ---------- */
 main{max-width:900px;margin:0 auto;padding:18px 14px 80px}
@@ -279,7 +283,7 @@ main{max-width:none;padding:18px 0 80px}
 @page{size:A4;margin:0}
 @media print{
   body{background:#fff}
-  .bar,.drawer,.scrim,.modal,.write-tools,.hint-row,.check,.show,.reset,.step,.speak,.redo,.toast,.lc-go,.rec,.audio-del,.mv,.foot{display:none!important}
+  .bar,.drawer,.scrim,.modal,.write-tools,.hint-row,.check,.show,.reset,.step,.speak,.recbtn,.redo,.toast,.lc-go,.rec,.audio-del,.mv,.foot{display:none!important}
   main{padding:0}
   .pg{zoom:1!important;box-shadow:none;margin:0;border-radius:0;break-after:page;width:210mm;height:297mm}
   .pg.grow{height:auto}
@@ -306,6 +310,19 @@ main{max-width:none;padding:18px 0 80px}
     <button class="bbtn" id="backupBtn">⤓ Sicherung exportieren (alle Einträge, Fotos, Audio)</button>
     <button class="bbtn" id="restoreBtn">⤒ Sicherung importieren</button>
     <button class="bbtn" id="resetAll">⟲ Alle Einträge löschen</button>
+  </div>
+  <div class="tools voice-tools">
+    <h3 style="margin:0">🔊 Vorlesestimme</h3>
+    <select id="voiceSel" aria-label="Stimme wählen"></select>
+    <label class="rate">Tempo <input type="range" id="voiceRate" min="0.8" max="1.1" step="0.05" value="0.95"></label>
+    <button class="bbtn" id="voiceTest">▶ Stimme testen</button>
+    <small>Am natürlichsten klingen die „Premium“- bzw. „Erweitert“-Stimmen. Auf dem iPad lädst du sie unter <b>Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch</b> (z. B. „Anna (Premium)“) und lädst danach das eBook neu. Wo eine Lehrkraft die Texte eingesprochen hat, hörst du automatisch ihre Stimme.</small>
+    <h3 style="margin:10px 0 0">🎙 Einsprech-Modus (Lehrkraft)</h3>
+    <button class="bbtn" id="recModeBtn">🎙 Einsprech-Modus einschalten</button>
+    <button class="bbtn" id="recExport" hidden>⤓ Aufnahmen als ZIP exportieren</button>
+    <small id="recInfo" hidden>Neben jedem 🔊 erscheint jetzt 🎙. Tippe darauf, sprich den Text ein und tippe auf ■ zum Beenden. Danach: ZIP exportieren, entpacken und alle Dateien im GitHub-Repository in den Ordner <b>audio</b> hochladen – dann hören alle Schülerinnen und Schüler deine Stimme.</small>
+  </div>
+  <div class="tools">
     <small>Deine Einträge, Fotos und Aufnahmen werden nur auf diesem iPad gespeichert (im Browser). Exportiere regelmäßig eine Sicherung, z. B. vor dem Löschen des Browserverlaufs. Tipp: In Safari über „Teilen → Zum Home-Bildschirm“ wird das eBook zur App.</small>
   </div>
 </nav>
@@ -631,7 +648,7 @@ main{max-width:none;padding:18px 0 80px}
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet">
   <div class="sheet-head"><img id="sheetImg" alt=""><h3 id="sheetTitle"></h3></div>
   <p id="sheetText"></p>
-  <div class="sheet-btns"><button class="pill" id="sheetSpeak">🔊 Vorlesen</button><button class="pill pri" id="sheetClose">Schließen</button><button class="pill" id="sheetExtra" hidden></button></div>
+  <div class="sheet-btns"><button class="pill" id="sheetSpeak">🔊 Vorlesen</button><button class="pill recbtn" id="sheetRec">🎙 Einsprechen</button><button class="pill pri" id="sheetClose">Schließen</button><button class="pill" id="sheetExtra" hidden></button></div>
 </div></div>
 <div class="toast" id="toast"></div>
 <script>document.querySelectorAll("img[data-ic]").forEach(i=>i.src=ICONS[i.dataset.ic]);</script>
@@ -672,10 +689,80 @@ addEventListener('scroll',()=>{const h=document.documentElement;$('#pl').style.w
 const framed=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 $('#printBtn').onclick=()=>{openDrawer(false);if(framed){toast('Drucken/PDF: Öffne die Safari-Fassung (index.html auf eurem Webserver)');return}setTimeout(()=>{try{print()}catch(e){toast('Drucken wird hier nicht unterstützt')}},300)};
 
-/* ---------- Vorlesen ---------- */
-function say(text){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';u.rate=.95;
-  const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('de'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){toast('Vorlesen wird hier nicht unterstützt')}}
+/* ---------- Vorlesen: beste Stimme, Aussprache, eingesprochene Aufnahmen ---------- */
+const SUB='₀₁₂₃₄₅₆₇₈₉',SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
+function spoken(t){
+  t=t.replace(/[₀-₉]/g,c=>' '+SUB.indexOf(c)+' ').replace(/ₙ/g,' n ').replace(/₊/g,' plus ').replace(/₋/g,' minus ')
+     .replace(/([A-Za-z0-9)])⁺/g,'$1 plus').replace(/([A-Za-z0-9)])⁻/g,'$1 minus').replace(/²⁺/g,' 2 plus').replace(/[⁰-⁹]/g,c=>' hoch '+SUP.indexOf(c));
+  const R=[[/⇌/g,' steht im Gleichgewicht mit '],[/→/g,' reagiert zu '],[/≡/g,' dreifach '],[/\s*=\s*(?=[A-Z(])/g,' doppelt '],[/≈/g,' ungefähr '],[/Vol\.-%/g,'Volumenprozent'],[/ – /g,', '],[/–(?=[A-Z(])/g,' '],
+    [/\bz\. ?B\./g,'zum Beispiel'],[/\bca\./g,'circa'],[/\bTab\./g,'Tabelle'],[/\bAbb\./g,'Abbildung'],[/\bSdt\./g,'Siedetemperatur'],[/\bSmt\./g,'Schmelztemperatur'],
+    [/\bbzw\./g,'beziehungsweise'],[/\bu\. a\./g,'unter anderem'],[/\bd\. h\./g,'das heißt'],[/\bvgl\./g,'vergleiche'],[/\bNr\./g,'Nummer'],
+    [/(\d) ?°C/g,'$1 Grad Celsius'],[/‰/g,' Promille'],[/(\d) ?%/g,'$1 Prozent'],[/g\/mol/g,'Gramm pro Mol'],[/mol\/L/g,'Mol pro Liter'],[/g\/L/g,'Gramm pro Liter'],
+    [/(\d) ?mL\b/g,'$1 Milliliter'],[/(\d) ?L\b/g,'$1 Liter'],[/(\d) ?kg\b/g,'$1 Kilogramm'],[/(\d) ?g\b/g,'$1 Gramm'],[/(\d) ?min\b/g,'$1 Minuten'],
+    [/\bGHS0(\d)/g,'G H S $1'],[/·/g,' mal '],[/(\w)–(\w)/g,'$1 $2'],[/…/g,' '],[/\s+/g,' ']];
+  for(const[a,b]of R)t=t.replace(a,b);
+  t=t.replace(/\b(?:[A-Z][a-z]?){2,}\b/g,w=>/^(?:[A-Z][a-z]?)+$/.test(w)&&/[A-Z].*[A-Z]/.test(w)?w.match(/[A-Z][a-z]?/g).join(' '):w);
+  return t.replace(/\s+/g,' ').trim()}
+const vkey=t=>{let h=2166136261;const s=t.replace(/\s+/g,' ').trim();for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return 'v'+(h>>>0).toString(36)};
+let VOICES=[],voicePref=null,rate=.95,serverAudio={},player=null;
+function rankVoice(v){const n=v.name.toLowerCase();let s=0;
+  if(/premium/.test(n))s+=60;if(/enhanced|erweitert|verbessert/.test(n))s+=45;if(/natural|neural|online/.test(n))s+=55;if(/google/.test(n))s+=25;
+  if(/siri/.test(n))s+=30;if(v.lang==='de-DE')s+=4;if(/anna|helena|martin|petra|markus|yannick|katja|conrad|amala|florian/.test(n))s+=3;
+  if(/eloquence|grandma|grandpa|oma|opa|flo\b|reed|rocko|sandy|shelley|eddy|albert|bad news|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|bahh|fred|junior|kathy|ralph/.test(n))s-=100;return s}
+function loadVoices(){try{VOICES=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('de')).sort((a,b)=>rankVoice(b)-rankVoice(a))}catch(e){VOICES=[]}
+  const sel=$('#voiceSel');if(!sel)return;sel.innerHTML=VOICES.length?VOICES.map(v=>`<option value="${v.voiceURI.replace(/"/g,'&quot;')}">${v.name.replace(/</g,'')}${rankVoice(v)>=40?' ★':''}</option>`).join(''):'<option>Keine deutsche Stimme gefunden</option>';
+  if(voicePref&&VOICES.some(v=>v.voiceURI===voicePref))sel.value=voicePref}
+try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
+get('voicePref').then(v=>{voicePref=v||null;loadVoices()});get('voiceRate').then(v=>{if(v){rate=+v;$('#voiceRate').value=v}});
+setTimeout(loadVoices,400);setTimeout(loadVoices,1500);
+$('#voiceSel').onchange=e=>{voicePref=e.target.value;put('voicePref',voicePref)};
+$('#voiceRate').oninput=e=>{rate=+e.target.value;put('voiceRate',rate)};
+$('#voiceTest').onclick=()=>speakTTS('Hallo! So klingt diese Stimme. Ethanol, C 2 H 5 O H, siedet bei 78 Grad Celsius.');
+fetch('audio/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{serverAudio=j.files||{}}).catch(()=>{});
+function stopAll(){try{speechSynthesis.cancel()}catch(e){}if(player){player.pause();player=null}}
+function speakTTS(text){stopAll();try{const parts=spoken(text).match(/[^.!?;:]+[.!?;:]*/g)||[spoken(text)];
+    const v=VOICES.find(x=>x.voiceURI===voicePref)||VOICES[0];
+    parts.forEach(p=>{const u=new SpeechSynthesisUtterance(p.trim());u.lang='de-DE';u.rate=rate;u.pitch=1;if(v)u.voice=v;speechSynthesis.speak(u)})}
+  catch(e){toast('Vorlesen wird hier nicht unterstützt')}}
+async function say(text){const k=vkey(text);stopAll();
+  const local=await get('voice:'+k);
+  if(local){player=new Audio(URL.createObjectURL(local));player.play().catch(()=>speakTTS(text));return}
+  if(serverAudio[k]){player=new Audio('audio/'+serverAudio[k]);player.play().catch(()=>speakTTS(text));return}
+  speakTTS(text)}
 document.addEventListener('click',e=>{const b=e.target.closest('.speak');if(b)say(b.dataset.say)});
+/* Einsprech-Modus */
+let recMode=false,vrec=null;
+$$('.speak').forEach(b=>{const r=document.createElement('button');r.className='recbtn';r.textContent='🎙';r.title='Text einsprechen';r.dataset.say=b.dataset.say;b.after(r);
+  get('voice:'+vkey(b.dataset.say)).then(x=>{if(x)r.classList.add('has')})});
+async function recordFor(text,btn){
+  if(vrec&&vrec.state==='recording'){vrec.stop();return}
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});const ch=[];
+    const type=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t));
+    vrec=new MediaRecorder(st,type?{mimeType:type}:undefined);vrec.ondataavailable=e=>ch.push(e.data);
+    vrec.onstop=async()=>{st.getTracks().forEach(t=>t.stop());btn.classList.remove('on');btn.textContent=btn.dataset.label||'🎙';
+      const blob=new Blob(ch,{type:vrec.mimeType||'audio/mp4'});const k=vkey(text);await put('voice:'+k,blob);
+      const idx=(await get('voiceIndex'))||{};idx[k]=text;await put('voiceIndex',idx);btn.classList.add('has');
+      $$('.recbtn').forEach(b=>{if(b.dataset.say===text)b.classList.add('has')});toast('Aufnahme gespeichert ✓ – 🔊 spielt sie ab')};
+    stopAll();vrec.start();btn.classList.add('on');btn.dataset.label=btn.textContent;btn.textContent='■ Stopp';
+  }catch(e){toast(framed?'Aufnehmen nur in der Safari-Fassung (GitHub Pages) möglich':'Mikrofon nicht verfügbar')}}
+document.addEventListener('click',e=>{const b=e.target.closest('.recbtn');if(b&&b.id!=='sheetRec')recordFor(b.dataset.say,b)});
+$('#recModeBtn').onclick=()=>{recMode=!recMode;document.body.classList.toggle('recmode',recMode);$('#recModeBtn').textContent=recMode?'🎙 Einsprech-Modus ausschalten':'🎙 Einsprech-Modus einschalten';$('#recExport').hidden=!recMode;$('#recInfo').hidden=!recMode};
+/* ZIP (ohne Kompression) */
+function crc32(b){let c,t=crc32.t;if(!t){t=crc32.t=new Uint32Array(256);for(let n=0;n<256;n++){c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}
+  c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function zip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  for(const f of files){const nm=enc.encode(f.name),d=f.data,crc=crc32(d),h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+    parts.push(h.buffer,nm,d);const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);
+    c.setUint32(16,crc,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);cen.push(c.buffer,nm);off+=30+nm.length+d.length}
+  const cs=cen.reduce((a,x)=>a+(x.byteLength||x.length),0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);
+  e.setUint32(12,cs,true);e.setUint32(16,off,true);return new Blob([...parts,...cen,e.buffer],{type:'application/zip'})}
+$('#recExport').onclick=async()=>{if(framed){toast('Export nur in der Safari-Fassung (GitHub Pages) möglich');return}
+  const idx=(await get('voiceIndex'))||{},files=[],map={...serverAudio};
+  for(const k of Object.keys(idx)){const b=await get('voice:'+k);if(!b)continue;const ext=/webm/.test(b.type)?'webm':'m4a';files.push({name:`audio/${k}.${ext}`,data:new Uint8Array(await b.arrayBuffer())});map[k]=`${k}.${ext}`}
+  if(!files.length){toast('Noch keine Aufnahmen vorhanden');return}
+  files.push({name:'audio/index.json',data:new TextEncoder().encode(JSON.stringify({files:map,texts:idx},null,1))});
+  const a=document.createElement('a');a.href=URL.createObjectURL(zip(files));a.download='eBook-Audio-'+new Date().toISOString().slice(0,10)+'.zip';document.body.append(a);a.click();a.remove();toast(files.length-1+' Aufnahmen exportiert')};
 
 /* ---------- Name, Tabellenfelder ---------- */
 const own=$('#ownerName');get('owner').then(v=>{if(v)own.value=v});own.addEventListener('input',debounce(()=>put('owner',own.value)));
@@ -724,11 +811,12 @@ $$('.cam').forEach(box=>{$('.cam-ph',box).onclick=()=>pick(box);
 
 /* ---------- Gestufte Hilfen ---------- */
 const modal=$('#modal');let sayText='';
-function sheet(title,text,img,extra){$('#sheetTitle').textContent=title;$('#sheetText').innerHTML=text;$('#sheetImg').src=img||HELPIMG;sayText=$('#sheetText').textContent;
+function sheet(title,text,img,extra){$('#sheetTitle').textContent=title;$('#sheetText').innerHTML=text;$('#sheetImg').src=img||HELPIMG;sayText=$('#sheetText').textContent;const sr=$('#sheetRec');sr.classList.remove('has','on');sr.textContent='🎙 Einsprechen';get('voice:'+vkey(sayText)).then(x=>{if(x)sr.classList.add('has')});
   const x=$('#sheetExtra');if(extra){x.hidden=false;x.textContent=extra.label;x.onclick=extra.fn}else x.hidden=true;modal.classList.add('open')}
-$('#sheetClose').onclick=()=>{modal.classList.remove('open');try{speechSynthesis.cancel()}catch(e){}};
+$('#sheetClose').onclick=()=>{modal.classList.remove('open');stopAll()};
 modal.addEventListener('click',e=>{if(e.target===modal)$('#sheetClose').click()});
 $('#sheetSpeak').onclick=()=>say(sayText);
+$('#sheetRec').onclick=e=>recordFor(sayText,e.currentTarget);
 $$('.hints').forEach(h=>{const d=JSON.parse(h.dataset.json),btns=$$('.hint-btn',h),id=h.dataset.id;
   const unlock=n=>{btns.forEach((b,i)=>{if(i<=n)b.disabled=false;if(i<n)b.classList.add('seen')})};
   get(id).then(n=>{if(n!=null)unlock(n)});
