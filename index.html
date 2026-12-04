@@ -191,7 +191,10 @@ ol.steps li{margin:6px 0}
 .mk-enter[aria-disabled="true"]{background:#c9ced5;box-shadow:none;cursor:not-allowed}
 .merke.merkew.locked{background:var(--sky-l);border-style:solid;border-color:#cfe9fa}
 .merke.merkew.locked .ic{filter:none;opacity:1}
-.write.ink .write-area canvas{pointer-events:auto;touch-action:none}
+.write.ink .write-area canvas,.write.erase .write-area canvas{pointer-events:auto;touch-action:none}
+.write.erase .write-area canvas{cursor:cell}
+.write.erase .write-area textarea{pointer-events:none}
+.write-tools button svg{vertical-align:middle}
 .write.ink .write-area textarea{pointer-events:none}
 /* Hilfen */
 .hints{display:flex;gap:14px;align-items:center;background:#FFF7F5;border:1.5px dashed #e7b9b5}
@@ -439,7 +442,7 @@ table.mini th{background:#1F5FBF}
 <section class="flow" id="howto" data-left="Einführung" data-right="So arbeitest du mit diesem eBook">
   <p>Dieses eBook begleitet dich durch das ganze Schuljahr. Kapitel 1 gibt dir einen <b>Überblick über alle Stoffklassen</b>, ihre funktionellen Gruppen, die Nomenklatur und ihre Eigenschaften im Vergleich. Die Kapitel 2 bis 6 beleuchten jede Stoffklasse einzeln, Kapitel 7 verknüpft alles zum Wiederholen. Alles, was du einträgst, fotografierst oder aufnimmst, wird automatisch auf deinem iPad gespeichert.</p>
   <h3>Die Symbole</h3>
-  <div class="legend"><div class="leg"><img class="ic" data-ic="write" alt=""><div><b>Schreiben</b><br><span>Schreibfläche: tippen oder mit dem Apple Pencil schreiben (✎).</span></div></div><div class="leg"><img class="ic" data-ic="calc" alt=""><div><b>Rechnen</b><br><span>Rechenaufgabe mit Ergebnis-Prüfung und Rechenweg-Hilfen.</span></div></div><div class="leg"><img class="ic" data-ic="practice" alt=""><div><b>Üben</b><br><span>Interaktive Übung mit sofortiger Rückmeldung.</span></div></div><div class="leg"><img class="ic" data-ic="exp" alt=""><div><b>Experimentieren</b><br><span>Schülerpraktikum mit Material, Chemikalien und Durchführung.</span></div></div><div class="leg"><img class="ic" data-ic="goggles" alt=""><div><b>Sicherheit</b><br><span>Schutzbrille auf! Sicherheitshinweise beachten.</span></div></div><div class="leg"><img class="ic" data-ic="camera" alt=""><div><b>Foto</b><br><span>Platzhalter antippen: Die Kamera öffnet sich, dein Foto ersetzt den Platzhalter.</span></div></div><div class="leg"><img class="ic" data-ic="film" alt=""><div><b>Film</b><br><span>Platzhalter antippen: Film aufnehmen, er ersetzt den Platzhalter.</span></div></div><div class="leg"><img class="ic" data-ic="brain" alt=""><div><b>Merken</b><br><span>Das Wichtigste zum Merken.</span></div></div><div class="leg"><img class="ic" data-ic="stop" alt=""><div><b>Stopp – erst selbst denken</b><br><span>Gestufte Hilfen: Hilfe 1, 2, 3 … und zuletzt die Lösung.</span></div></div><div class="leg"><img class="ic" data-ic="help" alt=""><div><b>Hilfe</b><br><span>Jede Hilfe kann vorgelesen werden (🔊).</span></div></div><div class="leg"><img class="ic" data-ic="audio" alt=""><div><b>Hören &amp; Sprechen</b><br><span>Audio aufnehmen oder Texte vorlesen lassen.</span></div></div><div class="leg"><img class="ic" data-ic="link" alt=""><div><b>Anwendung</b><br><span>Externe interaktive Anwendung (Simulation, Quiz, Memory).</span></div></div><div class="leg"><img class="ic" data-ic="self" alt=""><div><b>Selbsteinschätzung</b><br><span>Schätze am Kapitelende ein, was du schon kannst.</span></div></div></div>
+  <div class="legend"><div class="leg"><img class="ic" data-ic="write" alt=""><div><b>Schreiben</b><br><span>Schreibfläche: tippen oder mit dem Apple Pencil schreiben (✎), mit dem Radiergummi Striche entfernen, ↶ macht rückgängig. Nach dem ersten Stift-Kontakt schreibt nur noch der Stift – die aufgelegte Hand stört nicht.</span></div></div><div class="leg"><img class="ic" data-ic="calc" alt=""><div><b>Rechnen</b><br><span>Rechenaufgabe mit Ergebnis-Prüfung und Rechenweg-Hilfen.</span></div></div><div class="leg"><img class="ic" data-ic="practice" alt=""><div><b>Üben</b><br><span>Interaktive Übung mit sofortiger Rückmeldung.</span></div></div><div class="leg"><img class="ic" data-ic="exp" alt=""><div><b>Experimentieren</b><br><span>Schülerpraktikum mit Material, Chemikalien und Durchführung.</span></div></div><div class="leg"><img class="ic" data-ic="goggles" alt=""><div><b>Sicherheit</b><br><span>Schutzbrille auf! Sicherheitshinweise beachten.</span></div></div><div class="leg"><img class="ic" data-ic="camera" alt=""><div><b>Foto</b><br><span>Platzhalter antippen: Die Kamera öffnet sich, dein Foto ersetzt den Platzhalter.</span></div></div><div class="leg"><img class="ic" data-ic="film" alt=""><div><b>Film</b><br><span>Platzhalter antippen: Film aufnehmen, er ersetzt den Platzhalter.</span></div></div><div class="leg"><img class="ic" data-ic="brain" alt=""><div><b>Merken</b><br><span>Das Wichtigste zum Merken.</span></div></div><div class="leg"><img class="ic" data-ic="stop" alt=""><div><b>Stopp – erst selbst denken</b><br><span>Gestufte Hilfen: Hilfe 1, 2, 3 … und zuletzt die Lösung.</span></div></div><div class="leg"><img class="ic" data-ic="help" alt=""><div><b>Hilfe</b><br><span>Jede Hilfe kann vorgelesen werden (🔊).</span></div></div><div class="leg"><img class="ic" data-ic="audio" alt=""><div><b>Hören &amp; Sprechen</b><br><span>Audio aufnehmen oder Texte vorlesen lassen.</span></div></div><div class="leg"><img class="ic" data-ic="link" alt=""><div><b>Anwendung</b><br><span>Externe interaktive Anwendung (Simulation, Quiz, Memory).</span></div></div><div class="leg"><img class="ic" data-ic="self" alt=""><div><b>Selbsteinschätzung</b><br><span>Schätze am Kapitelende ein, was du schon kannst.</span></div></div></div>
   <h3>Aufgaben auf drei Niveaus</h3>
   <p>Wähle die Aufgaben, die zu dir passen – oder arbeite dich von Basis bis Profi hoch.</p>
   <div class="lvl-legend"><span class="lvl lvl-basis" style="margin:0"><span class="dots">●○○</span> Basis</span><span class="lvl lvl-plus" style="margin:0"><span class="dots">●●○</span> Plus</span><span class="lvl lvl-profi" style="margin:0"><span class="dots">●●●</span> Profi</span></div>
@@ -900,9 +903,26 @@ $('#recExport').onclick=async()=>{if(framed){toast('Export nur in der Safari-Fas
 const own=$('#ownerName');get('owner').then(v=>{if(v)own.value=v});own.addEventListener('input',debounce(()=>put('owner',own.value)));
 $$('input.cell').forEach(inp=>{const k=inp.dataset.key;get(k).then(v=>{if(v)inp.value=v});inp.addEventListener('input',debounce(()=>put(k,inp.value)))});
 
-/* ---------- Schreibflächen (Tastatur + Apple Pencil) ---------- */
+/* ---------- Schreibflächen (Tastatur + Apple Pencil + Radierer) ---------- */
+/* Handballen-Schutz: Sobald ein Apple Pencil benutzt wurde, schreibt nur noch der Stift;
+   Berührungen mit Hand/Finger zeichnen nicht und aktivieren keine anderen Felder, solange der Stift aktiv ist. */
+let penSeen=false,lastPen=0,lastPenUp=0,lastTouch=0,touchStart=null;
+get('penSeen').then(v=>{if(v)penSeen=true});
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='pen'){lastPen=Date.now();if(!penSeen){penSeen=true;put('penSeen',1)}}else if(e.pointerType==='touch')lastTouch=Date.now()},true);
+document.addEventListener('pointermove',e=>{if(e.pointerType==='pen')lastPen=Date.now()},true);
+document.addEventListener('pointerup',e=>{if(e.pointerType==='pen')lastPenUp=lastPen=Date.now()},true);
+const penMode=()=>penSeen&&(Date.now()-lastPen<2000||!!document.querySelector('.write.ink:not(.mini)'));
+const palmOk=el=>!!el.closest('.bar,.drawer,.modal,.appwin,.vmodal,.a2hs,.write.ink:not(.mini) .write-tools,.write.erase:not(.mini) .write-tools');
+const palm=el=>Date.now()-lastTouch<800&&Date.now()-lastPenUp>500&&penMode()&&!palmOk(el);
+document.addEventListener('touchstart',e=>{if(e.touches[0]&&e.touches[0].touchType==='stylus')return;touchStart=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{capture:true,passive:true});
+document.addEventListener('touchend',e=>{const t=e.changedTouches[0];if(!t||t.touchType==='stylus'||!palm(e.target))return;
+  if(touchStart&&Math.hypot(t.clientX-touchStart[0],t.clientY-touchStart[1])<12&&e.cancelable)e.preventDefault()},{capture:true,passive:false});
+document.addEventListener('click',e=>{if(e.pointerType!=='pen'&&palm(e.target)){e.preventDefault();e.stopImmediatePropagation()}},true);
+document.addEventListener('focusin',e=>{if(palm(e.target)&&e.target.blur)e.target.blur()},true);
+
+const ERASER='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15.2 3.6 21 9.4a1.6 1.6 0 0 1 0 2.3l-8.3 8.3H7.4l-4.3-4.3a1.6 1.6 0 0 1 0-2.3L12.9 3.6a1.6 1.6 0 0 1 2.3 0Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8 8.6 7.4 7.4M7.4 20H21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 $$('.write').forEach(w=>{
-  const id=w.dataset.id,ta=$('textarea',w),cv=$('canvas',w),ctx=cv.getContext('2d');let strokes=[],cur=null;w._strokes=()=>strokes;
+  const id=w.dataset.id,ta=$('textarea',w),cv=$('canvas',w),ctx=cv.getContext('2d');let strokes=[],cur=null,hist=[],erasing=null,pid=null;w._strokes=()=>strokes;
   get(id+':t').then(v=>{if(v)ta.value=v});
   get(id+':ink').then(v=>{if(v){strokes=v;draw()}});
   ta.addEventListener('input',debounce(()=>{put(id+':t',ta.value);mark()}));
@@ -911,14 +931,37 @@ $$('.write').forEach(w=>{
     for(const s of strokes){const p=s.p;if(!p.length)continue;for(let i=1;i<p.length;i++){ctx.lineWidth=(1.2+2.4*(p[i][2]||.5))*d;ctx.beginPath();ctx.moveTo(p[i-1][0]*W,p[i-1][1]*W);ctx.lineTo(p[i][0]*W,p[i][1]*W);ctx.stroke()}
       if(p.length===1){ctx.beginPath();ctx.arc(p[0][0]*W,p[0][1]*W,1.6*d,0,7);ctx.fillStyle='#1b3a8a';ctx.fill()}}}
   new ResizeObserver(size).observe(cv);
-  const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.width,e.pressure||.5]};
-  cv.addEventListener('pointerdown',e=>{if(!w.classList.contains('ink'))return;e.preventDefault();cv.setPointerCapture(e.pointerId);cur={p:[pt(e)]};strokes.push(cur);draw()});
-  cv.addEventListener('pointermove',e=>{if(!cur)return;e.preventDefault();const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const c of ev)cur.p.push(pt(c));draw()});
-  const end=()=>{if(cur){cur=null;put(id+':ink',strokes);mark()}};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.width,e.pointerType==='pen'?Math.max(.05,e.pressure):.5]};
+  const save=()=>{put(id+':ink',strokes);mark()};
+  // Radierer: entfernt jeden Strich, den die Radierspitze berührt
+  function eraseAt(q){const r=12/cv.getBoundingClientRect().width,hit=[];
+    strokes.forEach((s,i)=>{const p=s.p;for(let k=0;k<p.length;k++){const a=p[k],b=p[k+1]||a,dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy,
+      u=L?Math.max(0,Math.min(1,((q[0]-a[0])*dx+(q[1]-a[1])*dy)/L)):0;if(Math.hypot(q[0]-a[0]-u*dx,q[1]-a[1]-u*dy)<r){hit.push(i);break}}});
+    if(!hit.length)return;for(let j=hit.length-1;j>=0;j--){erasing.push([hit[j],strokes[hit[j]]]);strokes.splice(hit[j],1)}draw()}
+  const accept=e=>!(penSeen&&e.pointerType==='touch'); // nach dem ersten Stift-Kontakt zeichnet nur noch der Stift
+  cv.addEventListener('pointerdown',e=>{const er=w.classList.contains('erase')||(e.buttons&32);if(!(w.classList.contains('ink')||er)||!accept(e)||pid!==null)return;
+    e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}pid=e.pointerId;
+    if(er){erasing=[];eraseAt(pt(e))}else{cur={p:[pt(e)]};strokes.push(cur);draw()}});
+  cv.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;e.preventDefault();
+    if(e.pointerType==='pen'&&e.buttons===0)return; // Stift schwebt nur – nicht schreiben
+    const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+    if(erasing){for(const c of ev)eraseAt(pt(c))}else if(cur){for(const c of ev)cur.p.push(pt(c));draw()}});
+  const end=e=>{if(e.pointerId!==pid)return;pid=null;
+    if(erasing){if(erasing.length){hist.push({del:erasing});save()}erasing=null}
+    else if(cur){hist.push({add:cur});cur=null;save()}};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
   const [bk,bp,bu]=$$('.write-tools button',w);
-  bk.onclick=()=>{w.classList.remove('ink');bk.classList.add('on');bp.classList.remove('on');ta.focus()};
-  bp.onclick=()=>{w.classList.add('ink');bp.classList.add('on');bk.classList.remove('on');ta.blur()};
-  bu.onclick=()=>{strokes.pop();draw();put(id+':ink',strokes)};
+  const be=document.createElement('button');be.className='wt-erase';be.title='Radiergummi: Striche wegradieren';be.setAttribute('aria-label','Radiergummi');be.innerHTML=ERASER;bu.before(be);
+  const mode=m=>{w.classList.toggle('ink',m==='pen');w.classList.toggle('erase',m==='erase');bk.classList.toggle('on',m==='key');bp.classList.toggle('on',m==='pen');be.classList.toggle('on',m==='erase')};
+  bk.onclick=()=>{mode('key');ta.focus()};
+  bp.onclick=()=>{mode('pen');ta.blur()};
+  be.onclick=()=>{mode(w.classList.contains('erase')?'pen':'erase');ta.blur()};
+  bu.title='Rückgängig';
+  bu.onclick=()=>{const h=hist.pop();
+    if(!h){strokes.pop()}
+    else if(h.add){const i=strokes.lastIndexOf(h.add);if(i>=0)strokes.splice(i,1)}
+    else if(h.del){for(let j=h.del.length-1;j>=0;j--){const[i,s]=h.del[j];strokes.splice(Math.min(i,strokes.length),0,s)}}
+    draw();put(id+':ink',strokes)};
 });
 
 /* ---------- Kamera-Platzhalter: Foto/Film ersetzt den Platzhalter ---------- */
