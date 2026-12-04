@@ -46,7 +46,7 @@ Die gesamte App steckt in einer einzigen Datei: `index.html` (inklusive Schrift,
 Nach dem ersten Öffnen mit Internet funktioniert das eBook auch **ohne Internetverbindung** (Service Worker `sw.js`):
 
 - das komplette eBook mit allen Übungen, Hilfen, Schreibflächen, Kamera, Audioaufnahmen und Vorlesen,
-- die eingebundenen Anwendungen im Ordner `apps/` (Organisch oder nicht?, Advance Organizer, Memory: Organische Stoffklassen, Domino: Organische Stoffklassen, IUPAC-Nomenklatur, Löslichkeit organischer Stoffe) – sie öffnen sich in einem Vollbild-Fenster innerhalb des eBooks,
+- die eingebundenen Anwendungen im Ordner `apps/` (Organisch oder nicht?, Advance Organizer, Memory: Organische Stoffklassen, IUPAC-Nomenklatur, Löslichkeit organischer Stoffe) – sie öffnen sich in einem Vollbild-Fenster innerhalb des eBooks,
 - eingesprochene Audios (`audio/`) und das Video (`media/zuckerverkohlung.mp4`), die beim Öffnen mit Internet automatisch auf das Gerät geladen werden.
 
 Mit Internet wird immer die neueste Fassung geladen; offline wird die zuletzt gespeicherte verwendet. Externe Anwendungen (TaskCards) sind mit „nur mit Internet“ gekennzeichnet.

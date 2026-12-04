@@ -1,7 +1,7 @@
 /* Offline-Funktion für das eBook „Organische Chemie – Klasse 10“
    - Seiten und Anwendungen: erst aus dem Netz (damit Updates sofort ankommen), ohne Netz aus dem Speicher
    - Audios und Videos: aus dem Speicher, im Hintergrund aktualisiert (mit Unterstützung für Teilanfragen/Range) */
-const VERSION = 'chem10-v4';
+const VERSION = 'chem10-v5';
 const CORE = [
   './',
   'index.html',
@@ -9,7 +9,6 @@ const CORE = [
   'apps/advance-organizer.html',
   'apps/loeslichkeit.html',
   'apps/memory-stoffklassen.html',
-  'apps/domino-stoffklassen.html',
   'apps/iupac-nomenklatur.html',
   'manifest.webmanifest',
   'icon-180.png',
