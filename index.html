@@ -1479,6 +1479,7 @@ $$('.dcard').forEach(card=>{const w=$('.write',card),b=$('.dsol',card),box=$('.d
   if(cb){const exp=JSON.parse(cb.dataset.exp);const area=$('.write-area',w);let ov=null;
     const clearOv=()=>{if(ov){ov.remove();ov=null}};
     w.addEventListener('pointerdown',clearOv,true);
+    card.addEventListener('fc-hide',()=>{clearOv();rb.hidden=true});
     cb.onclick=()=>{const pgE=cb.closest('.pg');if(pgE)pgE.classList.add('grow');const cv=$('canvas',w),cw=cv.getBoundingClientRect().width||cv.offsetWidth,res=FC.check(w._strokes?w._strokes():[],cw,exp);
       const ok=!res.bad.length;
       rb.innerHTML=(res.read?`<div class="dr-read">${res.read}</div>`:'')+res.ok.map(x=>`<div class="dr-ok">✓ ${x}</div>`).join('')+res.bad.map(x=>`<div class="dr-bad">✗ ${x}</div>`).join('')+
@@ -1495,10 +1496,16 @@ $$('.dcard').forEach(card=>{const w=$('.write',card),b=$('.dsol',card),box=$('.d
     const paint=()=>{hbox.innerHTML=H.slice(0,st).map((x,i)=>`<p><b>Hilfe ${i+1}:</b> ${x}</p>`).join('');hbox.hidden=!st;
       hb.textContent=st<H.length?`💡 Hilfe ${st+1}`:'💡 Alle Hilfen';hb.disabled=st>=H.length};
     get(w.dataset.id+':h').then(v=>{st=+v||0;paint()});
-    hb.onclick=()=>{if(st<H.length){st++;put(w.dataset.id+':h',st);paint()}};paint()}
+    hb.onclick=()=>{if(hbox.hidden&&st){paint();return}if(st<H.length){st++;put(w.dataset.id+':h',st);paint()}};paint();
+    card.addEventListener('fc-hide',()=>{hbox.hidden=true;if(st)hb.textContent='💡 Hilfe zeigen';hb.disabled=false})}
   b.onclick=()=>{if(box.hidden){const n=w._strokes?w._strokes().length:0,tx=$('textarea',w).value.trim();
       if(n<3&&tx.length<3){toast('Zeichne zuerst deine Formel in das karierte Feld.');return}show(true);put(key,1);mark()}
     else{show(false);put(key,0)}}});
+/* Klick/Tipp außerhalb der Schreibflächen blendet Hilfen und Prüf-Rückmeldungen wieder aus */
+document.addEventListener('click',e=>{const t=e.target;if(!(t instanceof Element))return;
+  if(t.closest('.write,.dres,.dhint,.nhint,button,input,textarea,select,a,.colpop,.shapebar'))return;
+  $$('.dcard').forEach(c=>c.dispatchEvent(new Event('fc-hide')));
+  $$('.nhint').forEach(h=>h.hidden=true)},true);
 /* ---------- PDF-Ergebnisse der Anwendungen ins eBook übernehmen ---------- */
 let appOpener=null;
 function slotFor(app){const all=$$(`.pdfslot[data-app="${app}"]`);if(!all.length)return null;
