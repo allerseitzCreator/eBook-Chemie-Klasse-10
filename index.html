@@ -192,6 +192,12 @@ ol.steps li{margin:6px 0}
 .merke.merkew.locked{background:var(--sky-l);border-style:solid;border-color:#cfe9fa}
 .merke.merkew.locked .ic{filter:none;opacity:1}
 .write.ink .write-area canvas,.write.erase .write-area canvas{pointer-events:auto;touch-action:none}
+/* iPad: keine Text-/Bildmarkierung, keine Lupe, kein Kontextmenü beim Schreiben */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+textarea,input,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img,svg,canvas{-webkit-user-drag:none;user-drag:none}
+.write-area,.write-area canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.write.ink textarea,.write.erase textarea{-webkit-user-select:none;user-select:none}
 .write.erase .write-area canvas{cursor:cell}
 .write.erase .write-area textarea{pointer-events:none}
 .write-tools button svg{vertical-align:middle}
@@ -920,6 +926,11 @@ document.addEventListener('touchend',e=>{const t=e.changedTouches[0];if(!t||t.to
 document.addEventListener('click',e=>{if(e.pointerType!=='pen'&&palm(e.target)){e.preventDefault();e.stopImmediatePropagation()}},true);
 document.addEventListener('focusin',e=>{if(palm(e.target)&&e.target.blur)e.target.blur()},true);
 
+// Hängt doch einmal eine Markierung fest, wird sie beim nächsten Stift-/Fingerkontakt aufgehoben
+const clearSel=()=>{const s=getSelection&&getSelection();if(s&&s.rangeCount&&!(document.activeElement&&/^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName)&&!document.activeElement.closest('.write.ink,.write.erase')))s.removeAllRanges()};
+document.addEventListener('pointerdown',clearSel,true);
+document.addEventListener('selectstart',e=>{const t=e.target.nodeType===1?e.target:e.target.parentElement;if(!t||!t.closest('textarea,input,[contenteditable]'))e.preventDefault()},true);
+document.addEventListener('selectionchange',()=>{if(penMode())clearSel()});
 const ERASER='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15.2 3.6 21 9.4a1.6 1.6 0 0 1 0 2.3l-8.3 8.3H7.4l-4.3-4.3a1.6 1.6 0 0 1 0-2.3L12.9 3.6a1.6 1.6 0 0 1 2.3 0Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8 8.6 7.4 7.4M7.4 20H21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 $$('.write').forEach(w=>{
   const id=w.dataset.id,ta=$('textarea',w),cv=$('canvas',w),ctx=cv.getContext('2d');let strokes=[],cur=null,hist=[],erasing=null,pid=null;w._strokes=()=>strokes;
@@ -950,6 +961,10 @@ $$('.write').forEach(w=>{
     if(erasing){if(erasing.length){hist.push({del:erasing});save()}erasing=null}
     else if(cur){hist.push({add:cur});cur=null;save()}};
   cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  // iOS: Lange-Drücken/Stift-Ziehen darf keine Markierung, Lupe oder Scribble auslösen
+  const active=()=>w.classList.contains('ink')||w.classList.contains('erase');
+  ['touchstart','touchmove'].forEach(ev=>cv.addEventListener(ev,e=>{if(active()&&e.cancelable)e.preventDefault()},{passive:false}));
+  ['selectstart','contextmenu','dragstart'].forEach(ev=>w.addEventListener(ev,e=>{if(active())e.preventDefault()}));
   const [bk,bp,bu]=$$('.write-tools button',w);
   const be=document.createElement('button');be.className='wt-erase';be.title='Radiergummi: Striche wegradieren';be.setAttribute('aria-label','Radiergummi');be.innerHTML=ERASER;bu.before(be);
   const mode=m=>{w.classList.toggle('ink',m==='pen');w.classList.toggle('erase',m==='erase');bk.classList.toggle('on',m==='key');bp.classList.toggle('on',m==='pen');be.classList.toggle('on',m==='erase')};
