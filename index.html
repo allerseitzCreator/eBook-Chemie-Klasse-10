@@ -242,6 +242,12 @@ img,svg,canvas{-webkit-user-drag:none;user-drag:none}
 .write.ink textarea,.write.erase textarea{-webkit-user-select:none;user-select:none}
 .write.erase .write-area canvas{cursor:cell}
 .write.hl .write-area canvas{cursor:crosshair}
+.write.lasso .write-area canvas{pointer-events:auto;touch-action:none;cursor:crosshair}
+.write.lasso .write-area textarea{pointer-events:none;-webkit-user-select:none;user-select:none}
+.lassosel{border-color:#2f6fd6;background:rgba(47,111,214,.05)}
+.lassobar .lb-nice{border:1px solid #2f6fd6;background:#eef4ff;color:#1d4fb0;border-radius:8px;height:32px;padding:0 10px;font-weight:600;cursor:pointer}
+.lassobar .lb-big,.lassobar .lb-small{border:1px solid #dfe3e8;background:#f7f8fa;border-radius:8px;min-width:36px;height:32px;font-weight:700;cursor:pointer}
+.write.mini .wt-nice{display:none}
 .shapesel{position:absolute;border:1.5px dashed #2f6fd6;border-radius:2px;z-index:5;cursor:move;touch-action:none;box-sizing:border-box}
 .shapesel i{position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid #2f6fd6;box-shadow:0 1px 4px #0003;touch-action:none}
 .shapesel i[data-h=nw]{left:-11px;top:-11px;cursor:nwse-resize}.shapesel i[data-h=ne]{right:-11px;top:-11px;cursor:nesw-resize}
@@ -508,7 +514,7 @@ table.mini th{background:#1F5FBF}
 <section class="flow" id="howto" data-left="Einführung" data-right="So arbeitest du mit diesem eBook">
   <p>Dieses eBook begleitet dich durch das ganze Schuljahr. Kapitel 1 gibt dir einen <b>Überblick über alle Stoffklassen</b>, ihre funktionellen Gruppen, die Nomenklatur und ihre Eigenschaften im Vergleich. Die Kapitel 2 bis 6 beleuchten jede Stoffklasse einzeln, Kapitel 7 verknüpft alles zum Wiederholen. Alles, was du einträgst, fotografierst oder aufnimmst, wird automatisch auf deinem iPad gespeichert.</p>
   <h3>Die Symbole</h3>
-  <div class="legend"><div class="leg"><img class="ic" data-ic="write" alt=""><div><b>Schreiben</b><br><span>Schreibfläche: tippen (⌨︎) oder mit dem Apple Pencil schreiben (✎) – in verschiedenen Farben (●). Kreis oder Rechteck zeichnen und am Ende kurz verweilen: Die Form wird exakt – antippen, um sie zu vergrößern, zu verschieben oder farbig zu füllen. Mit dem Textmarker funktionelle Gruppen hervorheben, mit dem Radiergummi Striche entfernen, ↶ macht rückgängig. Nach dem ersten Stift-Kontakt schreibt nur noch der Stift – die aufgelegte Hand stört nicht.</span></div></div><div class="leg"><img class="ic" data-ic="calc" alt=""><div><b>Rechnen</b><br><span>Rechenaufgabe mit Ergebnis-Prüfung und Rechenweg-Hilfen.</span></div></div><div class="leg"><img class="ic" data-ic="practice" alt=""><div><b>Üben</b><br><span>Interaktive Übung mit sofortiger Rückmeldung.</span></div></div><div class="leg"><img class="ic" data-ic="exp" alt=""><div><b>Experimentieren</b><br><span>Schülerpraktikum mit Material, Chemikalien und Durchführung.</span></div></div><div class="leg"><img class="ic" data-ic="goggles" alt=""><div><b>Sicherheit</b><br><span>Schutzbrille auf! Sicherheitshinweise beachten.</span></div></div><div class="leg"><img class="ic" data-ic="camera" alt=""><div><b>Foto</b><br><span>Platzhalter antippen: Die Kamera öffnet sich, dein Foto ersetzt den Platzhalter.</span></div></div><div class="leg"><img class="ic" data-ic="film" alt=""><div><b>Film</b><br><span>Platzhalter antippen: Film aufnehmen, er ersetzt den Platzhalter.</span></div></div><div class="leg"><img class="ic" data-ic="brain" alt=""><div><b>Merken</b><br><span>Das Wichtigste zum Merken.</span></div></div><div class="leg"><img class="ic" data-ic="stop" alt=""><div><b>Stopp – erst selbst denken</b><br><span>Gestufte Hilfen: Hilfe 1, 2, 3 … und zuletzt die Lösung.</span></div></div><div class="leg"><img class="ic" data-ic="help" alt=""><div><b>Hilfe</b><br><span>Jede Hilfe kann vorgelesen werden (🔊).</span></div></div><div class="leg"><img class="ic" data-ic="audio" alt=""><div><b>Hören &amp; Sprechen</b><br><span>Audio aufnehmen oder Texte vorlesen lassen.</span></div></div><div class="leg"><img class="ic" data-ic="link" alt=""><div><b>Anwendung</b><br><span>Externe interaktive Anwendung (Simulation, Quiz, Memory).</span></div></div><div class="leg"><img class="ic" data-ic="self" alt=""><div><b>Selbsteinschätzung</b><br><span>Schätze am Kapitelende ein, was du schon kannst.</span></div></div></div>
+  <div class="legend"><div class="leg"><img class="ic" data-ic="write" alt=""><div><b>Schreiben</b><br><span>Schreibfläche: tippen (⌨︎) oder mit dem Apple Pencil schreiben (✎) – in verschiedenen Farben (●). Kreis oder Rechteck zeichnen und am Ende kurz verweilen: Die Form wird exakt – antippen, um sie zu vergrößern, zu verschieben oder farbig zu füllen. Mit dem Lasso Geschriebenes umkreisen, um es zu verschieben, zu vergrößern oder mit ✨ zu verschönern. Mit dem Textmarker funktionelle Gruppen hervorheben, mit dem Radiergummi Striche entfernen, ↶ macht rückgängig. Nach dem ersten Stift-Kontakt schreibt nur noch der Stift – die aufgelegte Hand stört nicht.</span></div></div><div class="leg"><img class="ic" data-ic="calc" alt=""><div><b>Rechnen</b><br><span>Rechenaufgabe mit Ergebnis-Prüfung und Rechenweg-Hilfen.</span></div></div><div class="leg"><img class="ic" data-ic="practice" alt=""><div><b>Üben</b><br><span>Interaktive Übung mit sofortiger Rückmeldung.</span></div></div><div class="leg"><img class="ic" data-ic="exp" alt=""><div><b>Experimentieren</b><br><span>Schülerpraktikum mit Material, Chemikalien und Durchführung.</span></div></div><div class="leg"><img class="ic" data-ic="goggles" alt=""><div><b>Sicherheit</b><br><span>Schutzbrille auf! Sicherheitshinweise beachten.</span></div></div><div class="leg"><img class="ic" data-ic="camera" alt=""><div><b>Foto</b><br><span>Platzhalter antippen: Die Kamera öffnet sich, dein Foto ersetzt den Platzhalter.</span></div></div><div class="leg"><img class="ic" data-ic="film" alt=""><div><b>Film</b><br><span>Platzhalter antippen: Film aufnehmen, er ersetzt den Platzhalter.</span></div></div><div class="leg"><img class="ic" data-ic="brain" alt=""><div><b>Merken</b><br><span>Das Wichtigste zum Merken.</span></div></div><div class="leg"><img class="ic" data-ic="stop" alt=""><div><b>Stopp – erst selbst denken</b><br><span>Gestufte Hilfen: Hilfe 1, 2, 3 … und zuletzt die Lösung.</span></div></div><div class="leg"><img class="ic" data-ic="help" alt=""><div><b>Hilfe</b><br><span>Jede Hilfe kann vorgelesen werden (🔊).</span></div></div><div class="leg"><img class="ic" data-ic="audio" alt=""><div><b>Hören &amp; Sprechen</b><br><span>Audio aufnehmen oder Texte vorlesen lassen.</span></div></div><div class="leg"><img class="ic" data-ic="link" alt=""><div><b>Anwendung</b><br><span>Externe interaktive Anwendung (Simulation, Quiz, Memory).</span></div></div><div class="leg"><img class="ic" data-ic="self" alt=""><div><b>Selbsteinschätzung</b><br><span>Schätze am Kapitelende ein, was du schon kannst.</span></div></div></div>
   <h3>Aufgaben auf drei Niveaus</h3>
   <p>Wähle die Aufgaben, die zu dir passen – oder arbeite dich von Basis bis Profi hoch.</p>
   <div class="lvl-legend"><span class="lvl lvl-basis" style="margin:0"><span class="dots">●○○</span> Basis</span><span class="lvl lvl-plus" style="margin:0"><span class="dots">●●○</span> Plus</span><span class="lvl lvl-profi" style="margin:0"><span class="dots">●●●</span> Profi</span></div>
@@ -996,6 +1002,7 @@ document.addEventListener('selectstart',e=>{const t=e.target.nodeType===1?e.targ
 document.addEventListener('selectionchange',()=>{if(penMode())clearSel()});
 const ERASER='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15.2 3.6 21 9.4a1.6 1.6 0 0 1 0 2.3l-8.3 8.3H7.4l-4.3-4.3a1.6 1.6 0 0 1 0-2.3L12.9 3.6a1.6 1.6 0 0 1 2.3 0Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8 8.6 7.4 7.4M7.4 20H21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 const MARKER='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m14.5 4.5 5 5-8.8 8.8H5.7v-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 21h9" stroke="#f5c400" stroke-width="3.4" stroke-linecap="round"/><path d="m12 7 5 5" stroke="currentColor" stroke-width="1.8"/></svg>';
+const LASSO='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><ellipse cx="12" cy="9.5" rx="8.5" ry="6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2.4"/><path d="M7.5 14.5c-1.6 1.6-1.4 3.6.4 4.4 1.4.6 1.2 2.2-.4 2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 const PENCOLS=[['#1b3a8a','Blau'],['#1d1d1f','Schwarz'],['#c62828','Rot'],['#1e7d32','Grün'],['#7b2cbf','Lila']];
 const HLCOLS=[['#ffe600','Gelb'],['#ffa53a','Orange'],['#ff6ec7','Pink'],['#7cf05a','Grün'],['#5ac8ff','Blau']];
 let penCol=PENCOLS[0][0],hlCol=HLCOLS[0][0];
@@ -1019,7 +1026,7 @@ $$('.write').forEach(w=>{
     for(const s of strokes){if(isSh(s)||s.h||!s.p.length)continue;const p=s.p,col=s.c||'#1b3a8a';ctx.strokeStyle=ctx.fillStyle=col;
       for(let i=1;i<p.length;i++){ctx.lineWidth=(1.2+2.4*(p[i][2]||.5))*d;ctx.beginPath();ctx.moveTo(p[i-1][0]*W,p[i-1][1]*W);ctx.lineTo(p[i][0]*W,p[i][1]*W);ctx.stroke()}
       if(p.length===1){ctx.beginPath();ctx.arc(p[0][0]*W,p[0][1]*W,1.6*d,0,7);ctx.fill()}}
-    placeSel()}
+    placeSel();if(typeof placeL==='function')placeL()}
   new ResizeObserver(size).observe(cv);
   const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.width,e.pointerType==='pen'?Math.max(.05,e.pressure):.5]};
   const save=()=>{put(id+':ink',strokes);mark()};
@@ -1101,18 +1108,94 @@ $$('.write').forEach(w=>{
   ['touchstart','touchmove'].forEach(ev=>box.addEventListener(ev,e=>{if(e.cancelable)e.preventDefault()},{passive:false}));
   document.addEventListener('pointerdown',e=>{if(selS&&!w.contains(e.target)&&!bar.contains(e.target))deselect()},true);
 
+  /* ---- Lasso: Geschriebenes umrahmen, verschieben, vergrößern, verschönern ---- */
+  let lasso=null,lsel=null,ldrag=null;
+  const clone=o=>JSON.parse(JSON.stringify(o));
+  const lbox=document.createElement('div');lbox.className='shapesel lassosel';lbox.hidden=true;
+  lbox.innerHTML='<i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i>';area.append(lbox);
+  const lbar=document.createElement('div');lbar.className='shapebar lassobar';lbar.hidden=true;
+  lbar.innerHTML='<button type="button" class="lb-nice" title="Handschrift glätten und gerade ausrichten">✨ Schrift verschönern</button>'+
+    '<button type="button" class="lb-big" title="Vergrößern" aria-label="Vergrößern">A+</button><button type="button" class="lb-small" title="Verkleinern" aria-label="Verkleinern">A−</button>'+
+    '<button type="button" class="sb-del" title="Auswahl löschen" aria-label="Auswahl löschen">🗑</button><button type="button" class="sb-ok" title="Fertig" aria-label="Fertig">✓</button>';
+  document.body.append(lbar);
+  function bboxOf(items){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const add=(x,y)=>{x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)};
+    for(const s of items){if(isSh(s)){add(s.x,s.y);add(s.x+s.w,s.y+s.h)}else for(const q of s.p)add(q[0],q[1])}
+    const pad=8/(cv.offsetWidth||300);return{x:x0-pad,y:y0-pad,w:x1-x0+2*pad,h:y1-y0+2*pad}}
+  function inPoly(q,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];
+    if((a[1]>q[1])!==(b[1]>q[1])&&q[0]<(b[0]-a[0])*(q[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+  function lassoSelect(poly){const items=strokes.filter(s=>isSh(s)?inPoly([s.x+s.w/2,s.y+s.h/2],poly):s.p.filter(q=>inPoly(q,poly)).length>=.6*s.p.length);
+    if(!items.length){toast('Nichts ausgewählt – umkreise das Geschriebene vollständig.');return}
+    lsel={items,bb:bboxOf(items)};lbox.hidden=false;lbar.hidden=false;placeL()}
+  function lDeselect(){lsel=null;ldrag=null;lbox.hidden=true;lbar.hidden=true}
+  w._lDeselect=lDeselect;
+  function placeL(){if(!lsel)return;const W=cv.offsetWidth,b=lsel.bb;Object.assign(lbox.style,{left:b.x*W+'px',top:b.y*W+'px',width:b.w*W+'px',height:b.h*W+'px'});
+    const r=lbox.getBoundingClientRect(),bw=lbar.offsetWidth||330;let x=Math.max(8,Math.min(innerWidth-bw-8,r.left+r.width/2-bw/2)),y=r.bottom+10;
+    if(y+56>innerHeight)y=Math.max(8,r.top-56);lbar.style.left=x+'px';lbar.style.top=y+'px'}
+  addEventListener('scroll',()=>{if(lsel)placeL()},{passive:true,capture:true});
+  function applyT(snap,b0,b1){const kx=b1.w/b0.w,ky=b1.h/b0.h;lsel.items.forEach((s,i)=>{const o=snap[i];
+    if(isSh(s)){s.x=b1.x+(o.x-b0.x)*kx;s.y=b1.y+(o.y-b0.y)*ky;s.w=o.w*kx;s.h=o.h*ky}else s.p=o.p.map(q=>[b1.x+(q[0]-b0.x)*kx,b1.y+(q[1]-b0.y)*ky,q[2]])})}
+  const pushMulti=snap=>{hist.push({multi:lsel.items.map((s,i)=>[s,snap[i]])});save()};
+  function scaleSel(k){if(!lsel)return;const snap=clone(lsel.items),b0={...lsel.bb},b1={x:b0.x,y:b0.y,w:b0.w*k,h:b0.h*k};applyT(snap,b0,b1);lsel.bb=b1;pushMulti(snap);draw()}
+  lbox.addEventListener('pointerdown',e=>{if(!lsel)return;e.preventDefault();e.stopPropagation();try{lbox.setPointerCapture(e.pointerId)}catch(_){}
+    ldrag={h:e.target.dataset.h||'move',x:e.clientX,y:e.clientY,b0:{...lsel.bb},snap:clone(lsel.items),k:cv.getBoundingClientRect().width,id:e.pointerId}});
+  lbox.addEventListener('pointermove',e=>{if(!ldrag||e.pointerId!==ldrag.id)return;e.preventDefault();const dx=(e.clientX-ldrag.x)/ldrag.k,dy=(e.clientY-ldrag.y)/ldrag.k,b0=ldrag.b0;let b1;
+    if(ldrag.h==='move')b1={...b0,x:b0.x+dx,y:b0.y+dy};
+    else{const L=ldrag.h.includes('w'),T=ldrag.h.includes('n');const k=Math.max(.2,(b0.w+(L?-dx:dx))/b0.w);const nw=b0.w*k,nh=b0.h*k; // gleichmäßig skalieren
+      b1={x:L?b0.x+b0.w-nw:b0.x,y:T?b0.y+b0.h-nh:b0.y,w:nw,h:nh}}
+    applyT(ldrag.snap,b0,b1);lsel.bb=b1;draw()});
+  const lEnd=e=>{if(!ldrag||e.pointerId!==ldrag.id)return;const s=ldrag.snap;ldrag=null;pushMulti(s)};
+  lbox.addEventListener('pointerup',lEnd);lbox.addEventListener('pointercancel',lEnd);
+  ['touchstart','touchmove'].forEach(ev=>lbox.addEventListener(ev,e=>{if(e.cancelable)e.preventDefault()},{passive:false}));
+  lbar.addEventListener('pointerdown',e=>e.stopPropagation());
+  lbar.onclick=e=>{e.stopPropagation();const b=e.target.closest('button');if(!b||!lsel)return;
+    if(b.classList.contains('lb-nice')){const snap=clone(lsel.items);if(beautify(lsel.items)){pushMulti(snap);lsel.bb=bboxOf(lsel.items);draw();toast('✨ Schrift geglättet und ausgerichtet.')}else toast('In der Auswahl ist keine Handschrift.')}
+    else if(b.classList.contains('lb-big'))scaleSel(1.25);
+    else if(b.classList.contains('lb-small'))scaleSel(.8);
+    else if(b.classList.contains('sb-del')){const del=[];lsel.items.forEach(s=>{const i=strokes.indexOf(s);if(i>=0)del.push([i,s])});del.sort((a,b)=>a[0]-b[0]);
+      for(let j=del.length-1;j>=0;j--)strokes.splice(del[j][0],1);hist.push({del});lDeselect();save();draw()}
+    else if(b.classList.contains('sb-ok'))lDeselect()};
+  document.addEventListener('pointerdown',e=>{if(lsel&&!w.contains(e.target)&&!lbar.contains(e.target))lDeselect()},true);
+  function drawLasso(){draw();if(!lasso||lasso.length<2)return;const W=cv.width,d=devicePixelRatio||1;ctx.save();ctx.setLineDash([6*d,5*d]);ctx.lineWidth=1.6*d;ctx.strokeStyle='#2f6fd6';
+    ctx.fillStyle='rgba(47,111,214,.06)';ctx.beginPath();ctx.moveTo(lasso[0][0]*W,lasso[0][1]*W);for(const q of lasso)ctx.lineTo(q[0]*W,q[1]*W);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
+
+  /* ---- Schrift verschönern: Zeilen gerade ausrichten, Striche glätten, gleichmäßige Strichstärke ---- */
+  function beautify(items){const cw=cv.getBoundingClientRect().width||300,lh=38/cw,step=1.4/cw;
+    const st=items.filter(s=>!isSh(s)&&!s.h&&s.p.length>1);if(!st.length)return false;
+    const info=st.map(s=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const q of s.p){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}
+      return{s,cx:(x0+x1)/2,cy:(y0+y1)/2,h:y1-y0}}).sort((a,b)=>a.cy-b.cy);
+    const lines=[];for(const it of info){const L=lines.find(l=>Math.abs(l.cy-it.cy)<.55*lh);if(L){L.items.push(it);L.cy=L.items.reduce((a,b)=>a+b.cy,0)/L.items.length}else lines.push({cy:it.cy,items:[it]})}
+    for(const L of lines){const n=L.items.length;if(n<3)continue;
+      const mx=L.items.reduce((a,b)=>a+b.cx,0)/n,my=L.items.reduce((a,b)=>a+b.cy,0)/n;let sxy=0,sxx=0;for(const it of L.items){sxy+=(it.cx-mx)*(it.cy-my);sxx+=(it.cx-mx)**2}
+      if(!sxx)continue;const ang=Math.atan(Math.max(-.3,Math.min(.3,sxy/sxx)));if(Math.abs(ang)<.012)continue;const c=Math.cos(-ang),s=Math.sin(-ang);
+      for(const it of L.items)it.s.p=it.s.p.map(q=>{const dx=q[0]-mx,dy=q[1]-my;return[mx+dx*c-dy*s,my+dx*s+dy*c,q[2]]});
+      // Buchstaben einer Zeile auf eine gemeinsame Mittellinie ziehen (sanft)
+      const mid=L.items.reduce((a,b)=>a+b.cy,0)/n;for(const it of L.items){if(it.h>.9*lh)continue;let y0=1e9,y1=-1e9;for(const q of it.s.p){y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}
+        const off=(mid-(y0+y1)/2)*.35;if(Math.abs(off)<lh*.3)it.s.p=it.s.p.map(q=>[q[0],q[1]+off,q[2]])}}
+    for(const s of st){const p=s.p,out=[p[0]];let acc=0;
+      for(let i=1;i<p.length;i++){let a=out[out.length-1],b=p[i],dd=Math.hypot(b[0]-a[0],b[1]-a[1]);
+        while(acc+dd>=step){const t=(step-acc)/dd,np=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,(a[2]||.5)];out.push(np);a=np;dd=Math.hypot(b[0]-a[0],b[1]-a[1]);acc=0}acc+=dd}
+      out.push(p[p.length-1]);let q=out;
+      for(let pass=0;pass<2;pass++){const r=[q[0]];for(let i=1;i<q.length-1;i++){const a=q[Math.max(0,i-2)],b=q[i-1],c=q[i],d=q[i+1],e=q[Math.min(q.length-1,i+2)];
+        r.push([(a[0]+2*b[0]+3*c[0]+2*d[0]+e[0])/9,(a[1]+2*b[1]+3*c[1]+2*d[1]+e[1])/9,c[2]])}r.push(q[q.length-1]);q=r}
+      const avg=Math.max(.35,Math.min(.7,p.reduce((a,b)=>a+(b[2]||.5),0)/p.length));s.p=q.map(z=>[z[0],z[1],avg])}
+    return true}
+
   const accept=e=>!(penSeen&&e.pointerType==='touch'); // nach dem ersten Stift-Kontakt zeichnet nur noch der Stift
-  cv.addEventListener('pointerdown',e=>{const er=w.classList.contains('erase')||(e.buttons&32);if(!(w.classList.contains('ink')||er)||!accept(e)||pid!==null)return;
+  cv.addEventListener('pointerdown',e=>{if(w.classList.contains('lasso')){if(!accept(e)||pid!==null)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+      pid=e.pointerId;closePop();lDeselect();deselect();lasso=[pt(e)];return}
+    const er=w.classList.contains('erase')||(e.buttons&32);if(!(w.classList.contains('ink')||er)||!accept(e)||pid!==null)return;if(lsel)lDeselect();
     e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}pid=e.pointerId;closePop();if(selS)deselect();shapeDone=false;
     if(er){erasing=[];eraseAt(pt(e))}else{const hl=w.classList.contains('hl');cur={p:[pt(e)],c:hl?hlCol:penCol};if(hl)cur.h=1;strokes.push(cur);draw();
       anchor=[e.clientX,e.clientY];downAt=Date.now();if(!hl)armDwell()}});
   cv.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;e.preventDefault();
     if(e.pointerType==='pen'&&e.buttons===0)return; // Stift schwebt nur – nicht schreiben
     if(shapeDone)return;
+    if(lasso){const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const c of ev)lasso.push(pt(c));drawLasso();return}
     const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];
     if(erasing){for(const c of ev)eraseAt(pt(c))}else if(cur){for(const c of ev)cur.p.push(pt(c));draw();
       if(Math.hypot(e.clientX-anchor[0],e.clientY-anchor[1])>5){anchor=[e.clientX,e.clientY];if(!cur.h)armDwell()}}});
   const end=e=>{if(e.pointerId!==pid)return;pid=null;clearTimeout(dwell);
+    if(lasso){const poly=lasso;lasso=null;draw();if(poly.length>5)lassoSelect(poly);return}
     if(erasing){if(erasing.length){hist.push({del:erasing});save()}erasing=null}
     else if(cur){const q=cur.p[0],tap=cur.p.every(z=>Math.hypot(z[0]-q[0],z[1]-q[1])*cv.getBoundingClientRect().width<5)&&Date.now()-downAt<350;
       const tgt=tap&&!cur.h?[...strokes].reverse().find(s=>isSh(s)&&hitShape({...s,f:1},q,6/cv.getBoundingClientRect().width)):null;
@@ -1121,13 +1204,14 @@ $$('.write').forEach(w=>{
     shapeDone=false};
   cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
   // iOS: Lange-Drücken/Stift-Ziehen darf keine Markierung, Lupe oder Scribble auslösen
-  const active=()=>w.classList.contains('ink')||w.classList.contains('erase');
+  const active=()=>w.classList.contains('ink')||w.classList.contains('erase')||w.classList.contains('lasso');
   ['touchstart','touchmove'].forEach(ev=>cv.addEventListener(ev,e=>{if(active()&&e.cancelable)e.preventDefault()},{passive:false}));
   ['selectstart','contextmenu','dragstart'].forEach(ev=>w.addEventListener(ev,e=>{if(active())e.preventDefault()}));
   const tools=$('.write-tools',w),[bk,bp,bu]=$$('button',tools);
   const mk=(cls,title,html)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.title=title;b.setAttribute('aria-label',title);b.innerHTML=html;return b};
   const bh=mk('wt-hl','Textmarker: funktionelle Gruppe markieren',MARKER),bc=mk('wt-col','Farbe wählen','<span class="dot"></span>'),be=mk('wt-erase','Radiergummi: Striche wegradieren',ERASER);
-  bp.after(bh);bh.after(bc);bu.before(be);
+  const bl=mk('wt-lasso','Lasso: Geschriebenes umkreisen, um es zu verschieben, zu vergrößern oder zu verschönern',LASSO),bn=mk('wt-nice','Schrift verschönern (alles in diesem Feld)','✨');
+  bp.after(bh);bh.after(bc);bu.before(be);be.before(bl);bu.after(bn);
   const pop=document.createElement('div');pop.className='colpop';pop.hidden=true;
   const row=(lab,cols,hl)=>`<div class="cp-row"><span class="cp-lab">${lab}</span>`+cols.map(([c,n])=>`<button type="button" class="sw${hl?' hl':''}" data-c="${c}" data-hl="${hl?1:0}" title="${lab}: ${n}" aria-label="${lab} ${n}" style="background:${c}"></button>`).join('')+'</div>';
   pop.innerHTML=row('Stift',PENCOLS,false)+row('Textmarker',HLCOLS,true);tools.append(pop);
@@ -1135,12 +1219,15 @@ $$('.write').forEach(w=>{
   const isHL=()=>w.classList.contains('hl');
   const paint=()=>{const c=isHL()?hlCol:penCol;$('.dot',bc).style.background=c;$$('.sw',pop).forEach(s=>s.classList.toggle('sel',s.dataset.c===(s.dataset.hl==='1'?hlCol:penCol)))};
   document.addEventListener('colchange',paint);
-  const mode=m=>{deselect();w.classList.toggle('ink',m==='pen'||m==='hl');w.classList.toggle('hl',m==='hl');w.classList.toggle('erase',m==='erase');
-    bk.classList.toggle('on',m==='key');bp.classList.toggle('on',m==='pen');bh.classList.toggle('on',m==='hl');be.classList.toggle('on',m==='erase');paint()};
+  const mode=m=>{deselect();lDeselect();w.classList.toggle('lasso',m==='lasso');w.classList.toggle('ink',m==='pen'||m==='hl');w.classList.toggle('hl',m==='hl');w.classList.toggle('erase',m==='erase');
+    bk.classList.toggle('on',m==='key');bp.classList.toggle('on',m==='pen');bh.classList.toggle('on',m==='hl');be.classList.toggle('on',m==='erase');bl.classList.toggle('on',m==='lasso');paint()};
   bk.onclick=()=>{mode('key');closePop();ta.focus()};
   bp.onclick=()=>{mode('pen');closePop();ta.blur()};
   bh.onclick=()=>{mode(isHL()?'pen':'hl');closePop();ta.blur()};
   be.onclick=()=>{mode(w.classList.contains('erase')?'pen':'erase');closePop();ta.blur()};
+  bl.onclick=()=>{mode(w.classList.contains('lasso')?'pen':'lasso');closePop();ta.blur()};
+  bn.onclick=()=>{const items=lsel?lsel.items:strokes;const snap=clone(items),objs=items.slice();
+    if(beautify(items)){hist.push({multi:objs.map((s,i)=>[s,snap[i]])});save();if(lsel)lsel.bb=bboxOf(lsel.items);draw();toast('✨ Schrift geglättet und ausgerichtet.')}else toast('Hier gibt es noch keine Handschrift zum Verschönern.')};
   bc.onclick=e=>{e.stopPropagation();const o=pop.hidden;$$('.colpop').forEach(p=>p.hidden=true);pop.hidden=!o;paint()};
   pop.onclick=e=>{e.stopPropagation();const s=e.target.closest('.sw');if(!s)return;
     if(s.dataset.hl==='1'){hlCol=s.dataset.c;put('hlCol',hlCol);mode('hl')}else{penCol=s.dataset.c;put('penCol',penCol);mode('pen')}
@@ -1148,6 +1235,7 @@ $$('.write').forEach(w=>{
   bu.title='Rückgängig';
   bu.onclick=()=>{const h=hist.pop();
     if(!h){strokes.pop()}
+    else if(h.multi){h.multi.forEach(([o,p])=>{Object.keys(o).forEach(k=>delete o[k]);Object.assign(o,clone(p))});if(lsel)lsel.bb=bboxOf(lsel.items)}
     else if(h.mod){Object.keys(h.mod).forEach(k=>delete h.mod[k]);Object.assign(h.mod,h.prev);if(selS===h.mod)syncBar()}
     else if(h.add){const i=strokes.lastIndexOf(h.add);if(i>=0)strokes.splice(i,1);if(h.add===selS)deselect()}
     else if(h.del){for(let j=h.del.length-1;j>=0;j--){const[i,s]=h.del[j];strokes.splice(Math.min(i,strokes.length),0,s)}}
