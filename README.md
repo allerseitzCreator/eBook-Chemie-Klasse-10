@@ -41,6 +41,20 @@ Die gesamte App steckt in einer einzigen Datei: `index.html` (inklusive Schrift,
 - Natürlicher klingen die „Premium“-Stimmen: iPad → Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch.
 - **Eigene Aufnahmen:** Im Menü den *Einsprech-Modus* einschalten, Texte über 🎙 einsprechen, dann *Aufnahmen als ZIP exportieren*. ZIP entpacken und den Inhalt des Ordners `audio` (Audiodateien und `index.json`) hier im Repository in den Ordner `audio/` hochladen. Danach hören alle Schülerinnen und Schüler die eingesprochene Stimme statt der Computerstimme.
 
+## Offline arbeiten
+
+Nach dem ersten Öffnen mit Internet funktioniert das eBook auch **ohne Internetverbindung** (Service Worker `sw.js`):
+
+- das komplette eBook mit allen Übungen, Hilfen, Schreibflächen, Kamera, Audioaufnahmen und Vorlesen,
+- die eingebundenen Anwendungen im Ordner `apps/` (Organisch oder nicht?, Advance Organizer, Löslichkeit organischer Stoffe) – sie öffnen sich in einem Vollbild-Fenster innerhalb des eBooks,
+- eingesprochene Audios (`audio/`) und das Video (`media/zuckerverkohlung.mp4`), die beim Öffnen mit Internet automatisch auf das Gerät geladen werden.
+
+Mit Internet wird immer die neueste Fassung geladen; offline wird die zuletzt gespeicherte verwendet. Externe Anwendungen (TaskCards) sind mit „nur mit Internet“ gekennzeichnet.
+
+Neue Anwendungen: HTML-Datei in `apps/` ablegen und in `sw.js` in die Liste `CORE` eintragen.
+
+Hinweis: „Organisch oder nicht?“ lädt die Schrift *Archivo* von Google Fonts; ohne Internet wird automatisch die Systemschrift verwendet.
+
 ## Videos
 
 Kapitel 1.1 öffnet beim Antippen ein Video-Fenster (Zuckerverkohlung mit konzentrierter Schwefelsäure). Das Video wird als `media/zuckerverkohlung.mp4` in dieses Repository hochgeladen (GitHub: Ordner `media` → *Add file → Upload files*). Solange die Datei fehlt, zeigt das Fenster einen Hinweis, dass das Video folgt.
