@@ -1497,7 +1497,10 @@ $$('.names').forEach(n=>{const ins=$$('input',n),id=n.dataset.id;
   $('.check',n).onclick=()=>{let k=0;ins.forEach(x=>{const ok=JSON.parse(x.dataset.ok).map(norm).includes(norm(x.value));x.classList.toggle('right',ok);x.classList.toggle('wrong',!ok);
     x.nextElementSibling.textContent=ok?'✓':'✗';k+=ok;
     const hb=x.parentElement.querySelector('.nhint');if(hb){if(ok||!x.dataset.hint){hb.hidden=true}else{const H=JSON.parse(x.dataset.hint),v=norm(x.value);
-      let txt=H.d;for(const [p,tx] of H.p||[]){try{if(v&&new RegExp(p,'i').test(v)){txt=tx;break}}catch(_){}}
+      const strip=s=>s.replace(/[-,.]/g,''),okl=JSON.parse(x.dataset.ok).map(norm);
+      let txt=H.d;
+      if(v&&okl.some(o=>strip(o)===strip(v)))txt='Die Positionen stimmen! Es fehlen nur Satzzeichen: Zwischen Zahl und Wort steht ein <b>Bindestrich</b> (z. B. Pentan-2-ol), mehrere Zahlen werden durch <b>Kommata</b> getrennt (z. B. 2,3-Dimethyl…).';
+      else for(const [p,tx] of H.p||[]){try{if(v&&(new RegExp(p,'i').test(v)||new RegExp(p.replace(/[-,]/g,''),'i').test(strip(v)))){txt=tx;break}}catch(_){}}
       hb.innerHTML='<b>Hilfe:</b> '+(v?txt:'Trage zuerst einen Namen ein. '+H.d);hb.hidden=false}}});$('.score',n).textContent=`${k} von ${ins.length} richtig`;if(k===ins.length)solved(id)};
   $('.show',n).onclick=()=>{ins.forEach(x=>{const a=JSON.parse(x.dataset.ok)[0];x.placeholder=a;x.nextElementSibling.textContent='💡'});toast('Lösungen stehen grau in den Feldern')};
 });
