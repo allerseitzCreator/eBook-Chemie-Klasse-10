@@ -1517,10 +1517,10 @@ $$('.names').forEach(n=>{const ins=$$('input',n),id=n.dataset.id;
     if(k===ins.length)solved(id)};
   $('.show',n).onclick=()=>{ins.forEach(x=>{const m=match(x),a=okList(x)[0];
       if(m){x.value=pretty(m);x.classList.add('right');x.classList.remove('wrong');x.nextElementSibling.textContent='✓';const hb=hintOf(x);if(hb)hb.hidden=true}
-      else if(!x.value.trim()){x.placeholder=pretty(a);x.nextElementSibling.textContent='💡'}
+      else if(!x.value.trim()){return}  // leere Felder: keine Lösung anzeigen
       else{const hb=hintOf(x)||(()=>{const d=document.createElement('div');d.className='nhint';x.parentElement.append(d);return d})();
         hb.innerHTML='<b>Lösung:</b> '+pretty(a);hb.hidden=false;x.nextElementSibling.textContent='💡'}});
-    save();toast('Lösungen eingeblendet')};
+    save();toast(ins.some(x=>x.value.trim())?'Lösungen zu deinen Einträgen eingeblendet':'Trage zuerst einen Namen ein – dann kannst du ihn mit der Lösung vergleichen.')};
   $('.again',n).onclick=()=>{ins.forEach(x=>{x.value='';x.placeholder='Name eingeben';clearRow(x)});$('.score',n).textContent='';save();ins[0]&&ins[0].focus({preventScroll:true});toast('Übung zurückgesetzt – viel Erfolg!')};
 });
 // Rechnen
