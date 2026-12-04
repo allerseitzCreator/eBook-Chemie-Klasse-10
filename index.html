@@ -186,6 +186,9 @@ ol.steps li{margin:6px 0}
 .merkew .write{margin:8px 0 6px;background:#fff}
 .merkew .lockhint{display:block;font-size:14px;margin-top:6px}
 .merkew:not(.locked) .lockhint{display:none}
+.merkew.locked .lockhint{display:flex;align-items:center;gap:12px}
+.mk-enter{flex:none;border:0;border-radius:10px;padding:9px 16px;font:600 15px inherit;color:#fff;background:var(--red);cursor:pointer;box-shadow:0 2px 6px #0002}
+.mk-enter[aria-disabled="true"]{background:#c9ced5;box-shadow:none;cursor:not-allowed}
 .merke.merkew.locked{background:var(--sky-l);border-style:solid;border-color:#cfe9fa}
 .merke.merkew.locked .ic{filter:none;opacity:1}
 .write.ink .write-area canvas{pointer-events:auto;touch-action:none}
@@ -373,7 +376,7 @@ table.mini th{background:#1F5FBF}
 @page{size:A4;margin:0}
 @media print{
   body{background:#fff}
-  .bar,.drawer,.scrim,.modal,.vmodal,.a2hs,.appwin,.netpill,.vc-play,.write-tools,.hint-row,.check,.show,.reset,.step,.speak,.recbtn,.redo,.toast,.lc-go,.rec,.audio-del,.mv,.foot{display:none!important}
+  .bar,.drawer,.scrim,.modal,.vmodal,.a2hs,.appwin,.netpill,.vc-play,.write-tools,.mk-enter,.hint-row,.check,.show,.reset,.step,.speak,.recbtn,.redo,.toast,.lc-go,.rec,.audio-del,.mv,.foot{display:none!important}
   main{padding:0}
   .pg{zoom:1!important;box-shadow:none;margin:0;border-radius:0;break-after:page;width:210mm;height:297mm}
   .pg.grow{height:auto}
@@ -456,7 +459,7 @@ table.mini th{background:#1F5FBF}
 <button class="vidcard" data-video="{&quot;yt&quot;: null, &quot;local&quot;: &quot;media/zuckerverkohlung.mp4&quot;, &quot;title&quot;: &quot;Video: Zucker verkohlt mit konzentrierter Schwefelsäure&quot;, &quot;info&quot;: &quot;Konzentrierte Schwefelsäure entzieht dem Zucker die Elemente des Wassers. Zurück bleibt eine schwarze, poröse Masse aus &lt;b&gt;Kohlenstoff&lt;/b&gt; – der Wasserdampf bläht sie auf. Zucker ist also eine &lt;b&gt;Kohlenstoffverbindung&lt;/b&gt;: C₁₂H₂₂O₁₁ → 12 C + 11 H₂O.&lt;br&gt;⚠️ Nur als Lehrerversuch unter dem Abzug: Konzentrierte Schwefelsäure ist stark ätzend, es entstehen ätzende Dämpfe.&quot;, &quot;credit&quot;: &quot;&quot;}"><img class="ic big" data-ic="film" alt=""><span class="vc-body"><span class="lc-kicker">Video</span><span class="lc-title">Video: Zucker verkohlt mit konzentrierter Schwefelsäure</span><span class="lc-desc">Tippe auf das Bild, um das Video zu öffnen. Beobachte genau: Was bleibt vom weißen Zucker übrig?</span></span><span class="vc-play" aria-hidden="true">▶</span></button>
 <div class="write grid" data-id="w-5840b327" style="--lines:6"><div class="write-top"><span class="write-label">Beobachtung (Demonstrationsexperiment und Video):</span><span class="write-tools"><button class="wt-key on" title="Tippen">⌨︎</button><button class="wt-pen" title="Stift">✎</button><button class="wt-undo" title="Letzten Strich löschen">↶</button></span></div><div class="write-area"><textarea aria-label="Beobachtung (Demonstrationsexperiment und Video):"></textarea><canvas></canvas></div></div>
 <div class="write grid" data-id="w-f60188ae" style="--lines:6"><div class="write-top"><span class="write-label">Erklärung:</span><span class="write-tools"><button class="wt-key on" title="Tippen">⌨︎</button><button class="wt-pen" title="Stift">✎</button><button class="wt-undo" title="Letzten Strich löschen">↶</button></span></div><div class="write-area"><textarea aria-label="Erklärung:"></textarea><canvas></canvas></div></div>
-<aside class="merke merkew lockable locked" data-id="mk-bb625056" data-after="w-77419b7d"><img class="ic big" data-ic="brain" alt=""><div class="mk-body"><div class="box-title">Merke</div><div class="write" data-id="w-77419b7d" style="--lines:6"><div class="write-top"><span class="write-label">Formuliere mit deinen Worten: Was ist organische Chemie? Nutze deine Beobachtungen zur Zuckerverkohlung.</span><span class="write-tools"><button class="wt-key on" title="Tippen">⌨︎</button><button class="wt-pen" title="Stift">✎</button><button class="wt-undo" title="Letzten Strich löschen">↶</button></span></div><div class="write-area"><textarea aria-label="Formuliere mit deinen Worten: Was ist organische Chemie? Nutze deine Beobachtungen zur Zuckerverkohlung."></textarea><canvas></canvas></div></div><div class="lockhint">🔒 Wenn du deinen Merksatz aufgeschrieben hast, erscheint hier ein Lösungsvorschlag zum Vergleichen.</div><div class="mk-text"><p><b>Lösungsvorschlag:</b> Die <b>organische Chemie</b> ist die Chemie der <b>Kohlenstoffverbindungen</b>. Ausgenommen sind einige einfache Verbindungen wie Kohlenstoffmonooxid, Kohlenstoffdioxid, Kohlensäure und ihre Salze (Carbonate) – sie zählt man zur anorganischen Chemie.</p></div></div></aside>
+<aside class="merke merkew lockable locked" data-id="mk-bb625056" data-after="w-77419b7d"><img class="ic big" data-ic="brain" alt=""><div class="mk-body"><div class="box-title">Merke</div><div class="write" data-id="w-77419b7d" style="--lines:6"><div class="write-top"><span class="write-label">Formuliere mit deinen Worten: Was ist organische Chemie? Nutze deine Beobachtungen zur Zuckerverkohlung.</span><span class="write-tools"><button class="wt-key on" title="Tippen">⌨︎</button><button class="wt-pen" title="Stift">✎</button><button class="wt-undo" title="Letzten Strich löschen">↶</button></span></div><div class="write-area"><textarea aria-label="Formuliere mit deinen Worten: Was ist organische Chemie? Nutze deine Beobachtungen zur Zuckerverkohlung."></textarea><canvas></canvas></div></div><div class="lockhint"><button class="mk-enter" type="button" aria-disabled="true">⏎ Eingabe</button><span>🔒 Schreibe deinen Merksatz auf und tippe dann auf <b>Eingabe</b> – erst dann erscheint ein Lösungsvorschlag zum Vergleichen.</span></div><div class="mk-text"><p><b>Lösungsvorschlag:</b> Die <b>organische Chemie</b> ist die Chemie der <b>Kohlenstoffverbindungen</b>. Ausgenommen sind einige einfache Verbindungen wie Kohlenstoffmonooxid, Kohlenstoffdioxid, Kohlensäure und ihre Salze (Carbonate) – sie zählt man zur anorganischen Chemie.</p></div></div></aside>
 <div class="pgbreak" aria-hidden="true"></div>
 <h2 id="k1-s2">1.2 Das Kohlenstoff-Atom – ein Baumeister</h2>
 <p>Ein Kohlenstoff-Atom besitzt <b>vier Valenzelektronen</b>. Nach der Edelgasregel bildet es deshalb <b>vier Elektronenpaarbindungen</b> aus (es ist <i>vierbindig</i>). Kohlenstoff-Atome können sich untereinander zu <b>Ketten</b>, <b>Verzweigungen</b> und <b>Ringen</b> verbinden und <b>Mehrfachbindungen</b> eingehen. Deshalb gibt es mehrere Millionen organische Verbindungen.</p>
@@ -1098,8 +1101,14 @@ updateProgress();
 $$('.merke.lockable').forEach(mk=>{const id=mk.dataset.id,w=$(`.write[data-id="${mk.dataset.after}"]`);if(!w){mk.classList.remove('locked');return}
   const open=anim=>{if(!mk.classList.contains('locked'))return;mk.classList.remove('locked');put('unlock:'+id,1);
     if(anim){mk.classList.add('just-opened');toast('Merksatz freigeschaltet ✓')}};
-  const check=anim=>{const t=$('textarea',w).value.trim(),ink=w._strokes?w._strokes().length:0;if(t.length>=15||ink>=3)open(anim)};
+  const filled=()=>{const t=$('textarea',w).value.trim(),ink=w._strokes?w._strokes().length:0;return t.length>=15||ink>=3};
   get('unlock:'+id).then(v=>{if(v)open(false)});
+  const eb=$('.mk-enter',mk);
+  if(eb){const upd=()=>eb.setAttribute('aria-disabled',filled()?'false':'true');
+    w.addEventListener('input',debounce(upd,200));w.addEventListener('pointerup',()=>setTimeout(upd,80));setTimeout(upd,900);
+    eb.onclick=()=>{if(filled())open(true);else{toast('Trage zuerst deinen Merksatz ein.');$('textarea',w).focus()}};
+    return}
+  const check=anim=>{if(filled())open(anim)};
   w.addEventListener('input',debounce(()=>check(true),700));
   w.addEventListener('pointerup',()=>setTimeout(()=>check(true),80));
   setTimeout(()=>check(false),900);
