@@ -1133,7 +1133,7 @@ $$('.write').forEach(w=>{
     if(y+56>innerHeight)y=Math.max(8,r.top-56);lbar.style.left=x+'px';lbar.style.top=y+'px'}
   addEventListener('scroll',()=>{if(lsel)placeL()},{passive:true,capture:true});
   function applyT(snap,b0,b1){const kx=b1.w/b0.w,ky=b1.h/b0.h;lsel.items.forEach((s,i)=>{const o=snap[i];
-    if(isSh(s)){s.x=b1.x+(o.x-b0.x)*kx;s.y=b1.y+(o.y-b0.y)*ky;s.w=o.w*kx;s.h=o.h*ky}else s.p=o.p.map(q=>[b1.x+(q[0]-b0.x)*kx,b1.y+(q[1]-b0.y)*ky,q[2]])})}
+    if(isSh(s)){s.x=b1.x+(o.x-b0.x)*kx;s.y=b1.y+(o.y-b0.y)*ky;s.w=o.w*kx;s.h=o.h*ky}else{s.p=o.p.map(q=>[b1.x+(q[0]-b0.x)*kx,b1.y+(q[1]-b0.y)*ky,q[2]]);if(o.raw)s.raw=o.raw.map(q=>[b1.x+(q[0]-b0.x)*kx,b1.y+(q[1]-b0.y)*ky,q[2]])}})}
   const pushMulti=snap=>{hist.push({multi:lsel.items.map((s,i)=>[s,snap[i]])});save()};
   function scaleSel(k){if(!lsel)return;const snap=clone(lsel.items),b0={...lsel.bb},b1={x:b0.x,y:b0.y,w:b0.w*k,h:b0.h*k};applyT(snap,b0,b1);lsel.bb=b1;pushMulti(snap);draw()}
   lbox.addEventListener('pointerdown',e=>{if(!lsel)return;e.preventDefault();e.stopPropagation();try{lbox.setPointerCapture(e.pointerId)}catch(_){}
@@ -1158,26 +1158,40 @@ $$('.write').forEach(w=>{
   function drawLasso(){draw();if(!lasso||lasso.length<2)return;const W=cv.width,d=devicePixelRatio||1;ctx.save();ctx.setLineDash([6*d,5*d]);ctx.lineWidth=1.6*d;ctx.strokeStyle='#2f6fd6';
     ctx.fillStyle='rgba(47,111,214,.06)';ctx.beginPath();ctx.moveTo(lasso[0][0]*W,lasso[0][1]*W);for(const q of lasso)ctx.lineTo(q[0]*W,q[1]*W);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
 
-  /* ---- Schrift verschönern: Zeilen gerade ausrichten, Striche glätten, gleichmäßige Strichstärke ---- */
-  function beautify(items){const cw=cv.getBoundingClientRect().width||300,lh=38/cw,step=1.4/cw;
-    const st=items.filter(s=>!isSh(s)&&!s.h&&s.p.length>1);if(!st.length)return false;
-    const info=st.map(s=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const q of s.p){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}
-      return{s,cx:(x0+x1)/2,cy:(y0+y1)/2,h:y1-y0}}).sort((a,b)=>a.cy-b.cy);
+  /* ---- Schrift verschönern: Zeilen gerade ausrichten, Neigung aufrichten, Buchstaben auf eine Höhe, Striche glätten ----
+     Es wird immer vom Original (s.raw) ausgegangen: mehrfaches Antippen verändert nichts weiter. */
+  function rdp(p,eps){if(p.length<3)return p.slice();let dm=0,ix=0;const a=p[0],b=p[p.length-1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1e-9;
+    for(let i=1;i<p.length-1;i++){const d=Math.abs(dy*p[i][0]-dx*p[i][1]+b[0]*a[1]-b[1]*a[0])/L;if(d>dm){dm=d;ix=i}}
+    if(dm>eps){const l=rdp(p.slice(0,ix+1),eps),r=rdp(p.slice(ix),eps);return l.slice(0,-1).concat(r)}return[a,b]}
+  function spline(p,n){if(p.length<3)return p.slice();const o=[];const P=i=>p[Math.max(0,Math.min(p.length-1,i))];
+    for(let i=0;i<p.length-1;i++){const p0=P(i-1),p1=P(i),p2=P(i+1),p3=P(i+2);
+      for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t;o.push([0,1].map(j=>.5*((2*p1[j])+(-p0[j]+p2[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t3)))}}
+    o.push(p[p.length-1].slice(0,2));return o}
+  function beautify(items){const cw=cv.getBoundingClientRect().width||300,lh=38/cw;
+    const st=items.filter(s=>!isSh(s)&&!s.h&&(s.raw||s.p).length>1);if(!st.length)return false;
+    const src=new Map();for(const s of st){if(!s.raw)s.raw=s.p.map(q=>q.slice());src.set(s,s.raw.map(q=>q.slice()))}
+    const box=q=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const z of q){x0=Math.min(x0,z[0]);x1=Math.max(x1,z[0]);y0=Math.min(y0,z[1]);y1=Math.max(y1,z[1])}return{x0,x1,y0,y1,cx:(x0+x1)/2,cy:(y0+y1)/2,h:y1-y0}};
+    const info=st.map(s=>({s,...box(src.get(s))})).sort((a,b)=>a.cy-b.cy);
     const lines=[];for(const it of info){const L=lines.find(l=>Math.abs(l.cy-it.cy)<.55*lh);if(L){L.items.push(it);L.cy=L.items.reduce((a,b)=>a+b.cy,0)/L.items.length}else lines.push({cy:it.cy,items:[it]})}
-    for(const L of lines){const n=L.items.length;if(n<3)continue;
-      const mx=L.items.reduce((a,b)=>a+b.cx,0)/n,my=L.items.reduce((a,b)=>a+b.cy,0)/n;let sxy=0,sxx=0;for(const it of L.items){sxy+=(it.cx-mx)*(it.cy-my);sxx+=(it.cx-mx)**2}
-      if(!sxx)continue;const ang=Math.atan(Math.max(-.3,Math.min(.3,sxy/sxx)));if(Math.abs(ang)<.012)continue;const c=Math.cos(-ang),s=Math.sin(-ang);
-      for(const it of L.items)it.s.p=it.s.p.map(q=>{const dx=q[0]-mx,dy=q[1]-my;return[mx+dx*c-dy*s,my+dx*s+dy*c,q[2]]});
-      // Buchstaben einer Zeile auf eine gemeinsame Mittellinie ziehen (sanft)
-      const mid=L.items.reduce((a,b)=>a+b.cy,0)/n;for(const it of L.items){if(it.h>.9*lh)continue;let y0=1e9,y1=-1e9;for(const q of it.s.p){y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}
-        const off=(mid-(y0+y1)/2)*.35;if(Math.abs(off)<lh*.3)it.s.p=it.s.p.map(q=>[q[0],q[1]+off,q[2]])}}
-    for(const s of st){const p=s.p,out=[p[0]];let acc=0;
-      for(let i=1;i<p.length;i++){let a=out[out.length-1],b=p[i],dd=Math.hypot(b[0]-a[0],b[1]-a[1]);
-        while(acc+dd>=step){const t=(step-acc)/dd,np=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,(a[2]||.5)];out.push(np);a=np;dd=Math.hypot(b[0]-a[0],b[1]-a[1]);acc=0}acc+=dd}
-      out.push(p[p.length-1]);let q=out;
-      for(let pass=0;pass<2;pass++){const r=[q[0]];for(let i=1;i<q.length-1;i++){const a=q[Math.max(0,i-2)],b=q[i-1],c=q[i],d=q[i+1],e=q[Math.min(q.length-1,i+2)];
-        r.push([(a[0]+2*b[0]+3*c[0]+2*d[0]+e[0])/9,(a[1]+2*b[1]+3*c[1]+2*d[1]+e[1])/9,c[2]])}r.push(q[q.length-1]);q=r}
-      const avg=Math.max(.35,Math.min(.7,p.reduce((a,b)=>a+(b[2]||.5),0)/p.length));s.p=q.map(z=>[z[0],z[1],avg])}
+    for(const L of lines){const n=L.items.length,mx=L.items.reduce((a,b)=>a+b.cx,0)/n,my=L.items.reduce((a,b)=>a+b.cy,0)/n;
+      const mapAll=f=>L.items.forEach(it=>src.set(it.s,src.get(it.s).map(f)));
+      // 1) Zeile waagerecht drehen
+      if(n>=2){let sxy=0,sxx=0;for(const it of L.items){sxy+=(it.cx-mx)*(it.cy-my);sxx+=(it.cx-mx)**2}
+        if(sxx){const ang=Math.atan(Math.max(-.35,Math.min(.35,sxy/sxx))),c=Math.cos(-ang),s=Math.sin(-ang);
+          if(Math.abs(ang)>.005)mapAll(q=>{const dx=q[0]-mx,dy=q[1]-my;return[mx+dx*c-dy*s,my+dx*s+dy*c,q[2]]})}}
+      // 2) Schräglage aufrichten (Neigung der senkrechten Striche)
+      let sw=0,ss=0;for(const it of L.items){const q=src.get(it.s);for(let i=1;i<q.length;i++){const dx=q[i][0]-q[i-1][0],dy=q[i][1]-q[i-1][1],l=Math.hypot(dx,dy);
+        if(l>0&&Math.abs(dy)>1.6*Math.abs(dx)){ss+=dx/dy*l;sw+=l}}}
+      if(sw>0){const k=Math.max(-.6,Math.min(.6,ss/sw))*.85;if(Math.abs(k)>.02)mapAll(q=>[q[0]-k*(q[1]-my),q[1],q[2]])}
+      // 3) kleine Buchstaben auf eine gemeinsame Mittellinie und ähnliche Höhe bringen
+      const bx=L.items.map(it=>({it,...box(src.get(it.s))})),hs=bx.map(b=>b.h).sort((a,b)=>a-b),hm=hs[hs.length>>1]||lh*.4;
+      const mid=bx.reduce((a,b)=>a+b.cy,0)/bx.length;
+      for(const b of bx){if(b.h>1.6*hm||b.h<.25*hm)continue; // Ober-/Unterlängen und Punkte nicht verzerren
+        const k=1+(hm/b.h-1)*.5,off=(mid-b.cy)*.7;src.set(b.it.s,src.get(b.it.s).map(q=>[q[0],b.cy+off+(q[1]-b.cy)*k,q[2]]))}}
+    // 4) glätten: Zitter-Punkte entfernen und als weiche Kurve neu zeichnen (ohne die Form zu schrumpfen)
+    const eps=2.8/cw;
+    for(const s of st){const q=src.get(s);const avg=Math.max(.4,Math.min(.7,s.raw.reduce((a,b)=>a+(b[2]||.5),0)/s.raw.length));
+      const pts=q.length>2?spline(rdp(q,eps),8):q.map(z=>z.slice(0,2));s.p=pts.map(z=>[z[0],z[1],avg])}
     return true}
 
   const accept=e=>!(penSeen&&e.pointerType==='touch'); // nach dem ersten Stift-Kontakt zeichnet nur noch der Stift
