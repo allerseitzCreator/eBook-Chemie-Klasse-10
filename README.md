@@ -22,6 +22,13 @@ Interaktives Begleitbuch **„Organische Chemie – Klasse 10“** für das Gymn
 - Selbsteinschätzung am Kapitelende
 - Alle Einträge werden nur lokal im Browser des Geräts gespeichert; Sicherung als Datei exportierbar
 
+## Speichern der Schülereinträge
+
+- Alle Einträge werden nur lokal auf dem jeweiligen Gerät gespeichert (kein Server, keine Anmeldung, keine Synchronisation).
+- **Wichtig:** Das eBook zuerst über *Teilen → Zum Home-Bildschirm* installieren und dann nur noch dort öffnen. Im normalen Safari-Tab kann iPadOS gespeicherte Daten nach ca. 7 Tagen ohne Nutzung löschen; die Home-Bildschirm-App hat außerdem einen eigenen Speicher. Beim Öffnen in Safari erscheint dazu ein Hinweis.
+- Jedes Schreibfeld, jeder Foto-Platzhalter und jede Übung hat eine **feste Kennung** (abgeleitet aus Kapitel, Abschnitt und Beschriftung). Updates des eBooks übernehmen deshalb alle bisherigen Einträge; neue Inhalte können jederzeit ergänzt werden. Wird die Beschriftung eines bestehenden Feldes oder der Titel eines Abschnitts geändert, beginnt dieses Feld leer.
+- Regelmäßig über *Menü → Sicherung exportieren* sichern.
+
 ## Nutzung
 
 Die gesamte App steckt in einer einzigen Datei: `index.html` (inklusive Schrift, Icons und Grafiken, keine externen Abhängigkeiten).
