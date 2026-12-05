@@ -1780,7 +1780,9 @@ document.addEventListener('pointerdown',e=>{if(!ntPop.hidden&&!e.target.closest(
 const ntAll=[];
 $$('.nr-try').forEach(t=>{const inp=$('.nt-in',t),fb=$('.nt-fb',t),ok=JSON.parse(t.dataset.ok),id=t.dataset.id,nsol=JSON.parse(t.dataset.nsol||'[]'),boxes=$$('.nt-num',t);let wrong=0,st={col:{},num:{},name:''};
   const ecol=JSON.parse(t.dataset.col||'{}');
-  t._api={ecol:()=>ecol,setCol:(k,c)=>{if(!st.col[k]||st.col[k].toLowerCase()==='#222222'){st.col[k]=c;paint();save()}}};
+  t._api={ecol:()=>ecol,setCol:(k,c)=>{if(!st.col[k]||st.col[k].toLowerCase()==='#222222'){st.col[k]=c;paint();save()}},
+    setNums:m=>{if(!boxes.length||boxes.some(b=>b.value.trim()))return;boxes.forEach(b=>{st.num[b.dataset.k]=m[b.dataset.k]||''});paint();save()}};
+  const propNums=()=>{const g=t.dataset.grp;if(!g)return;const all=$$(`.nr-try[data-grp="${g}"]`),i=all.indexOf(t);all.slice(i+1).forEach(o=>o._api&&o._api.setNums(st.num))};
   const propagate=()=>{const g=t.dataset.grp;if(!g||colBad().length)return;const all=$$(`.nr-try[data-grp="${g}"]`),i=all.indexOf(t);
     all.slice(i+1).forEach(o=>{const oc=o._api&&o._api.ecol();if(!oc)return;Object.keys(ecol).forEach(k=>{if(oc[k]&&oc[k].toLowerCase()===ecol[k].toLowerCase()&&ecol[k].toLowerCase()!=='#222222')o._api.setCol(k,ecol[k])})})};
   const colBad=()=>Object.keys(ecol).filter(k=>((st.col[k]||'#222222').toLowerCase())!==ecol[k].toLowerCase());
@@ -1799,7 +1801,7 @@ $$('.nr-try').forEach(t=>{const inp=$('.nt-in',t),fb=$('.nt-fb',t),ok=JSON.parse
   function checkNums(show){if(!boxes.length)return;const v={};boxes.forEach(b=>{if(b.value.trim())v[b.dataset.k]=+b.value.trim()});
     const good=nsol.some(sol=>boxes.every(b=>(sol[b.dataset.k]||'')===(v[b.dataset.k]||'')));
     t.classList.toggle('nums-ok',good);boxes.forEach(b=>{b.readOnly=false;b.classList.remove('bad')});if(!good)bonds(false);
-    if(good){if(show){fb.className='nt-fb ok';fb.textContent='✓ Nummerierung richtig!'}return true}
+    if(good){if(show){fb.className='nt-fb ok';fb.textContent='✓ Nummerierung richtig!'}setTimeout(propNums,0);return true}
     if(show){const filled=boxes.filter(b=>b.value.trim()).length;
       if(filled){boxes.forEach(b=>{const k=b.dataset.k,x=v[k]||'';if(x&&!nsol.some(sol=>sol[k]===x))b.classList.add('bad')})}}
     return false}
