@@ -1223,7 +1223,7 @@ const dbReady=new Promise(res=>{
     rq.onsuccess=()=>{db=rq.result;res()}; rq.onerror=()=>res();
   }catch(e){res()}
 });
-async function put(k,v){mem.set(k,v);await dbReady;if(!db)return;try{await new Promise((r,j)=>{const tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=r;tx.onerror=()=>j(tx.error)})}catch(e){toast('Speichern nicht möglich – Speicher voll?')}}
+async function put(k,v){mem.set(k,v);await dbReady;if(!db)return;try{await new Promise((r,j)=>{const tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=r;tx.onerror=()=>j(tx.error)})}catch(e){const n=(e&&e.name)||'';console.warn('Speichern fehlgeschlagen',n,e);if(Date.now()-(put._w||0)<30000)return;put._w=Date.now();toast(/Quota/i.test(n)?'Speichern nicht möglich: Der Speicherplatz für das eBook auf diesem Gerät ist voll. Lösche nicht benötigte Fotos oder Filme.':framed?'In dieser Vorschau kann nicht gespeichert werden – öffne das eBook auf dem iPad über den Link bzw. den Home-Bildschirm.':'Speichern nicht möglich – der Browser lässt hier kein Speichern zu (z. B. im privaten Modus).')}}
 async function get(k){if(mem.has(k))return mem.get(k);await dbReady;if(!db)return undefined;try{return await new Promise(r=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)})}catch(e){return undefined}}
 async function del(k){mem.delete(k);await dbReady;if(!db)return;try{db.transaction('kv','readwrite').objectStore('kv').delete(k)}catch(e){}}
 async function allKeys(){await dbReady;if(!db)return[...mem.keys()];return new Promise(r=>{const q=db.transaction('kv').objectStore('kv').getAllKeys();q.onsuccess=()=>r(q.result);q.onerror=()=>r([])})}
