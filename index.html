@@ -1822,7 +1822,7 @@ $$('.nr-try').forEach(t=>{const inp=$('.nt-in',t),fb=$('.nt-fb',t),ok=JSON.parse
       if(cb.length){fb.className='nt-fb';fb.innerHTML='✓ Name richtig! Prüfe noch den <b>Farbcode</b> der markierten Atomgruppen: '+t.dataset.leg+' Tippe eine Atomgruppe an, um ihre Farbe zu ändern.';bonds(false);return}
       if(boxes.length&&!t.classList.contains('nums-ok')){fb.className='nt-fb';fb.innerHTML='✓ Name und Farbcode richtig! Trage noch die <b>Nummern der Hauptkette</b> in die Kästchen ein.';return}
       bonds(true);fb.className='nt-fb ok';fb.textContent='✓ Alles richtig!';solved(id)}
-    else{wrong++;fb.className='nt-fb';fb.innerHTML=wrong<2?'💡 Hilfe 1: '+t.dataset.hint:wrong<3?'💡 Hilfe 2: '+t.dataset.hint2:'Lösung: <b>'+t.dataset.sol.replace(/^[a-zäöü…]?[a-zäöü]/,c=>c.toUpperCase())+'</b>'}};
+    else{wrong++;fb.className='nt-fb';fb.innerHTML=wrong<2?'💡 Hilfe 1: '+t.dataset.hint:wrong<3?'💡 Hilfe 2: '+t.dataset.hint2:'Lösung: <b>'+t.dataset.sol.replace(/^[a-zäöüß]/,c=>c.toUpperCase()).replace(/^(\d[\d,]*-)([a-zäöü])/,(m,a,b)=>a+b.toUpperCase())+'</b>'}};
   $('.nt-go',t).onclick=go;
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}});
   inp.addEventListener('input',()=>{if(!inp.textContent.trim())inp.innerHTML='';inp.classList.remove('right','wrong');fb.textContent='';save()});
