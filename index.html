@@ -51,8 +51,11 @@ a{color:var(--blue)}
 .toc-ch>a{font-weight:600;text-decoration:none;color:var(--ink);display:inline}
 .toc-ch .tn{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-size:14px;margin-right:6px}
 .toc-ch ul{list-style:none;padding:4px 0 0 36px;margin:0}
-.toc-ch li a{display:block;padding:5px 0;text-decoration:none;color:var(--muted);font-size:15px}
-.prog{float:right;font-size:13px;color:var(--muted)}
+.toc-ch li a{display:flex;align-items:baseline;gap:10px;padding:5px 0;text-decoration:none;color:var(--muted);font-size:15px}
+.toc-ch>a{display:flex!important;align-items:center;gap:0}
+.toc .tp{margin-left:auto;padding-left:12px;font-variant-numeric:tabular-nums;font-weight:400;font-size:14px;color:var(--muted);white-space:nowrap}
+.toc-ch>a .tp{font-weight:600;color:inherit}
+.prog{display:block;padding:2px 0 0 36px;font-size:12.5px;color:var(--muted)}.prog:empty{display:none}
 .drawer .tools{display:grid;gap:8px;margin-top:18px;border-top:1px solid #eee;padding-top:14px}
 .drawer .tools button{text-align:left}
 .voice-tools select{font:inherit;font-size:15px;padding:8px;border-radius:10px;border:1px solid #d5dbe2;background:#fff}
@@ -1822,7 +1825,11 @@ function flow(sec){
     if(body.children.length===1&&over(body)){body.parentElement.classList.add('grow');body=null}
   }
 }
-function number(){$$('.pg').forEach((p,i)=>{const n=$('.pno',p);if(n)n.textContent='Seite '+(i+1)})}
+function number(){const ps=$$('.pg');ps.forEach((p,i)=>{const n=$('.pno',p);if(n)n.textContent='Seite '+(i+1)});
+  // Seitenzahlen im Inhaltsverzeichnis
+  $$('.toc a[href^="#"]').forEach(a=>{const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
+    const pg=t.closest('.pg')||t.querySelector('.pg');let s=$('.tp',a);if(!s){s=document.createElement('span');s.className='tp';a.append(s)}
+    const k=ps.indexOf(pg);s.textContent=k>=0?String(k+1):''})}
 const allBlocks=()=>flows.flatMap(f=>f._blocks||[...f.children]);
 function paginate(list){
   let anc=null;for(const b of allBlocks()){const r=b.getBoundingClientRect();if(r.bottom>70){anc=[b,r.top];break}}
