@@ -2215,9 +2215,14 @@ function number(){const ps=$$('.pg');ps.forEach((p,i)=>{const n=$('.pno',p);if(n
     const pg=t.closest('.pg')||t.querySelector('.pg');let s=$('.tp',a);if(!s){s=document.createElement('span');s.className='tp';a.append(s)}
     const k=ps.indexOf(pg);s.textContent=k>=0?String(k+1):''})}
 const allBlocks=()=>flows.flatMap(f=>f._blocks||[...f.children]);
+/* Übung „Formeln umwandeln“: Schreibfeld a) wächst in den freien Platz der Seite (ohne Umbruch) */
+function fxFit(grow){$$('.formex').forEach(f=>{const a=$('.dcard:not(.fxcard) .write-area',f);if(!a)return;a.style.height='';if(!grow)return;
+  const b=f.closest('.pg-body');if(!b)return;const last=[...b.children].pop(),mb=parseFloat(getComputedStyle(last).marginBottom)||0;
+  const free=b.clientHeight-(last.getBoundingClientRect().bottom-b.getBoundingClientRect().top)-mb-6;
+  if(free>4)a.style.height=Math.min(a.offsetHeight+free,330)+'px'})}
 function paginate(list){
   let anc=null;for(const b of allBlocks()){const r=b.getBoundingClientRect();if(r.bottom>70){anc=[b,r.top];break}}
-  list.forEach(flow);number();$$('.match').forEach(x=>x._redraw&&x._redraw());
+  fxFit(false);list.forEach(flow);fxFit(true);number();$$('.match').forEach(x=>x._redraw&&x._redraw());
   if(anc&&scrollY>10){const r=anc[0].getBoundingClientRect();scrollBy(0,r.top-anc[1])}
   recordHeights();
 }
