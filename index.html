@@ -467,7 +467,7 @@ main{max-width:none;padding:18px 0 80px}
 .pg.grow{height:auto;min-height:1123px}
 .pg-head{flex:none;margin-bottom:18px}
 .pg-body{flex:1;min-height:0;overflow:hidden}
-.pg.grow .pg-body{overflow:visible}
+.pg.grow .pg-body{overflow:visible}.pg.capover .pg-body{overflow:visible}figure.tbl.cap-tight figcaption{margin-top:3px}figure.tbl.cap-tight{margin-bottom:0}
 .pg-body>:first-child{margin-top:0!important}
 .pg-body>.nomrule.nr-a:last-child{border-bottom:1.5px solid #d9e3f2;border-radius:14px}
 .pg-foot{flex:none;height:46px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:12px;color:var(--muted);border-top:1px solid #eef0f3;margin-top:6px}
@@ -2173,9 +2173,9 @@ setZ();addEventListener('resize',setZ);
 function mkPage(sec){const pg=document.createElement('div');pg.className='pg';
   pg.innerHTML='<header class="runhead pg-head"><span class="rh-left"></span><span class="rh-right"></span></header><div class="pg-body"></div><footer class="pg-foot"><span>Organische Chemie · Klasse 10</span><span class="pauthor">Markus Seitz</span><span class="pno"></span></footer>';
   $('.rh-left',pg).textContent=sec.dataset.left||'';$('.rh-right',pg).textContent=sec.dataset.right||'';sec.append(pg);return $('.pg-body',pg)}
-const over=b=>b.scrollHeight>b.clientHeight+1;
+const over=b=>b.scrollHeight>b.clientHeight+1+(b._slack&&b._slackFor===b.lastElementChild?b._slack:0);
 /* Tabellen dürfen über Seiten umbrechen: Zeilen wandern in eine Fortsetzungstabelle mit wiederholtem Kopf */
-function unsplit(fig){if(!fig._parts)return;const tb=$('tbody',fig);fig._parts.forEach(p=>{$$('tbody>tr',p).forEach(r=>tb.appendChild(r));p.remove()});fig._parts=null;
+function unsplit(fig){fig.classList.remove('cap-tight');if(!fig._parts)return;const tb=$('tbody',fig);fig._parts.forEach(p=>{$$('tbody>tr',p).forEach(r=>tb.appendChild(r));p.remove()});fig._parts=null;
   const cap=$('figcaption',fig);if(cap)cap.hidden=false}
 function splitTable(fig,body){
   const root=fig._root||fig,tb=$('tbody',fig),rows=$$('tbody>tr',fig);if(rows.length<3)return null;
@@ -2186,6 +2186,9 @@ function splitTable(fig,body){
   const cap=$('figcaption',fig);if(cap)cap.hidden=true;
   const ptb=$('tbody',part);
   while(over(body)&&$$('tbody>tr',fig).length>2){ptb.insertBefore(tb.lastElementChild,ptb.firstElementChild)}
+  // nur die Unterschrift passte nicht mehr: Unterschrift trotzdem direkt unter der Tabelle lassen (keine leere Fortsetzung)
+  if(!$$('tbody>tr',part).length){if(cap){cap.hidden=false;fig.classList.add('cap-tight');const pg=body.closest('.pg');if(pg)pg.classList.add('capover');
+    body._slack=cap.offsetHeight+10;body._slackFor=fig;if(over(body)){cap.hidden=true;fig.classList.remove('cap-tight');pg&&pg.classList.remove('capover');body._slack=0}else return 'fit'}}
   if(over(body)){$$('tbody>tr',part).forEach(r=>tb.appendChild(r));if(cap)cap.hidden=false;return null}
   (root._parts=root._parts||[]).push(part);return part}
 function flow(sec){
@@ -2197,15 +2200,15 @@ function flow(sec){
     if(b.classList.contains('pgbreak')){if(body&&body.children.length)body=null;continue}
     if(!body)body=mkPage(sec);
     body.append(b);
-    if(over(body)&&b.matches('figure.tbl')){const rest=splitTable(b,body);if(rest){body=null;queue.unshift(rest);continue}}
+    if(over(body)&&b.matches('figure.tbl')){const rest=splitTable(b,body);if(rest==='fit')continue;if(rest){body=null;queue.unshift(rest);continue}}
     if(over(body)&&body.children.length>1){
       const mv=[b];let p=b.previousElementSibling;
       while(p&&KEEP(p)&&p.previousElementSibling){mv.unshift(p);p=p.previousElementSibling}
       body=mkPage(sec);mv.forEach(m=>body.append(m));
-      if(over(body)&&b.matches('figure.tbl')){const rest=splitTable(b,body);if(rest){body=null;queue.unshift(rest);continue}}
+      if(over(body)&&b.matches('figure.tbl')){const rest=splitTable(b,body);if(rest==='fit')continue;if(rest){body=null;queue.unshift(rest);continue}}
       if(over(body)){body.parentElement.classList.add('grow');body=null;continue}
     }
-    if(body.children.length===1&&over(body)&&b.matches('figure.tbl')){const rest=splitTable(b,body);if(rest){body=null;queue.unshift(rest);continue}}
+    if(body.children.length===1&&over(body)&&b.matches('figure.tbl')){const rest=splitTable(b,body);if(rest==='fit')continue;if(rest){body=null;queue.unshift(rest);continue}}
     if(body.children.length===1&&over(body)){body.parentElement.classList.add('grow');body=null}
   }
 }
