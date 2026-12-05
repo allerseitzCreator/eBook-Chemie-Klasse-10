@@ -1788,6 +1788,17 @@ $$('.nr-try').forEach(t=>{const inp=$('.nt-in',t),fb=$('.nt-fb',t),ok=JSON.parse
   const colBad=()=>Object.keys(ecol).filter(k=>((st.col[k]||'#222222').toLowerCase())!==ecol[k].toLowerCase());
   const bonds=on=>{$$('.ntb',t).forEach(l=>{const a=st.col[l.dataset.a]||'#222222',b=st.col[l.dataset.b]||'#222222';l.setAttribute('stroke',on&&a.toLowerCase()===b.toLowerCase()?a:'#222')})};
   const markBad=ks=>{$$('.ntc',t).forEach(g=>g.classList.toggle('bad',ks.includes(g.dataset.k)))};
+  const CN={'#1f5fbf':'blau','#2f9e44':'grün','#8e44ad':'lila','#c62828':'rot','#e07b00':'orange'};
+  const hex=c=>{const m=c.match(/\d+/g);return m?'#'+m.slice(0,3).map(x=>(+x).toString(16).padStart(2,'0')).join(''):c.toLowerCase()};
+  const expName=(()=>{const d=document.createElement('div');d.innerHTML=t.dataset.cname||'';const out=[],segs=[];
+    d.childNodes.forEach(n=>{const col=n.nodeType===1?hex(n.style.color):'';const txt=n.textContent;if(col&&/[A-Za-z0-9ÄÖÜäöü]/.test(txt))segs.push([txt,col]);
+      for(const ch of txt)if(/[A-Za-z0-9ÄÖÜäöüß]/.test(ch))out.push([ch.toLowerCase(),col])});return{chars:out,segs}})();
+  const nameColBad=()=>{if(!expName.chars.length)return null;const act=[],base=hex(getComputedStyle(inp).color);
+    const w=document.createTreeWalker(inp,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const c=hex(getComputedStyle(n.parentElement).color);for(const ch of n.data)if(/[A-Za-z0-9ÄÖÜäöüß]/.test(ch))act.push(c===base?'':c)}
+    if(act.length!==expName.chars.length)return null;
+    if(!act.some(Boolean))return 'none';
+    return expName.chars.some((e,i)=>(e[1]||'')!==(act[i]||''))?'bad':null};
+  const nameLeg=()=>expName.segs.map(([s,c])=>'<b style="color:'+c+'">'+s.replace(/^-|-$/g,'')+'</b> '+(CN[c]||'')).join(', ');
   const capFirst=()=>{if(/^\s*(…|\.\.)/.test(inp.textContent))return;const w=document.createTreeWalker(inp,NodeFilter.SHOW_TEXT);let n;
     while((n=w.nextNode())){const i=n.data.search(/[A-Za-zÄÖÜäöüß]/);if(i>=0){if(/[a-zäöüß]/.test(n.data[i])){n.data=n.data.slice(0,i)+n.data[i].toUpperCase()+n.data.slice(i+1);save()}return}}};
   const nz=s=>s.toLowerCase().replace(/\s+/g,'').replace(/[–—]/g,'-').replace(/\.{2,}/g,'…'),near=JSON.parse(t.dataset.near||'[]');
@@ -1821,6 +1832,8 @@ $$('.nr-try').forEach(t=>{const inp=$('.nt-in',t),fb=$('.nt-fb',t),ok=JSON.parse
     save();const nr=near.find(n=>nz(n[0])===v);if(nr){inp.classList.remove('right');inp.classList.add('wrong');fb.className='nt-fb';fb.innerHTML='💡 '+nr[1];return}
     const r=ok.includes(v);inp.classList.toggle('right',r);inp.classList.toggle('wrong',!r);
     if(r){wrong=0;capFirst();const cb=colBad();markBad(cb);
+      const nb=cb.length?null:nameColBad();
+      if(nb){fb.className='nt-fb';fb.innerHTML=(nb==='none'?'✓ Name richtig! Färbe den Namen noch im <b>Farbcode</b>: ':'✓ Name richtig – aber prüfe die <b>Farben im Namen</b>: ')+nameLeg()+'. Markiere dazu die Wortteile.';bonds(false);return}
       if(cb.length){fb.className='nt-fb';fb.innerHTML='✓ Name richtig! Prüfe noch den <b>Farbcode</b> der markierten Atomgruppen: '+t.dataset.leg+' Tippe eine Atomgruppe an, um ihre Farbe zu ändern.';bonds(false);return}
       if(boxes.length&&!t.classList.contains('nums-ok')){fb.className='nt-fb';fb.innerHTML='✓ Name und Farbcode richtig! Trage noch die <b>Nummern der Hauptkette</b> in die Kästchen ein.';return}
       bonds(true);fb.className='nt-fb ok';fb.textContent='✓ Alles richtig!';solved(id)}
