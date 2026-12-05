@@ -1786,6 +1786,8 @@ $$('.nr-try').forEach(t=>{const inp=$('.nt-in',t),fb=$('.nt-fb',t),ok=JSON.parse
   const colBad=()=>Object.keys(ecol).filter(k=>((st.col[k]||'#222222').toLowerCase())!==ecol[k].toLowerCase());
   const bonds=on=>{$$('.ntb',t).forEach(l=>{const a=st.col[l.dataset.a]||'#222222',b=st.col[l.dataset.b]||'#222222';l.setAttribute('stroke',on&&a.toLowerCase()===b.toLowerCase()?a:'#222')})};
   const markBad=ks=>{$$('.ntc',t).forEach(g=>g.classList.toggle('bad',ks.includes(g.dataset.k)))};
+  const capFirst=()=>{if(/^\s*(…|\.\.)/.test(inp.textContent))return;const w=document.createTreeWalker(inp,NodeFilter.SHOW_TEXT);let n;
+    while((n=w.nextNode())){const i=n.data.search(/[A-Za-zÄÖÜäöüß]/);if(i>=0){if(/[a-zäöüß]/.test(n.data[i])){n.data=n.data.slice(0,i)+n.data[i].toUpperCase()+n.data.slice(i+1);save()}return}}};
   const nz=s=>s.toLowerCase().replace(/\s+/g,'').replace(/[–—]/g,'-').replace(/\.{2,}/g,'…'),near=JSON.parse(t.dataset.near||'[]');
   const save=()=>{st.name=inp.innerHTML;put(id+':st',st)};
   const fit=()=>{const a=$('.nt-area',t),f=$('.nt-fit',t),r=+f.dataset.r,w=a.clientWidth-10,h=a.clientHeight-10;if(w>0&&h>0)f.style.width=Math.min(w,h*r)+'px'};
@@ -1816,7 +1818,7 @@ $$('.nr-try').forEach(t=>{const inp=$('.nt-in',t),fb=$('.nt-fb',t),ok=JSON.parse
     if(!v){if(!boxes.some(b=>b.value.trim())){fb.className='nt-fb';fb.textContent='Trage zuerst eine Antwort ein.'}return}
     save();const nr=near.find(n=>nz(n[0])===v);if(nr){inp.classList.remove('right');inp.classList.add('wrong');fb.className='nt-fb';fb.innerHTML='💡 '+nr[1];return}
     const r=ok.includes(v);inp.classList.toggle('right',r);inp.classList.toggle('wrong',!r);
-    if(r){wrong=0;const cb=colBad();markBad(cb);
+    if(r){wrong=0;capFirst();const cb=colBad();markBad(cb);
       if(cb.length){fb.className='nt-fb';fb.innerHTML='✓ Name richtig! Prüfe noch den <b>Farbcode</b> der markierten Atomgruppen: '+t.dataset.leg+' Tippe eine Atomgruppe an, um ihre Farbe zu ändern.';bonds(false);return}
       if(boxes.length&&!t.classList.contains('nums-ok')){fb.className='nt-fb';fb.innerHTML='✓ Name und Farbcode richtig! Trage noch die <b>Nummern der Hauptkette</b> in die Kästchen ein.';return}
       bonds(true);fb.className='nt-fb ok';fb.textContent='✓ Alles richtig!';solved(id)}
