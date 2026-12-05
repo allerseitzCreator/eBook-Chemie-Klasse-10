@@ -120,7 +120,7 @@ h2::after{content:"";display:block;width:56px;height:3px;background:var(--cc,var
 .ps-btns{display:flex;flex-wrap:wrap;gap:6px}
 @media print{.pdfslot button,.ps-empty{display:none!important}.pdfslot{border:0;padding:0}}
 /* Farbcodierung der Kapitel */
-.chapter[data-chap="1"],.toc-ch[data-chap="1"]{--cc:#B3261E}
+.chapter[data-chap="1"],.toc-ch[data-chap="1"]{--cc:#A67C00}
 .chapter[data-chap="2"],.toc-ch[data-chap="2"]{--cc:#1F6FB2}
 .chapter[data-chap="3"],.toc-ch[data-chap="3"]{--cc:#2E8540}
 .chapter[data-chap="4"],.toc-ch[data-chap="4"]{--cc:#C25E00}
@@ -511,6 +511,19 @@ table.mini th{background:#1F5FBF}
   .write-area textarea{color:#000}
   .merke.locked .mk-text{grid-template-rows:1fr}
 }
+
+/* ===== Einheitliche Kästen nach Icon-Farbe (Vorbild: Merke-Kasten) =====
+   rot = Schreiben/Rechnen/Stopp · dunkelblau = Experimentieren/Sicherheit/Foto/Film · hellblau = Hören/Üben/Anwenden/Merken/Selbsteinschätzung */
+:root{--fr:#9D2323;--fr-bg:#FBF1F1;--fr-bd:#EDD0D0;--fd:#1F5FBF;--fd-bg:#EEF3FB;--fd-bd:#C9D8F0;--fl:#76C2F1;--fl-bg:#EAF6FD;--fl-bd:#cfe9fa}
+.task,.ex.calc,.hints{--f:var(--fr);--f-bg:var(--fr-bg);--f-bd:var(--fr-bd)}
+.exp,.safe,.vidcard,.task:has(>.ic[data-ic="camera"]){--f:var(--fd);--f-bg:var(--fd-bg);--f-bd:var(--fd-bd)}
+.merke,.ex:not(.calc),.audio,.self,.linkcard,.pdfslot{--f:var(--fl);--f-bg:var(--fl-bg);--f-bd:var(--fl-bd)}
+.task,.ex,.hints,.exp,.safe,.vidcard,.merke,.audio,.self,.linkcard,.pdfslot{background:var(--f-bg)!important;border:1.5px solid var(--f-bd)!important;border-radius:14px}
+.task>.task-body>.task-title,.ex>.ex-body>.ex-title,.hints .box-title,.safe .box-title,.merke .box-title,.audio .box-title,.self .box-title,.pdfslot .box-title,.exp h3,.vidcard .lc-title,.linkcard .lc-title{color:var(--f)}
+.exp .exp-kind,.vidcard .lc-kicker,.linkcard .lc-kicker{color:var(--f)!important;opacity:.85}
+.exp-head{border-bottom-color:var(--f-bd)!important}
+.merke.locked:not(.merkew){background:#F3F5F7!important;border:1.5px dashed #cfd6de!important}
+.pdfslot.has{background:#fff!important}
 </style>
 </head>
 <body>
