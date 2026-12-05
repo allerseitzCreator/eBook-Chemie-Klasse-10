@@ -1823,7 +1823,8 @@ $$('.nr-try').forEach(t=>{const inp=$('.nt-in',t),fb=$('.nt-fb',t),ok=JSON.parse
     else{wrong++;fb.className='nt-fb';fb.innerHTML=wrong<2?'💡 '+t.dataset.hint:'Lösung: <b>'+t.dataset.sol.replace(/^[a-zäöü…]?[a-zäöü]/,c=>c.toUpperCase())+'</b>'}};
   $('.nt-go',t).onclick=go;
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}});
-  inp.addEventListener('input',()=>{inp.classList.remove('right','wrong');fb.textContent='';save()});
+  inp.addEventListener('input',()=>{if(!inp.textContent.trim())inp.innerHTML='';inp.classList.remove('right','wrong');fb.textContent='';save()});
+  inp.addEventListener('blur',()=>{if(!inp.textContent.trim()){inp.innerHTML='';save()}});
   ntAll.push(()=>{st={col:{},num:{},name:''};inp.innerHTML='';inp.classList.remove('right','wrong');fb.textContent='';wrong=0;t.classList.remove('nums-ok');paint();put(id+':st',st);put(id,'')})});
 $$('.nt-again').forEach(b=>b.onclick=()=>{ntAll.forEach(f=>f());toast('Alle Übungen zu den Regeln zurückgesetzt – viel Erfolg!')});
 /* ---------- 3D-Molekülviewer für .mol-Dateien (Kugel-Stab-Modell, mit dem Finger drehbar) ---------- */
