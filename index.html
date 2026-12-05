@@ -549,7 +549,7 @@ body.offline .linkcard[data-ext]{opacity:.55}
 .nt-num.bad{border-color:#E57373;background:#FDECEC}
 .nr-try.nums-ok .nt-num{border-color:transparent;background:transparent}.nr-try.nums-ok .nt-num:focus{border-color:#f0b46a;background:#fffaf2}
 .nt-in{flex:1;min-width:0;min-height:30px;font-size:14px;padding:5px 8px;border:1.5px solid #cbd6e2;border-radius:8px;background:#fff;white-space:nowrap;overflow-x:auto;outline:none;line-height:1.3}
-.nt-in:empty::before{content:attr(data-ph);color:#9aa3ad}.nt-in.right{font-weight:700}
+.nt-in:empty::before{content:attr(data-ph);color:#9aa3ad}
 .nt-again{flex:none;border:1.5px solid var(--fl);color:var(--fl);background:#fff;border-radius:8px;padding:0 9px;font:600 13px inherit;cursor:pointer;white-space:nowrap}
 .ntpop{position:fixed;z-index:80;display:flex;gap:6px;padding:6px;background:#fff;border-radius:12px;box-shadow:0 6px 22px rgba(0,0,0,.22)}.ntpop[hidden]{display:none}
 .ntpop button{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #c3cad3;cursor:pointer;padding:0}
@@ -1820,7 +1820,7 @@ $$('.nr-try').forEach(t=>{const inp=$('.nt-in',t),fb=$('.nt-fb',t),ok=JSON.parse
     if(!v){if(!boxes.some(b=>b.value.trim())){fb.className='nt-fb';fb.textContent='Trage zuerst eine Antwort ein.'}return}
     save();const nr=near.find(n=>nz(n[0])===v);if(nr){inp.classList.remove('right');inp.classList.add('wrong');fb.className='nt-fb';fb.innerHTML='💡 '+nr[1];return}
     const r=ok.includes(v);inp.classList.toggle('right',r);inp.classList.toggle('wrong',!r);
-    if(r){wrong=0;if(t.dataset.cname){inp.innerHTML=t.dataset.cname;save()}else capFirst();const cb=colBad();markBad(cb);
+    if(r){wrong=0;capFirst();const cb=colBad();markBad(cb);
       if(cb.length){fb.className='nt-fb';fb.innerHTML='✓ Name richtig! Prüfe noch den <b>Farbcode</b> der markierten Atomgruppen: '+t.dataset.leg+' Tippe eine Atomgruppe an, um ihre Farbe zu ändern.';bonds(false);return}
       if(boxes.length&&!t.classList.contains('nums-ok')){fb.className='nt-fb';fb.innerHTML='✓ Name und Farbcode richtig! Trage noch die <b>Nummern der Hauptkette</b> in die Kästchen ein.';return}
       bonds(true);fb.className='nt-fb ok';fb.textContent='✓ Alles richtig!';solved(id)}
