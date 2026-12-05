@@ -118,6 +118,17 @@ h2::after{content:"";display:block;width:56px;height:3px;background:var(--cc,var
 .pdfslot .ps-empty .ps-add{background:var(--f,var(--fl));border-color:var(--f,var(--fl));color:#fff;font-weight:600}
 .ps-prev{border:1px solid #dfe3e8;border-radius:8px;overflow:hidden;background:#fff;cursor:zoom-in}
 .ps-prev img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;background:#fff}
+.pdfslot.multi .ps-prev{border:0;background:none;cursor:default;overflow:visible}
+.ps-sheet{width:min(100%,520px);aspect-ratio:210/297;margin:0 auto;background:#fff;border:1px solid #dfe3e8;border-radius:4px;box-shadow:0 2px 10px rgba(30,50,80,.12);
+  display:grid;grid-template-rows:1fr 1fr;gap:8px;padding:12px;box-sizing:border-box}
+.ps-half{position:relative;min-height:0;display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+.ps-half img{max-height:100%;max-width:100%;width:auto;height:auto}
+.ps-half.empty{cursor:default;border:1.5px dashed #c3cfdc;border-radius:8px;background:#f7fafd}
+.ps-miss{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:14px;color:var(--muted);padding:10px}
+.ps-miss b{color:var(--ink,#222)}
+.pdfslot .ps-miss .ps-add{background:var(--f,var(--fl));border-color:var(--f,var(--fl));color:#fff}
+.pdfslot .ps-hdel{position:absolute;top:2px;right:2px;width:28px;height:28px;padding:0;border-radius:50%;background:rgba(255,255,255,.92);font-size:13px;line-height:1}
+@media print{.ps-sheet{box-shadow:none;border:0}.ps-half.empty{display:none}}
 .ps-prev .ps-doc{display:flex;align-items:center;gap:10px;padding:18px;font-weight:600}
 .ps-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
 .ps-info{font-size:13px;color:var(--muted)}
@@ -677,8 +688,8 @@ table.mini th{background:#1F5FBF}
 <div class="pgbreak" aria-hidden="true"></div>
 <h2 id="k1-s3">1.3 Funktionelle Gruppen im Überblick</h2>
 <a class="linkcard" href="apps/advance-organizer.html" target="_blank" rel="noopener" data-app="apps/advance-organizer.html" data-title="Advance Organizer: Stoffklassen der Organischen Chemie" data-remote="https://allerseitzcreator.github.io/eBook-Chemie-Klasse-10/apps/advance-organizer.html"><img class="ic" data-ic="link" alt=""><span class="lc-body"><span class="lc-kicker">Interaktive Anwendung <span class="by">· Markus Seitz</span> · <span class="offok">offline verfügbar</span></span><span class="lc-title">Advance Organizer: Stoffklassen der Organischen Chemie</span><span class="lc-desc">Gruppiere Begriffskarten, benenne die Stoffklassen und markiere die funktionellen Gruppen. Mit automatischer Rückmeldung und gestuften Hilfen; Ergebnis als PDF exportierbar.</span></span><span class="lc-go">Öffnen ↗</span></a>
-<div class="task"><img class="ic big" data-ic="write" alt=""><div class="task-body"><div class="task-title">Arbeitsauftrag<button class="speak" data-say="Bearbeite den Advance Organizer: Gruppiere die Begriffskarten, benenne die Stoffklassen und markiere die funktionellen Gruppen. Wenn alles korrekt ist, tippe in der Anwendung auf „Als PDF herunterladen“. Dein Ergebnis wird automatisch unten in dein eBook eingefügt." aria-label="Vorlesen">🔊</button></div><ol><li>Bearbeite den Advance Organizer: Gruppiere die Begriffskarten, benenne die Stoffklassen und markiere die funktionellen Gruppen.</li><li>Wenn alles korrekt ist, tippe in der Anwendung auf <b>„Als PDF herunterladen“</b>. Dein Ergebnis wird automatisch unten in dein eBook eingefügt.</li></ol></div></div>
-<div class="pdfslot" data-id="pdf-1404dcfc" data-app="apps/advance-organizer.html"><img class="ic" data-ic="link" alt=""><div class="ps-body"><div class="box-title">Mein Ergebnis als PDF</div><div class="ps-title">Advance Organizer: Stoffklassen der Organischen Chemie</div><div class="ps-empty"><p>Erstelle in der Anwendung die PDF-Datei („Als PDF herunterladen“) – sie erscheint dann automatisch hier. Eine gespeicherte PDF-Datei oder ein Foto kannst du auch selbst einfügen.</p><button type="button" class="ps-add">📄 PDF einfügen</button></div><div class="ps-full" hidden><div class="ps-prev"></div><div class="ps-meta"><span class="ps-info"></span><span class="ps-btns"><button type="button" class="ps-open">Öffnen</button><button type="button" class="ps-share">Speichern / Teilen</button><button type="button" class="ps-add">Ersetzen</button><button type="button" class="ps-del">Entfernen</button></span></div></div><input type="file" accept="application/pdf,image/*" hidden></div></div>
+<div class="task"><img class="ic big" data-ic="write" alt=""><div class="task-body"><div class="task-title">Arbeitsauftrag<button class="speak" data-say="Bearbeite den Advance Organizer: Gruppiere die Begriffskarten, benenne die Stoffklassen und markiere die funktionellen Gruppen. Wenn alles korrekt ist, tippe in der Anwendung auf „Als PDF herunterladen“. Dein Ergebnis wird automatisch unten in dein eBook eingefügt – ebenso die PDF-Datei des anschließenden Übungsblatts „Homologe Reihen“." aria-label="Vorlesen">🔊</button></div><ol><li>Bearbeite den Advance Organizer: Gruppiere die Begriffskarten, benenne die Stoffklassen und markiere die funktionellen Gruppen.</li><li>Wenn alles korrekt ist, tippe in der Anwendung auf <b>„Als PDF herunterladen“</b>. Dein Ergebnis wird automatisch unten in dein eBook eingefügt – ebenso die PDF-Datei des anschließenden Übungsblatts „Homologe Reihen“.</li></ol></div></div>
+<div class="pdfslot multi" data-id="pdf-1404dcfc" data-app="apps/advance-organizer.html" data-parts="[[&quot;Advance Organizer&quot;, &quot;advance|organi[sz]er|stoffklassen&quot;], [&quot;Übungsblatt „Homologe Reihen“&quot;, &quot;homolog|reihe|decan&quot;]]"><img class="ic" data-ic="link" alt=""><div class="ps-body"><div class="box-title">Mein Ergebnis als PDF</div><div class="ps-title">Advance Organizer und Übungsblatt „Homologe Reihen“</div><div class="ps-empty"><p>Erstelle in der Anwendung die PDF-Dateien („Als PDF herunterladen“ beim Advance Organizer und „PDF-Datei herunterladen“ beim Übungsblatt) – sie erscheinen dann automatisch hier, zusammen auf einer Seite. Hast du die Anwendung außerhalb des eBooks benutzt, füge die beiden gespeicherten PDF-Dateien hier selbst ein – du kannst sie auch zusammen auswählen.</p><button type="button" class="ps-add">📄 PDF einfügen</button></div><div class="ps-full" hidden><div class="ps-prev"></div><div class="ps-meta"><span class="ps-info"></span><span class="ps-btns"><button type="button" class="ps-open">Öffnen</button><button type="button" class="ps-share">Speichern / Teilen</button><button type="button" class="ps-add">Ersetzen</button><button type="button" class="ps-del">Entfernen</button></span></div></div><input type="file" accept="application/pdf,image/*" multiple hidden></div></div>
 <p>Organische Moleküle bestehen aus einem <b>Kohlenwasserstoff-Rest</b> (Alkyl-Rest) und oft aus einer <b>funktionellen Gruppe</b>. Die funktionelle Gruppe bestimmt maßgeblich die Eigenschaften und Reaktionen eines Stoffes. Stoffe mit derselben funktionellen Gruppe fasst man zu einer <b>Stoffklasse</b> zusammen.</p>
 <div class="task"><img class="ic big" data-ic="write" alt=""><div class="task-body"><div class="task-title">Arbeitsauftrag<button class="speak" data-say="Ergänze Tab. 2: Zeichne in die karierten Felder die Strukturformel der funktionellen Gruppe und die Valenzstrichformel des Beispiels. Markiere im Beispiel die funktionelle Gruppe farbig und vergiss die freien Elektronenpaare nicht. Die Zeilen Alkane, Alkene und Carbonyl-Gruppe sind bereits ausgefüllt und dienen dir als Muster." aria-label="Vorlesen">🔊</button></div><ol><li>Ergänze Tab. 2: Zeichne in die karierten Felder die <b>Strukturformel der funktionellen Gruppe</b> und die <b>Valenzstrichformel des Beispiels</b>.</li><li>Markiere im Beispiel die funktionelle Gruppe farbig und vergiss die <b>freien Elektronenpaare</b> nicht.</li><li>Die Zeilen Alkane, Alkene und Carbonyl-Gruppe sind bereits ausgefüllt und dienen dir als Muster.</li></ol></div></div>
 <div class="hints" data-id="h-d4de7bc0" data-json="{&quot;hints&quot;: [&quot;Orientiere dich an den Musterzeilen Alkane, Alkene und Carbonyl-Gruppe. Freie Bindungen, an denen das Molekül weitergeht, zeichnest du als kurze Striche.&quot;, &quot;Chlorethan ist Ethan, bei dem ein H-Atom durch ein Cl-Atom ersetzt ist. Das Cl-Atom hat drei freie Elektronenpaare.&quot;, &quot;Jedes O-Atom hat zwei freie Elektronenpaare. Aldehyd-Gruppe: C=O am Kettenende mit H-Atom; Keto-Gruppe: C=O zwischen zwei C-Atomen; Carboxy-Gruppe: C=O und –O–H am selben C-Atom; Ester-Gruppe: C=O und –O– zwischen zwei C-Atomen.&quot;], &quot;solution&quot;: &quot;Vergleiche deine Formeln mit den Musterzeilen (Alkane, Alkene, Carbonyl-Gruppe). Alkine: –C≡C–; Halogenalkane: C–X; Alkanole: C–O–H; Alkanale: –CHO; Alkanone: C–CO–C; Alkansäuren: –COOH; Ester: –COO–C. Chlorethan: CH₃–CH₂–Cl mit drei freien Elektronenpaaren am Cl-Atom.&quot;, &quot;title&quot;: &quot;Gestufte Hilfen&quot;}"><img class="ic" data-ic="stop" alt=""><div class="hints-mid"><div class="box-title">Gestufte Hilfen</div><div class="hints-sub">Erst selbst probieren – dann Schritt für Schritt Hilfe holen.</div><div class="hint-row"><button class="hint-btn" data-i="0">Hilfe 1</button><button class="hint-btn" data-i="1" disabled>Hilfe 2</button><button class="hint-btn" data-i="2" disabled>Hilfe 3</button><button class="hint-btn sol" data-i="sol" disabled>Lösung</button></div></div><img class="ic helpfig" data-ic="helpc" alt=""></div>
@@ -1927,39 +1938,95 @@ function slotFor(app){const all=$$(`.pdfslot[data-app="${app}"]`);if(!all.length
   if(appOpener){const after=all.find(s=>appOpener.compareDocumentPosition(s)&Node.DOCUMENT_POSITION_FOLLOWING);if(after)return after}return all[0]}
 function jpegFromPdf(u8){let s=-1;for(let i=0;i<u8.length-3;i++)if(u8[i]===0xFF&&u8[i+1]===0xD8&&u8[i+2]===0xFF){s=i;break}if(s<0)return null;
   let e=-1;for(let i=u8.length-2;i>s;i--)if(u8[i]===0xFF&&u8[i+1]===0xD9){e=i+2;break}if(e<0)return null;return new Blob([u8.slice(s,e)],{type:'image/jpeg'})}
-async function storeResult(slot,blob,name){if(!slot)return;const id=slot.dataset.id,isPdf=/pdf/.test(blob.type)||/\.pdf$/i.test(name||'');
+const psParts=slot=>{try{return JSON.parse(slot.dataset.parts||'null')}catch(_){return null}};
+const psKey=(slot,i)=>slot.dataset.id+':pdf'+(i?i:'');
+async function psRecs(slot){const P=psParts(slot);if(!P)return [await get(psKey(slot,0))||null];const r=[];for(let i=0;i<P.length;i++)r.push(await get(psKey(slot,i))||null);return r}
+async function psPart(slot,name){const P=psParts(slot);if(!P)return 0;
+  const n=(name||'').toLowerCase();for(let i=0;i<P.length;i++)if(new RegExp(P[i][1],'i').test(n))return i;
+  const r=await psRecs(slot);const e=r.findIndex(x=>!x);return e>=0?e:0}
+async function makeRec(blob,name){const isPdf=/pdf/.test(blob.type)||/\.pdf$/i.test(name||'');
   let prev=null;if(isPdf){try{const j=jpegFromPdf(new Uint8Array(await blob.arrayBuffer()));if(j)prev=await b2d(j)}catch(_){}}else prev=await b2d(blob);
-  const rec={data:await b2d(blob),type:isPdf?'application/pdf':blob.type,name:name||(isPdf?'Ergebnis.pdf':'Ergebnis.jpg'),prev,date:Date.now()};
-  await put(id+':pdf',rec);showResult(slot,rec);mark()}
+  return {data:await b2d(blob),type:isPdf?'application/pdf':blob.type,name:name||(isPdf?'Ergebnis.pdf':'Ergebnis.jpg'),prev,date:Date.now()}}
+async function storeResult(slot,blob,name,part){if(!slot)return;if(part==null)part=await psPart(slot,name);
+  await put(psKey(slot,part),await makeRec(blob,name));await showResult(slot);mark();return part}
 function dataBlob(rec){const [h,b64]=rec.data.split(','),bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:rec.type})}
-function showResult(slot,rec){const full=$('.ps-full',slot),emp=$('.ps-empty',slot);slot.classList.toggle('has',!!rec);full.hidden=!rec;emp.hidden=!!rec;if(!rec)return;
-  const pv=$('.ps-prev',slot);pv.innerHTML=rec.prev?`<img alt="Vorschau: ${rec.name}" src="${rec.prev}">`:`<div class="ps-doc">📄 ${rec.name}</div>`;
-  $('.ps-info',slot).textContent=`${rec.name} · eingefügt am ${new Date(rec.date).toLocaleDateString('de-DE')} um ${new Date(rec.date).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}`}
-function openResult(rec){const u=URL.createObjectURL(dataBlob(rec));const w=window.open(u,'_blank');if(!w){const a=document.createElement('a');a.href=u;a.target='_blank';a.click()}setTimeout(()=>URL.revokeObjectURL(u),60000)}
-$$('.pdfslot').forEach(slot=>{const id=slot.dataset.id,inp=$('input[type=file]',slot);let rec=null;
-  get(id+':pdf').then(v=>{rec=v||null;showResult(slot,rec)});
-  slot.addEventListener('click',async e=>{const b=e.target.closest('button,.ps-prev');if(!b)return;rec=await get(id+':pdf');
-    if(b.classList.contains('ps-add'))inp.click();
-    else if(b.classList.contains('ps-open')||b.classList.contains('ps-prev')){if(rec)openResult(rec)}
-    else if(b.classList.contains('ps-share')){if(!rec)return;const f=new File([dataBlob(rec)],rec.name,{type:rec.type});
-      if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:rec.name})}catch(_){}}
+const fmtDate=d=>`${new Date(d).toLocaleDateString('de-DE')} um ${new Date(d).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}`;
+async function showResult(slot){const recs=await psRecs(slot),P=psParts(slot),any=recs.some(Boolean);
+  const full=$('.ps-full',slot),emp=$('.ps-empty',slot);slot.classList.toggle('has',any);full.hidden=!any;emp.hidden=any;if(!any)return;
+  const pv=$('.ps-prev',slot);
+  if(!P){const rec=recs[0];pv.innerHTML=rec.prev?`<img alt="Vorschau: ${rec.name}" src="${rec.prev}">`:`<div class="ps-doc">📄 ${rec.name}</div>`;
+    $('.ps-info',slot).textContent=`${rec.name} · eingefügt am ${fmtDate(rec.date)}`;return}
+  // mehrere Querformat-Dateien zusammen auf einer A4-Seite im Hochformat
+  pv.innerHTML='<div class="ps-sheet">'+P.map((p,i)=>{const r=recs[i];
+    return `<div class="ps-half${r?'':' empty'}" data-i="${i}">`+(r?(r.prev?`<img alt="${p[0]}" src="${r.prev}">`:`<div class="ps-doc">📄 ${r.name}</div>`)+`<button type="button" class="ps-hdel" title="${p[0]} entfernen" aria-label="${p[0]} entfernen">✕</button>`
+      :`<div class="ps-miss"><b>${p[0]}</b><span>noch nicht eingefügt</span><button type="button" class="ps-add">📄 PDF einfügen</button></div>`)+'</div>'}).join('')+'</div>';
+  const n=recs.filter(Boolean).length;
+  $('.ps-info',slot).textContent=`${n} von ${P.length} Dateien eingefügt · zuletzt am ${fmtDate(Math.max(...recs.filter(Boolean).map(r=>r.date)))}`;
+  $$('.ps-meta .ps-add',slot).forEach(b=>b.textContent=n<P.length?'Weitere einfügen':'Ersetzen')}
+/* zwei Querformat-JPEGs untereinander in eine A4-Hochformat-PDF */
+const imgSize=src=>new Promise(r=>{const im=new Image();im.onload=()=>r([im.naturalWidth,im.naturalHeight]);im.onerror=()=>r(null);im.src=src});
+async function combinedPdf(recs){const pw=595.28,ph=841.89,m=18,g=10,ims=[];
+  for(const r of recs){if(!r)continue;if(!r.prev||!/^data:image\/jpe?g/.test(r.prev))return null;const sz=await imgSize(r.prev);if(!sz)return null;
+    const b=atob(r.prev.split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);ims.push({u,w:sz[0],h:sz[1]})}
+  if(!ims.length)return null;
+  const enc=new TextEncoder(),parts=[],offs=[];let len=0;
+  const add=d=>{const b=typeof d==='string'?enc.encode(d):d;parts.push(b);len+=b.length};
+  const obj=(n,body)=>{offs[n]=len;add(`${n} 0 obj\n`);body();add('\nendobj\n')};
+  const cellH=(ph-2*m-g)/2,cellW=pw-2*m;let content='';
+  ims.forEach((im,k)=>{const sc=Math.min(cellW/im.w,cellH/im.h),w=im.w*sc,h=im.h*sc,x=(pw-w)/2,top=m+k*(cellH+g)+(cellH-h)/2,y=ph-top-h;
+    content+=`q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)} cm /Im${k} Do Q\n`});
+  const N=ims.length,xo=ims.map((_,k)=>`/Im${k} ${5+k} 0 R`).join(' ');
+  add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  obj(1,()=>add('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2,()=>add('<< /Type /Pages /Kids [3 0 R] /Count 1 >>'));
+  obj(3,()=>add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << ${xo} >> >> /Contents 4 0 R >>`));
+  obj(4,()=>add(`<< /Length ${content.length} >>\nstream\n${content}endstream`));
+  ims.forEach((im,k)=>obj(5+k,()=>{add(`<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.u.length} >>\nstream\n`);add(im.u);add('\nendstream')}));
+  const xref=len,T=5+N;
+  add(`xref\n0 ${T}\n0000000000 65535 f \n`+Array.from({length:T-1},(_,i)=>String(offs[i+1]).padStart(10,'0')+' 00000 n \n').join(''));
+  add(`trailer\n<< /Size ${T} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(parts,{type:'application/pdf'})}
+async function slotFile(slot){const recs=await psRecs(slot),P=psParts(slot),have=recs.filter(Boolean);if(!have.length)return null;
+  if(P&&have.length>1){const b=await combinedPdf(recs);if(b)return new File([b],'Advance_Organizer_und_Homologe_Reihen.pdf',{type:'application/pdf'})}
+  const r=have[0];return new File([dataBlob(r)],r.name,{type:r.type})}
+function openBlob(b){const u=URL.createObjectURL(b);const w=window.open(u,'_blank');if(!w){const a=document.createElement('a');a.href=u;a.target='_blank';a.click()}setTimeout(()=>URL.revokeObjectURL(u),60000)}
+$$('.pdfslot').forEach(slot=>{const inp=$('input[type=file]',slot),P=psParts(slot);let addTo=null;
+  showResult(slot);
+  slot.addEventListener('click',async e=>{const b=e.target.closest('button,.ps-prev img,.ps-prev .ps-doc');if(!b)return;
+    const half=b.closest('.ps-half');
+    if(b.classList.contains('ps-add')){addTo=half?+half.dataset.i:null;inp.click()}
+    else if(b.classList.contains('ps-hdel')){e.stopPropagation();await put(psKey(slot,+half.dataset.i),null);await showResult(slot);mark();toast('Datei entfernt.')}
+    else if(b.classList.contains('ps-open')||b.closest('.ps-prev')){const f=await slotFile(slot);if(f)openBlob(f)}
+    else if(b.classList.contains('ps-share')){const f=await slotFile(slot);if(!f)return;
+      if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:f.name})}catch(_){}}
       else if(framed){toast('In der Vorschau nicht möglich – bitte im eBook auf dem iPad verwenden.')}
-      else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=rec.name;document.body.append(a);a.click();a.remove()}}
-    else if(b.classList.contains('ps-del')){await put(id+':pdf',null);rec=null;showResult(slot,null);toast('Ergebnis entfernt.')}});
-  inp.onchange=async()=>{const f=inp.files[0];inp.value='';if(!f)return;if(f.size>15e6){toast('Die Datei ist zu groß (max. 15 MB).');return}
-    let blob=f;if(/^image\//.test(f.type)&&typeof shrink==='function'){try{blob=await shrink(f)}catch(_){}}
-    await storeResult(slot,blob,f.name);toast('📄 Ergebnis eingefügt.')};
+      else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove()}}
+    else if(b.classList.contains('ps-del')){for(let i=0;i<(P?P.length:1);i++)await put(psKey(slot,i),null);await showResult(slot);mark();toast('Ergebnis entfernt.')}});
+  inp.onchange=async()=>{const fs=[...inp.files];inp.value='';if(!fs.length)return;const fixed=addTo;addTo=null;
+    if(fs.some(f=>f.size>15e6)){toast('Die Datei ist zu groß (max. 15 MB).');return}
+    const used=new Set();let n=0;
+    for(const f of fs.slice(0,P?P.length:1)){let blob=f;if(/^image\//.test(f.type)&&typeof shrink==='function'){try{blob=await shrink(f)}catch(_){}}
+      let part=0;if(P){const nm=f.name.toLowerCase(),hit=P.findIndex((p,i)=>!used.has(i)&&new RegExp(p[1],'i').test(nm));
+        if(fs.length===1&&fixed!=null&&hit<0)part=fixed;
+        else if(hit>=0)part=hit;
+        else{const recs=await psRecs(slot);part=P.findIndex((_,i)=>!used.has(i)&&!recs[i]);if(part<0)part=fixed!=null?fixed:P.findIndex((_,i)=>!used.has(i))}}
+      used.add(part);await storeResult(slot,blob,f.name,part);n++}
+    toast(n>1?'📄 '+n+' Dateien eingefügt.':'📄 Ergebnis eingefügt.')};
 });
 // Anwendung im eBook-Fenster: erzeugte PDF-Dateien abfangen und an der passenden Stelle einfügen
-appFrame.addEventListener('load',()=>{let cw;try{cw=appFrame.contentWindow;if(!cw||!cw.URL||cw.__pdfHook)return}catch(_){return}
-  const app=(appFrame.getAttribute('src')||'').replace(/^\.\//,'');if(!$(`.pdfslot[data-app="${app}"]`))return;cw.__pdfHook=1;
-  const orig=cw.URL.createObjectURL.bind(cw.URL),pdfUrls=new Set();
-  cw.URL.createObjectURL=o=>{const u=orig(o);try{if(o&&typeof o.slice==='function'&&(o.type==='application/pdf')){pdfUrls.add(u);
-      const slot=slotFor(app);storeResult(slot,o,'').then(()=>{const p=slot.closest('.pg'),n=p&&$('.pno',p);toast('📄 PDF wurde in dein eBook übernommen'+(n?' ('+n.textContent+')':'')+'.')})}}catch(_){}return u};
+function hookPdf(cw,app,part){try{if(!cw||!cw.URL||cw.__pdfHook)return}catch(_){return}cw.__pdfHook=1;
+  const orig=cw.URL.createObjectURL.bind(cw.URL),pdfUrls=new Map();
+  cw.URL.createObjectURL=o=>{const u=orig(o);try{if(o&&typeof o.slice==='function'&&(o.type==='application/pdf')){const slot=slotFor(app);if(!slot)return u;
+      const pr=storeResult(slot,o,'',psParts(slot)?part:0);pdfUrls.set(u,pr);
+      pr.then(()=>{const p=slot.closest('.pg'),n=p&&$('.pno',p);toast('📄 PDF wurde in dein eBook übernommen'+(n?' ('+n.textContent+')':'')+'.')})}}catch(_){}return u};
   // den Download im eBook-Fenster unterdrücken (das PDF liegt jetzt im eBook)
   const oc=cw.HTMLAnchorElement.prototype.click;cw.HTMLAnchorElement.prototype.click=function(){if(this.download&&pdfUrls.has(this.href)){const nm=this.download,slot=slotFor(app);
-    if(slot)setTimeout(async()=>{const r=await get(slot.dataset.id+':pdf');if(r){r.name=nm;await put(slot.dataset.id+':pdf',r);showResult(slot,r)}},600);return}return oc.call(this)};
-});
+    if(slot)pdfUrls.get(this.href).then(async pt=>{const k=psKey(slot,pt||0),r=await get(k);if(r){r.name=nm;await put(k,r);showResult(slot)}});return}return oc.call(this)};
+  // eingebettete Seiten (z. B. Übungsblatt im Advance Organizer) ebenfalls abfangen
+  const sub=fr=>{if(fr.__pdfSub)return;fr.__pdfSub=1;fr.addEventListener('load',()=>{try{hookPdf(fr.contentWindow,app,(part||0)+1)}catch(_){}})};
+  try{const scan=()=>cw.document.querySelectorAll('iframe').forEach(sub);scan();new cw.MutationObserver(scan).observe(cw.document.documentElement,{childList:true,subtree:true})}catch(_){}}
+appFrame.addEventListener('load',()=>{let cw;try{cw=appFrame.contentWindow}catch(_){return}
+  const app=(appFrame.getAttribute('src')||'').replace(/^\.\//,'');if(!$(`.pdfslot[data-app="${app}"]`))return;hookPdf(cw,app,0)});
 $('#appClose').onclick=closeApp;$('#appReload').onclick=()=>{try{appFrame.contentWindow.location.reload()}catch(e){appFrame.src=appFrame.src}};
 document.addEventListener('click',e=>{const a=e.target.closest('a.linkcard');if(!a)return;
   if(a.dataset.app){e.preventDefault();
