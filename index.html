@@ -290,7 +290,23 @@ img,svg,canvas{-webkit-user-drag:none;user-drag:none}
 .shapebar .sb-op b{min-width:38px;color:#222;font-weight:600}
 .shapebar .sb-del,.shapebar .sb-ok{border:1px solid #dfe3e8;background:#f7f8fa;border-radius:8px;min-width:36px;height:32px;font-size:16px;cursor:pointer}
 .shapebar .sb-ok{background:#2f6fd6;border-color:#2f6fd6;color:#fff}
-@media print{.shapesel,.shapebar{display:none!important}}
+@media print{.shapesel,.shapebar,.linesel,.mkbar,.pmk-hit{display:none!important}}
+canvas.pmk{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:7;mix-blend-mode:multiply}
+.pmk-hit{display:none;position:absolute;inset:0;z-index:7;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.mk .pmk-hit{display:block}body.mk.mk-erase .pmk-hit{cursor:cell}
+#mkBtn.on{background:#fff3a8;border-color:#e5c300}
+.mkbar{position:fixed;z-index:70;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #dfe3e8;border-radius:16px;box-shadow:0 8px 28px #0003;padding:8px 10px;font-size:14px;max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center}
+.mkbar[hidden]{display:none!important}
+.mkbar .mk-lab{font-weight:600;color:var(--muted);margin-right:2px}
+.mkbar .mk-sw{width:30px;height:30px;border-radius:8px;border:2px solid #fff;box-shadow:0 0 0 1px #b8c0c8;padding:0;cursor:pointer;opacity:.85}
+.mkbar .mk-sw.sel{box-shadow:0 0 0 3px #2f6fd6;opacity:1}
+.mkbar .mk-er,.mkbar .mk-undo{border:1px solid #dfe3e8;background:#f7f8fa;border-radius:9px;min-width:38px;height:34px;font-size:17px;cursor:pointer;display:grid;place-items:center}
+.mkbar .mk-er.on{background:#2f6fd6;color:#fff;border-color:#2f6fd6}
+.mkbar .mk-done{border:0;background:#2f6fd6;color:#fff;border-radius:9px;height:34px;padding:0 14px;font-weight:600;cursor:pointer}
+.linesel{position:absolute;inset:0;pointer-events:none;z-index:8}
+.linesel b{position:absolute;height:28px;margin-top:-14px;transform-origin:0 50%;border:1.5px dashed #2f6fd6;border-radius:14px;pointer-events:auto;cursor:move;touch-action:none;box-sizing:border-box}
+.linesel i{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#fff;border:2px solid #2f6fd6;box-shadow:0 1px 4px #0003;pointer-events:auto;cursor:grab;touch-action:none}
+.linebar .sb-lab{font-size:13.5px}
 .write.erase .write-area textarea{pointer-events:none}
 .write-tools button svg{vertical-align:middle}
 .write.ink .write-area textarea{pointer-events:none}
@@ -629,6 +645,7 @@ body.hs .foot{display:none}
   <div class="t"><b>Organische Chemie</b> · Klasse 10 <span id="barChap"></span></div>
   <span class="netpill" id="netpill">⚡ Offline – alles Gespeicherte funktioniert</span>
   <button class="bbtn" id="dirBtn" aria-label="Zum waagerechten Blättern wechseln" title="Zwischen senkrechtem Scrollen und waagerechtem Blättern wechseln">⇄<span class="dl">Blättern</span></button>
+  <button class="bbtn" id="mkBtn" aria-label="Textmarker" aria-pressed="false" title="Textmarker: wichtige Stellen auf den Seiten markieren"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m14.5 4.5 5 5-8.8 8.8H5.7v-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 21h9" stroke="#f5c400" stroke-width="3.4" stroke-linecap="round"/><path d="m12 7 5 5" stroke="currentColor" stroke-width="1.8"/></svg></button>
   <button class="bbtn" id="fontDn" aria-label="Schrift kleiner">A−</button>
   <button class="bbtn" id="fontUp" aria-label="Schrift größer">A+</button>
   <div class="progress-line" id="pl"></div>
@@ -1368,7 +1385,7 @@ document.addEventListener('pointerdown',e=>{if(e.pointerType==='pen'){lastPen=Da
 document.addEventListener('pointermove',e=>{if(e.pointerType==='pen')lastPen=Date.now()},true);
 document.addEventListener('pointerup',e=>{if(e.pointerType==='pen')lastPenUp=lastPen=Date.now()},true);
 const penMode=()=>penSeen&&(Date.now()-lastPen<2000||!!document.querySelector('.write.ink:not(.mini)'));
-const palmOk=el=>!!el.closest('.shapebar,.shapesel,.bar,.drawer,.modal,.appwin,.vmodal,.a2hs,.write.ink:not(.mini) .write-tools,.write.erase:not(.mini) .write-tools');
+const palmOk=el=>!!el.closest('.shapebar,.shapesel,.linesel,.mkbar,.pmk-hit,.bar,.drawer,.modal,.appwin,.vmodal,.a2hs,.write.ink:not(.mini) .write-tools,.write.erase:not(.mini) .write-tools');
 const palm=el=>Date.now()-lastTouch<800&&Date.now()-lastPenUp>500&&penMode()&&!palmOk(el);
 document.addEventListener('touchstart',e=>{if(e.touches[0]&&e.touches[0].touchType==='stylus')return;touchStart=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{capture:true,passive:true});
 document.addEventListener('touchend',e=>{const t=e.changedTouches[0];if(!t||t.touchType==='stylus'||!palm(e.target))return;
@@ -1389,6 +1406,43 @@ const HLCOLS=[['#ffe600','Gelb'],['#ffa53a','Orange'],['#ff6ec7','Pink'],['#7cf0
 let penCol=PENCOLS[0][0],hlCol=HLCOLS[0][0];
 get('penCol').then(v=>{if(v)penCol=v;document.dispatchEvent(new Event('colchange'))});get('hlCol').then(v=>{if(v)hlCol=v;document.dispatchEvent(new Event('colchange'))});
 const HLW=14; // Breite des Textmarkers in px
+/* ---- Gerade Linie: Strich zeichnen und am Ende kurz halten → gerade Linie (drehen/verlängern über die Enden) ---- */
+function lineOf(p,px){ // p: Punkte, px: Pixel je Einheit; liefert [a,b] oder null
+  if(p.length<4)return null;const a=p[0],b=p[p.length-1],d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d*px<20)return null;
+  let L=0;for(let i=1;i<p.length;i++)L+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(d/L<.72)return null;
+  return[a.slice(),snapEnd(a,b.slice())]}
+function snapEnd(a,b){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ang=Math.atan2(dy,dx);
+  for(const t of[0,Math.PI/2,Math.PI,-Math.PI/2,-Math.PI]){if(Math.abs(ang-t)<.07){b[0]=a[0]+L*Math.cos(t);b[1]=a[1]+L*Math.sin(t);break}}return b}
+function mkLineSel(o){ // o.get()->[[x,y],[x,y]] in Host-px, o.set(a,b), o.start(), o.commit(), o.del()
+  let host=null;const el=document.createElement('div');el.className='linesel';el.hidden=true;
+  el.innerHTML='<b></b><i data-e="0"></i><i data-e="1"></i>';
+  const bar=document.createElement('div');bar.className='shapebar linebar';bar.hidden=true;
+  bar.innerHTML='<span class="sb-lab">Linie: an den Enden ziehen = drehen / verlängern</span><button type="button" class="sb-del" title="Linie löschen" aria-label="Linie löschen">🗑</button><button type="button" class="sb-ok" title="Fertig" aria-label="Fertig">✓</button>';
+  document.body.append(bar);
+  const [mid,h0,h1]=el.children;let drag=null;
+  const api={on:false,
+    attach(h){if(host!==h){host=h;h.append(el)}},
+    show(){if(!host)return;api.on=true;el.hidden=false;bar.hidden=false;api.place()},
+    hide(){api.on=false;el.hidden=true;bar.hidden=true;drag=null},
+    place(){if(!api.on||!host||!host.isConnected)return;const[a,b]=o.get();h0.style.left=a[0]+'px';h0.style.top=a[1]+'px';h1.style.left=b[0]+'px';h1.style.top=b[1]+'px';
+      Object.assign(mid.style,{left:a[0]+'px',top:a[1]+'px',width:Math.hypot(b[0]-a[0],b[1]-a[1])+'px',transform:`rotate(${Math.atan2(b[1]-a[1],b[0]-a[0])}rad)`});
+      const r1=h0.getBoundingClientRect(),r2=h1.getBoundingClientRect(),bw=bar.offsetWidth||300;
+      const cx=(r1.left+r2.left)/2,bot=Math.max(r1.bottom,r2.bottom),top=Math.min(r1.top,r2.top);
+      let x=Math.max(8,Math.min(innerWidth-bw-8,cx-bw/2)),y=bot+14;if(y+56>innerHeight)y=Math.max(8,top-60);bar.style.left=x+'px';bar.style.top=y+'px'}};
+  el.addEventListener('pointerdown',e=>{const t=e.target;if(t===el)return;e.preventDefault();e.stopPropagation();try{t.setPointerCapture(e.pointerId)}catch(_){}
+    const k=host.offsetWidth/(host.getBoundingClientRect().width||1);drag={e:t.dataset.e,x:e.clientX,y:e.clientY,s:o.get().map(q=>q.slice()),k,id:e.pointerId};o.start()});
+  el.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;e.preventDefault();const dx=(e.clientX-drag.x)*drag.k,dy=(e.clientY-drag.y)*drag.k;let[a,b]=drag.s.map(q=>q.slice());
+    if(drag.e==='0'){a=[a[0]+dx,a[1]+dy];a=snapEnd(b,a)}else if(drag.e==='1'){b=[b[0]+dx,b[1]+dy];b=snapEnd(a,b)}else{a=[a[0]+dx,a[1]+dy];b=[b[0]+dx,b[1]+dy]}
+    if(Math.hypot(b[0]-a[0],b[1]-a[1])<6)return;o.set(a,b);api.place()});
+  const end=e=>{if(!drag||e.pointerId!==drag.id)return;drag=null;o.commit()};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+  ['touchstart','touchmove'].forEach(ev=>el.addEventListener(ev,e=>{if(e.target!==el&&e.cancelable)e.preventDefault()},{passive:false}));
+  bar.addEventListener('pointerdown',e=>e.stopPropagation());
+  bar.onclick=e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;if(b.classList.contains('sb-del')){o.del();api.hide()}else api.hide()};
+  addEventListener('scroll',()=>api.place(),{passive:true,capture:true});addEventListener('resize',()=>api.place());
+  document.addEventListener('pointerdown',e=>{if(api.on&&!el.contains(e.target)&&!bar.contains(e.target)&&!(o.keep&&o.keep(e)))api.hide()},true);
+  return api}
+const segDist=(q,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy,u=L?Math.max(0,Math.min(1,((q[0]-a[0])*dx+(q[1]-a[1])*dy)/L)):0;return Math.hypot(q[0]-a[0]-u*dx,q[1]-a[1]-u*dy)};
 $$('.write').forEach(w=>{
   const id=w.dataset.id,ta=$('textarea',w),cv=$('canvas',w),ctx=cv.getContext('2d');let strokes=[],cur=null,hist=[],erasing=null,pid=null;w._strokes=()=>strokes;
   get(id+':t').then(v=>{if(v)ta.value=v});
@@ -1407,7 +1461,7 @@ $$('.write').forEach(w=>{
     for(const s of strokes){if(isSh(s)||s.h||!s.p.length)continue;const p=s.p,col=s.c||'#1b3a8a';ctx.strokeStyle=ctx.fillStyle=col;
       for(let i=1;i<p.length;i++){ctx.lineWidth=(1.2+2.4*(p[i][2]||.5))*d;ctx.beginPath();ctx.moveTo(p[i-1][0]*W,p[i-1][1]*W);ctx.lineTo(p[i][0]*W,p[i][1]*W);ctx.stroke()}
       if(p.length===1){ctx.beginPath();ctx.arc(p[0][0]*W,p[0][1]*W,1.6*d,0,7);ctx.fill()}}
-    placeSel();if(typeof placeL==='function')placeL()}
+    placeSel();if(typeof placeL==='function')placeL();if(typeof ls!=='undefined')ls.place()}
   new ResizeObserver(size).observe(cv);
   const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.width,e.pointerType==='pen'?Math.max(.05,e.pressure):.5]};
   const save=()=>{put(id+':ink',strokes);mark()};
@@ -1437,7 +1491,11 @@ $$('.write').forEach(w=>{
     if(eE<.14&&corners<=1){if(Math.abs(w-h)/Math.max(w,h)<.22){const r=(w+h)/2;return{s:'ellipse',circle:1,x:cx-r/2,y:cy-r/2,w:r,h:r}}return{s:'ellipse',x:x0,y:y0,w,h}}
     return null}
   let dwell=null,anchor=null,downAt=0;
-  const armDwell=()=>{clearTimeout(dwell);dwell=setTimeout(()=>{if(!cur||cur.h||pid===null)return;const sh=recognize(cur.p);if(!sh)return;
+  let lineDrag=false;
+  const armDwell=()=>{clearTimeout(dwell);dwell=setTimeout(()=>{if(!cur||pid===null||lineDrag)return;
+    const cw=cv.getBoundingClientRect().width,ln=lineOf(cur.p,cw);
+    const sh=cur.h?null:recognize(cur.p);
+    if(!sh){if(!ln)return;const pr=cur.p.reduce((a,q)=>a+(q[2]||.5),0)/cur.p.length;cur.p=[[...ln[0].slice(0,2),pr],[...ln[1].slice(0,2),pr]];cur.ln=1;lineDrag=true;draw();if(navigator.vibrate)navigator.vibrate(15);return}
     sh.c=cur.c;const i=strokes.indexOf(cur);if(i<0)return;strokes[i]=sh;hist.push({add:sh});cur=null;shapeDone=true;save();select(sh);draw();
     if(navigator.vibrate)navigator.vibrate(15)},480)};
   let shapeDone=false;
@@ -1454,7 +1512,7 @@ $$('.write').forEach(w=>{
   document.body.append(bar);
   let selS=null,before=null;
   function select(s){selS=s;box.hidden=false;bar.hidden=false;syncBar();placeSel()}
-  function deselect(){selS=null;box.hidden=true;bar.hidden=true}
+  function deselect(){selS=null;box.hidden=true;bar.hidden=true;if(typeof ls!=='undefined')ls.hide()}
   w._deselect=deselect;
   function placeSel(){if(!selS)return;const W=cv.offsetWidth;Object.assign(box.style,{left:selS.x*W+'px',top:selS.y*W+'px',width:selS.w*W+'px',height:selS.h*W+'px'});
     const r=box.getBoundingClientRect(),bw=bar.offsetWidth||320;let x=Math.max(8,Math.min(innerWidth-bw-8,r.left+r.width/2-bw/2)),y=r.bottom+10;
@@ -1536,6 +1594,14 @@ $$('.write').forEach(w=>{
       for(let j=del.length-1;j>=0;j--)strokes.splice(del[j][0],1);hist.push({del});lDeselect();save();draw()}
     else if(b.classList.contains('sb-ok'))lDeselect()};
   document.addEventListener('pointerdown',e=>{if(lsel&&!w.contains(e.target)&&!lbar.contains(e.target))lDeselect()},true);
+  let selL=null,lPrev=null;
+  const ls=mkLineSel({get:()=>{const W=cv.offsetWidth;return selL?selL.p.map(q=>[q[0]*W,q[1]*W]):[[0,0],[0,0]]},
+    set:(a,b)=>{const W=cv.offsetWidth;selL.p=[[a[0]/W,a[1]/W,selL.p[0][2]],[b[0]/W,b[1]/W,selL.p[1][2]]];draw()},
+    start:()=>{lPrev=clone(selL)},commit:()=>{if(lPrev){hist.push({mod:selL,prev:lPrev});lPrev=null}save()},
+    del:()=>{const i=strokes.indexOf(selL);if(i>=0){hist.push({del:[[i,selL]]});strokes.splice(i,1)}selL=null;save();draw()},
+    });
+  ls.attach(area);
+  function selectLine(s){deselect();lDeselect();selL=s;ls.show()}
   function drawLasso(){draw();if(!lasso||lasso.length<2)return;const W=cv.width,d=devicePixelRatio||1;ctx.save();ctx.setLineDash([6*d,5*d]);ctx.lineWidth=1.6*d;ctx.strokeStyle='#2f6fd6';
     ctx.fillStyle='rgba(47,111,214,.06)';ctx.beginPath();ctx.moveTo(lasso[0][0]*W,lasso[0][1]*W);for(const q of lasso)ctx.lineTo(q[0]*W,q[1]*W);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
 
@@ -1549,7 +1615,7 @@ $$('.write').forEach(w=>{
       for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t;o.push([0,1].map(j=>.5*((2*p1[j])+(-p0[j]+p2[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t3)))}}
     o.push(p[p.length-1].slice(0,2));return o}
   function beautify(items){const cw=cv.getBoundingClientRect().width||300,lh=38/cw;
-    const st=items.filter(s=>!isSh(s)&&!s.h&&(s.raw||s.p).length>1);if(!st.length)return false;
+    const st=items.filter(s=>!isSh(s)&&!s.h&&!s.ln&&(s.raw||s.p).length>1);if(!st.length)return false;
     const src=new Map();for(const s of st){if(!s.raw)s.raw=s.p.map(q=>q.slice());src.set(s,s.raw.map(q=>q.slice()))}
     const box=q=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const z of q){x0=Math.min(x0,z[0]);x1=Math.max(x1,z[0]);y0=Math.min(y0,z[1]);y1=Math.max(y1,z[1])}return{x0,x1,y0,y1,cx:(x0+x1)/2,cy:(y0+y1)/2,h:y1-y0}};
     const info=st.map(s=>({s,...box(src.get(s))})).sort((a,b)=>a.cy-b.cy);
@@ -1581,20 +1647,24 @@ $$('.write').forEach(w=>{
     const er=w.classList.contains('erase')||(e.buttons&32);if(!(w.classList.contains('ink')||er)||!accept(e)||pid!==null)return;if(lsel)lDeselect();
     e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}pid=e.pointerId;closePop();if(selS)deselect();shapeDone=false;
     if(er){erasing=[];eraseAt(pt(e))}else{const hl=w.classList.contains('hl');cur={p:[pt(e)],c:hl?hlCol:penCol};if(hl)cur.h=1;strokes.push(cur);draw();
-      anchor=[e.clientX,e.clientY];downAt=Date.now();if(!hl)armDwell()}});
+      anchor=[e.clientX,e.clientY];downAt=Date.now();armDwell()}});
   cv.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;e.preventDefault();
     if(e.pointerType==='pen'&&e.buttons===0)return; // Stift schwebt nur – nicht schreiben
+    if(lineDrag&&cur){const q=pt(e);cur.p[1]=[...snapEnd(cur.p[0],[q[0],q[1]]),cur.p[1][2]];draw();return}
     if(shapeDone)return;
     if(lasso){const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const c of ev)lasso.push(pt(c));drawLasso();return}
     const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];
     if(erasing){for(const c of ev)eraseAt(pt(c))}else if(cur){for(const c of ev)cur.p.push(pt(c));draw();
-      if(Math.hypot(e.clientX-anchor[0],e.clientY-anchor[1])>5){anchor=[e.clientX,e.clientY];if(!cur.h)armDwell()}}});
+      if(Math.hypot(e.clientX-anchor[0],e.clientY-anchor[1])>5){anchor=[e.clientX,e.clientY];armDwell()}}});
   const end=e=>{if(e.pointerId!==pid)return;pid=null;clearTimeout(dwell);
+    if(lineDrag&&cur){lineDrag=false;const s=cur;cur=null;hist.push({add:s});save();draw();selectLine(s);shapeDone=false;return}lineDrag=false;
     if(lasso){const poly=lasso;lasso=null;draw();if(poly.length>5)lassoSelect(poly);return}
     if(erasing){if(erasing.length){hist.push({del:erasing});save()}erasing=null}
     else if(cur){const q=cur.p[0],tap=cur.p.every(z=>Math.hypot(z[0]-q[0],z[1]-q[1])*cv.getBoundingClientRect().width<5)&&Date.now()-downAt<350;
       const tgt=tap&&!cur.h?[...strokes].reverse().find(s=>isSh(s)&&hitShape({...s,f:1},q,6/cv.getBoundingClientRect().width)):null;
       if(tgt){strokes.splice(strokes.indexOf(cur),1);cur=null;draw();select(tgt);return} // Antippen einer Form wählt sie aus
+      const cw2=cv.getBoundingClientRect().width,lt=tap?[...strokes].reverse().find(s=>s.ln&&s!==cur&&segDist(q,s.p[0],s.p[1])*cw2<(s.h?HLW/2+6:10)):null;
+      if(lt){strokes.splice(strokes.indexOf(cur),1);cur=null;draw();selectLine(lt);return} // Antippen einer Linie wählt sie aus
       hist.push({add:cur});cur=null;save()}
     shapeDone=false};
   cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
@@ -1632,7 +1702,7 @@ $$('.write').forEach(w=>{
     if(!h){strokes.pop()}
     else if(h.multi){h.multi.forEach(([o,p])=>{Object.keys(o).forEach(k=>delete o[k]);Object.assign(o,clone(p))});if(lsel)lsel.bb=bboxOf(lsel.items)}
     else if(h.mod){Object.keys(h.mod).forEach(k=>delete h.mod[k]);Object.assign(h.mod,h.prev);if(selS===h.mod)syncBar()}
-    else if(h.add){const i=strokes.lastIndexOf(h.add);if(i>=0)strokes.splice(i,1);if(h.add===selS)deselect()}
+    else if(h.add){const i=strokes.lastIndexOf(h.add);if(i>=0)strokes.splice(i,1);if(h.add===selS||h.add===selL)deselect()}
     else if(h.del){for(let j=h.del.length-1;j>=0;j--){const[i,s]=h.del[j];strokes.splice(Math.min(i,strokes.length),0,s)}}
     draw();put(id+':ink',strokes)};
   paint();
@@ -2343,7 +2413,7 @@ function paginate(list){
   fxFit(false);list.forEach(flow);fxFit(true);number();$$('.match').forEach(x=>x._redraw&&x._redraw());
   if(hs){const p=hanc&&(hanc.closest('.pg')||hanc);if(p&&p.isConnected)showPage($$('.pg').indexOf(p))}
   else if(anc&&scrollY>10){const r=anc[0].getBoundingClientRect();scrollBy(0,r.top-anc[1])}
-  recordHeights();
+  recordHeights();if(window.pmAfterLayout)pmAfterLayout();
 }
 const paginateAll=()=>paginate(flows);
 const hts=new WeakMap();let ready=false,dirty=new Set(),tmr;
@@ -2354,6 +2424,105 @@ function recordHeights(){for(const b of allBlocks())hts.set(b,Math.round(b.offse
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>{paginateAll();allBlocks().forEach(b=>ro.observe(b));
   if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)goTarget(t)}
   setTimeout(()=>{recordHeights();ready=true},400)},120));
+
+
+/* ---------- Textmarker auf den Seiten ---------- */
+(()=>{const PHL=20; // Breite des Textmarkers in Seiten-px
+  let on=false,erase=false,marks=[],hist=[],keyEl=new Map(),elKey=new WeakMap(),cur=null,pid=null,dwell=null,anchor=null,lineDrag=false,downAt=0,erasing=null;
+  get('pagemarks').then(v=>{if(Array.isArray(v)){marks=v;redraw()}});
+  const save=()=>{put('pagemarks',marks);mark()};
+  function buildKeys(){keyEl=new Map();elKey=new WeakMap();const seen={};
+    for(const b of allBlocks()){const t=b.tagName+'|'+(b.className||'')+'|'+(b.textContent||'').replace(/\d+/g,'').replace(/\s+/g,' ').trim().slice(0,90);
+      let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;const base=(h>>>0).toString(36);seen[base]=(seen[base]||0)+1;const k=base+'.'+seen[base];keyEl.set(k,b);elKey.set(b,k)}}
+  const pages=()=>$$('.pg');
+  const kOf=pg=>pg.getBoundingClientRect().width/(pg.offsetWidth||1);
+  function origin(m){ // Bezugspunkt einer Markierung: Ecke ihres Blocks (bzw. der Seite)
+    if(m.k[0]==='P'){const pg=pages()[+m.k.slice(1)];return pg?{pg,x:0,y:0}:null}
+    const b=keyEl.get(m.k);if(!b||!b.isConnected)return null;const pg=b.closest('.pg');if(!pg)return null;
+    const r=pg.getBoundingClientRect(),br=b.getBoundingClientRect(),k=kOf(pg);return{pg,x:(br.left-r.left)/k,y:(br.top-r.top)/k}}
+  function canvasOf(pg,make){let c=pg.querySelector(':scope>canvas.pmk');if(!c&&make){c=document.createElement('canvas');c.className='pmk';c.setAttribute('aria-hidden','true');pg.append(c)}return c}
+  function paint(pg,list){const c=canvasOf(pg,list.length||(cur&&cur.pg===pg));if(!c)return;
+    if(!list.length&&!(cur&&cur.pg===pg)){c.remove();return}
+    const s=kOf(pg)*(devicePixelRatio||1),W=Math.round(pg.offsetWidth*s),H=Math.round(pg.offsetHeight*s);if(c.width!==W||c.height!==H){c.width=W;c.height=H}
+    const ctx=c.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);ctx.setTransform(s,0,0,s,0,0);ctx.lineCap=ctx.lineJoin='round';ctx.lineWidth=PHL;
+    const one=(p,col,ox,oy)=>{ctx.save();ctx.globalAlpha=.42;ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(p[0][0]+ox,p[0][1]+oy);for(let i=1;i<p.length;i++)ctx.lineTo(p[i][0]+ox,p[i][1]+oy);
+      if(p.length===1)ctx.lineTo(p[0][0]+ox+.1,p[0][1]+oy);ctx.stroke();ctx.restore()};
+    for(const[m,o]of list)one(m.p,m.c,o.x,o.y);
+    if(cur&&cur.pg===pg)one(cur.p,cur.c,0,0)}
+  function redraw(){if(!keyEl.size&&typeof flows!=='undefined')buildKeys();const by=new Map();
+    for(const m of marks){const o=origin(m);if(!o)continue;if(!by.has(o.pg))by.set(o.pg,[]);by.get(o.pg).push([m,o])}
+    $$('canvas.pmk').forEach(c=>{if(!by.has(c.parentElement))c.remove()});
+    for(const[pg,l]of by)paint(pg,l);if(cur)paint(cur.pg,by.get(cur.pg)||[]);ls.place()}
+  const redrawPg=pg=>{const l=[];for(const m of marks){const o=origin(m);if(o&&o.pg===pg)l.push([m,o])}paint(pg,l)};
+  window.pmRedraw=redraw;
+  // Bezugsblock wählen: Block der Seite, der den Punkt enthält, sonst der nächstgelegene
+  function anchorFor(pg,q){const r=pg.getBoundingClientRect(),k=kOf(pg);let best=null,bd=1e9;
+    for(const b of $$('.pg-body>*',pg)){const key=elKey.get(b);if(!key)continue;const br=b.getBoundingClientRect(),y0=(br.top-r.top)/k,y1=(br.bottom-r.top)/k;
+      const d=q[1]<y0?y0-q[1]:q[1]>y1?q[1]-y1:0;if(d<bd){bd=d;best={k:key,x:(br.left-r.left)/k,y:y0}}}
+    return best||{k:'P'+pages().indexOf(pg),x:0,y:0}}
+  const ptOf=(e,pg)=>{const r=pg.getBoundingClientRect(),k=kOf(pg);return[(e.clientX-r.left)/k,(e.clientY-r.top)/k]};
+  function eraseAt(pg,q){let hit=false;for(let i=marks.length-1;i>=0;i--){const m=marks[i],o=origin(m);if(!o||o.pg!==pg)continue;const p=m.p;
+      for(let j=0;j<p.length;j++){if(segDist(q,[p[j][0]+o.x,p[j][1]+o.y],[(p[j+1]||p[j])[0]+o.x,(p[j+1]||p[j])[1]+o.y])<PHL/2+8){if(m===selM)ls.hide();erasing.push([i,m]);marks.splice(i,1);hit=true;break}}}
+    if(hit)redrawPg(pg)}
+  // Auswahl einer geraden Linie
+  let selM=null,prev=null;
+  const ls=mkLineSel({get:()=>{const o=selM&&origin(selM);return o?selM.p.map(q=>[q[0]+o.x,q[1]+o.y]):[[0,0],[0,0]]},
+    set:(a,b)=>{const o=origin(selM);selM.p=[[a[0]-o.x,a[1]-o.y],[b[0]-o.x,b[1]-o.y]];redrawPg(o.pg)},
+    start:()=>{prev=JSON.parse(JSON.stringify(selM))},commit:()=>{if(prev){hist.push({mod:selM,prev});prev=null}save()},
+    del:()=>{const i=marks.indexOf(selM);if(i>=0){hist.push({del:[[i,selM]]});marks.splice(i,1)}const o=origin(selM);selM=null;save();if(o)redrawPg(o.pg);else redraw()}});
+  function selectLine(m){const o=origin(m);if(!o)return;selM=m;ls.attach(o.pg);ls.show()}
+  // Eingabe
+  const hitLayer=pg=>{let h=pg.querySelector(':scope>.pmk-hit');if(!h){h=document.createElement('div');h.className='pmk-hit';pg.append(h);wire(h)}return h};
+  function wire(h){
+    h.addEventListener('touchstart',e=>{if(!on)return;const t=e.touches[0];if(t&&(t.touchType==='stylus'||!penSeen)&&e.cancelable)e.preventDefault()},{passive:false});
+    h.addEventListener('touchmove',e=>{if(on&&pid!==null&&e.cancelable)e.preventDefault()},{passive:false});
+    h.addEventListener('pointerdown',e=>{if(!on||pid!==null||(e.pointerType==='touch'&&penSeen))return;const pg=h.parentElement;e.preventDefault();try{h.setPointerCapture(e.pointerId)}catch(_){}
+      pid=e.pointerId;ls.hide();const q=ptOf(e,pg);
+      if(erase||(e.buttons&32)){erasing=[];eraseAt(pg,q);return}
+      cur={pg,p:[q],c:hlCol};downAt=Date.now();anchor=[e.clientX,e.clientY];redrawPg(pg);arm()});
+    h.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;e.preventDefault();if(e.pointerType==='pen'&&e.buttons===0)return;const pg=h.parentElement;
+      const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+      if(erasing){for(const c of ev)eraseAt(pg,ptOf(c,pg));return}
+      if(!cur)return;
+      if(lineDrag){cur.p[1]=snapEnd(cur.p[0],ptOf(e,pg));redrawPg(pg);return}
+      for(const c of ev)cur.p.push(ptOf(c,pg));redrawPg(pg);
+      if(Math.hypot(e.clientX-anchor[0],e.clientY-anchor[1])>5){anchor=[e.clientX,e.clientY];arm()}});
+    const end=e=>{if(e.pointerId!==pid)return;pid=null;clearTimeout(dwell);const pg=h.parentElement;
+      if(erasing){if(erasing.length){hist.push({del:erasing});save()}erasing=null;return}
+      if(!cur)return;const c=cur;cur=null;const wasLine=lineDrag;lineDrag=false;
+      const k=kOf(pg),tap=c.p.every(z=>Math.hypot(z[0]-c.p[0][0],z[1]-c.p[0][1])*k<5)&&Date.now()-downAt<350;
+      if(tap){const t=[...marks].reverse().find(m=>{const o=origin(m);return m.ln&&o&&o.pg===pg&&segDist(c.p[0],[m.p[0][0]+o.x,m.p[0][1]+o.y],[m.p[1][0]+o.x,m.p[1][1]+o.y])<PHL/2+6});
+        if(t){redrawPg(pg);selectLine(t);return}}
+      const a=anchorFor(pg,c.p[0]),m={k:a.k,p:c.p.map(q=>[+(q[0]-a.x).toFixed(1),+(q[1]-a.y).toFixed(1)]),c:c.c};if(wasLine)m.ln=1;
+      marks.push(m);hist.push({add:m});save();redrawPg(pg);if(wasLine)selectLine(m)};
+    h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end)}
+  function arm(){clearTimeout(dwell);dwell=setTimeout(()=>{if(!cur||pid===null||lineDrag)return;const ln=lineOf(cur.p,kOf(cur.pg));if(!ln)return;
+    cur.p=ln;lineDrag=true;redrawPg(cur.pg);if(navigator.vibrate)navigator.vibrate(15)},480)}
+  // Werkzeugleiste
+  const bar=document.createElement('div');bar.className='mkbar';bar.hidden=true;
+  bar.innerHTML='<span class="mk-lab">Textmarker</span>'+HLCOLS.map(([c,n])=>`<button type="button" class="mk-sw" data-c="${c}" style="background:${c}" title="${n}" aria-label="Textmarker ${n}"></button>`).join('')+
+    `<button type="button" class="mk-er" title="Radiergummi" aria-label="Radiergummi">${ERASER}</button><button type="button" class="mk-undo" title="Rückgängig" aria-label="Rückgängig">↶</button><button type="button" class="mk-done">Fertig</button>`;
+  document.body.append(bar);
+  const sync=()=>{$$('.mk-sw',bar).forEach(b=>b.classList.toggle('sel',!erase&&b.dataset.c===hlCol));$('.mk-er',bar).classList.toggle('on',erase);document.body.classList.toggle('mk-erase',erase)};
+  document.addEventListener('colchange',sync);
+  function setOn(v){on=v;document.body.classList.toggle('mk',v);bar.hidden=!v;$('#mkBtn').classList.toggle('on',v);$('#mkBtn').setAttribute('aria-pressed',v);
+    if(v){buildKeys();pages().forEach(hitLayer);erase=false;sync();toast('🖍 Textmarker: über den Text streichen. Am Ende kurz halten = gerade Linie.')}else{ls.hide();cur=null;pid=null}}
+  $('#mkBtn').onclick=()=>setOn(!on);
+  bar.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.classList.contains('mk-sw')){hlCol=b.dataset.c;put('hlCol',hlCol);erase=false;document.dispatchEvent(new Event('colchange'))}
+    else if(b.classList.contains('mk-er')){erase=!erase;ls.hide()}
+    else if(b.classList.contains('mk-undo')){const h=hist.pop();if(!h){toast('Nichts mehr rückgängig zu machen.');return}
+      if(h.add){const i=marks.lastIndexOf(h.add);if(i>=0)marks.splice(i,1);if(h.add===selM)ls.hide()}
+      else if(h.del){for(let j=h.del.length-1;j>=0;j--){const[i,m]=h.del[j];marks.splice(Math.min(i,marks.length),0,m)}}
+      else if(h.mod){Object.keys(h.mod).forEach(k=>delete h.mod[k]);Object.assign(h.mod,h.prev)}
+      save();redraw()}
+    else if(b.classList.contains('mk-done'))setOn(false);
+    sync()};
+  document.addEventListener('keydown',e=>{if(on&&e.key==='Escape')setOn(false)});
+  // nach jedem Umbruch neu zeichnen (Markierungen wandern mit ihrem Absatz)
+  const after=()=>{if(on)pages().forEach(hitLayer);redraw()};
+  window.pmAfterLayout=after;addEventListener('resize',()=>setTimeout(redraw,60));
+})();
 
 /* ---------- Sicherung ---------- */
 const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
