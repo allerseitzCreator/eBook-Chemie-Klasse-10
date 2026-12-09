@@ -667,6 +667,13 @@ figure.chart figcaption{font-size:13px;color:var(--muted);margin-top:2px}
 .cs-row select{flex:1;min-width:0;font:inherit;font-size:14px;padding:4px 6px;border:1.5px solid #b9cbe0;border-radius:8px;background:#fff}
 .cs-row.right select{border-color:#2e9e44;background:#f3fbf4}.cs-row.wrong select{border-color:#d62f2f;background:#fff4f4}
 @media (max-width:520px){.imf-grid{grid-template-columns:1fr 1fr}.cs-grid{grid-template-columns:1fr}}
+.cfm{position:fixed;inset:0;z-index:200;background:rgba(20,28,40,.38);display:grid;place-items:center;padding:16px}
+.cfm[hidden]{display:none}
+.cfm-box{background:#fff;border-radius:16px;box-shadow:0 18px 50px #0004;max-width:380px;width:100%;padding:20px 20px 16px}
+.cfm-t{font-weight:700;font-size:18px;margin-bottom:6px}.cfm-box p{margin:0 0 16px;color:#3a4350}
+.cfm-b{display:flex;gap:10px;justify-content:flex-end}
+.cfm-b button{font:inherit;font-size:15px;border-radius:10px;padding:9px 14px;cursor:pointer;border:1px solid #d5dbe2;background:#f7f8fa}
+.cfm-b .cfm-yes{background:#c62828;border-color:#c62828;color:#fff;font-weight:600}
 </style>
 </head>
 <body>
@@ -2725,6 +2732,20 @@ function recordHeights(){for(const b of allBlocks())hts.set(b,Math.round(b.offse
   window.pmAfterLayout=after;addEventListener('resize',()=>setTimeout(redraw,60));
 })();
 
+/* ---------- Sicherheitsabfrage vor dem Zurücksetzen von Übungen ---------- */
+(()=>{const dlg=document.createElement('div');dlg.className='cfm';dlg.hidden=true;dlg.setAttribute('role','alertdialog');dlg.setAttribute('aria-modal','true');dlg.setAttribute('aria-labelledby','cfmT');
+  dlg.innerHTML='<div class="cfm-box"><div class="cfm-t" id="cfmT">Wirklich wiederholen?</div><p>Es werden alle bisherigen Eintragungen dieser Übung gelöscht.</p><div class="cfm-b"><button type="button" class="cfm-no">Abbrechen</button><button type="button" class="cfm-yes">Ja, wiederholen</button></div></div>';
+  document.body.append(dlg);let pending=null;
+  const close=()=>{dlg.hidden=true;const b=pending;pending=null;return b};
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.reset,.nt-again');if(!b)return;
+    if(b.dataset.cfmOk){delete b.dataset.cfmOk;return}
+    e.preventDefault();e.stopImmediatePropagation();pending=b;
+    $('p',dlg).textContent=b.classList.contains('nt-again')?'Es werden alle bisherigen Eintragungen zu allen 8 Regeln gelöscht.':'Es werden alle bisherigen Eintragungen dieser Übung gelöscht.';
+    dlg.hidden=false;$('.cfm-no',dlg).focus()},true);
+  $('.cfm-no',dlg).onclick=()=>{const b=close();if(b)b.focus()};
+  $('.cfm-yes',dlg).onclick=()=>{const b=close();if(b){b.dataset.cfmOk='1';b.click()}};
+  dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+  document.addEventListener('keydown',e=>{if(!dlg.hidden&&e.key==='Escape')close()})})();
 /* ---------- Sicherung ---------- */
 const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
 $('#backupBtn').onclick=async()=>{if(framed){toast('Sicherung: nur in der Safari-Fassung (index.html auf eurem Webserver) möglich');return}const keys=await allKeys(),o={};for(const k of keys){let v=await get(k);if(v instanceof Blob)v={__blob:await b2d(v)};o[k]=v}
