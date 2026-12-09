@@ -278,6 +278,8 @@ img,svg,canvas{-webkit-user-drag:none;user-drag:none}
 .shapesel i{position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid #2f6fd6;box-shadow:0 1px 4px #0003;touch-action:none}
 .shapesel i[data-h=nw]{left:-11px;top:-11px;cursor:nwse-resize}.shapesel i[data-h=ne]{right:-11px;top:-11px;cursor:nesw-resize}
 .shapesel i[data-h=sw]{left:-11px;bottom:-11px;cursor:nesw-resize}.shapesel i[data-h=se]{right:-11px;bottom:-11px;cursor:nwse-resize}
+.shapesel i[data-h=n],.shapesel i[data-h=s]{left:calc(50% - 10px);cursor:ns-resize;width:20px;height:14px;border-radius:7px}.shapesel i[data-h=n]{top:-8px}.shapesel i[data-h=s]{bottom:-8px}
+.shapesel i[data-h=e],.shapesel i[data-h=w]{top:calc(50% - 10px);cursor:ew-resize;width:14px;height:20px;border-radius:7px}.shapesel i[data-h=e]{right:-8px}.shapesel i[data-h=w]{left:-8px}
 .shapebar{position:fixed;z-index:60;display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:min(560px,calc(100vw - 16px));background:#fff;border:1px solid #dfe3e8;border-radius:14px;box-shadow:0 8px 24px #0003;padding:8px 10px;font-size:13px}
 .shapebar[hidden]{display:none!important}
 .shapebar .sb-lab{color:var(--muted);margin-right:2px}
@@ -722,7 +724,7 @@ figure.chart figcaption{font-size:13px;color:var(--muted);margin-top:2px}
 <section class="flow" id="howto" data-left="Einführung" data-right="So arbeitest du mit diesem eBook">
   <p>Dieses eBook begleitet dich durch das ganze Schuljahr. Kapitel 1 gibt dir einen <b>Überblick über alle Stoffklassen</b>, ihre funktionellen Gruppen und die Nomenklatur. Kapitel 2 vergleicht ihre <b>Eigenschaften</b> – Siedetemperaturen und Löslichkeit. Die Kapitel 3 bis 7 beleuchten jede Stoffklasse einzeln, Kapitel 8 verknüpft alles zum Wiederholen. Alles, was du einträgst, fotografierst oder aufnimmst, wird automatisch auf deinem iPad gespeichert.</p>
   <h3>Die Symbole</h3>
-  <div class="legend"><div class="leggrp"><div class="leg wide"><span class="ics"><img class="ic" data-ic="write" alt=""></span><div><b>Schreiben</b><span>Alle Stift-Werkzeuge findest du in der Leiste oben: ✋ Bedienen (blättern, antippen, mit der Tastatur tippen oder mit Scribble in die Felder schreiben), ✎ Stift mit Farbauswahl (●), Textmarker in sechs Farben, Radierer, Verschieben und ↶ Zurück. Mit Stift und Textmarker schreibst du in die Schreibfelder und auch direkt auf die Seiten. Zeichnest du einen Strich und hältst am Ende kurz an, wird daraus eine gerade Linie; bei Kreis oder Rechteck entsteht eine exakte Form. Mit „Verschieben“ umkreist du Geschriebenes, um es zu verschieben (in Schreibfeldern auch zu vergrößern oder mit ✨ zu verschönern). Kurz mit zwei Fingern tippen macht den letzten Schritt rückgängig. Nach dem ersten Stift-Kontakt schreibt nur noch der Stift – mit dem Finger blätterst du weiter, deine aufgelegte Hand stört nicht.</span></div></div><div class="leg"><span class="ics"><img class="ic" data-ic="calc" alt=""></span><div><b>Rechnen</b><span>Rechenaufgabe mit Ergebnis-Prüfung und gestuften Rechenweg-Hilfen. Deinen Rechenweg notierst du in der Schreibfläche.</span></div></div></div><div class="leggrp"><div class="leg"><span class="ics"><img class="ic" data-ic="exp" alt=""></span><div><b>Experimentieren</b><span>Schülerpraktikum oder Demonstrationsexperiment mit Material, Chemikalien und Durchführung.</span></div></div><div class="leg"><span class="ics"><img class="ic" data-ic="goggles" alt=""></span><div><b>Sicherheit</b><span>Schutzbrille auf! Sicherheitshinweise beachten.</span></div></div><div class="leg"><span class="ics"><img class="ic" data-ic="camera" alt=""></span><div><b>Foto</b><span>Platzhalter antippen: Die Kamera öffnet sich, dein Foto ersetzt den Platzhalter.</span></div></div><div class="leg"><span class="ics"><img class="ic" data-ic="film" alt=""></span><div><b>Film</b><span>Platzhalter antippen: Film aufnehmen, er ersetzt den Platzhalter.</span></div></div></div><div class="leggrp"><div class="leg"><span class="ics"><img class="ic" data-ic="audio" alt=""></span><div><b>Hören &amp; Sprechen</b><span>Audio aufnehmen oder Texte vorlesen lassen.</span></div></div><div class="leg"><span class="ics"><img class="ic" data-ic="practice" alt=""></span><div><b>Üben</b><span>Interaktive Übung mit sofortiger Rückmeldung.</span></div></div><div class="leg"><span class="ics"><img class="ic" data-ic="link" alt=""></span><div><b>Anwenden</b><span>Interaktive Anwendung (Simulation, Quiz, Memory) – PDF-Ergebnisse landen im eBook.</span></div></div><div class="leg"><span class="ics"><img class="ic" data-ic="brain" alt=""></span><div><b>Merken</b><span>Das Wichtigste zum Merken.</span></div></div><div class="leg"><span class="ics"><img class="ic" data-ic="self" alt=""></span><div><b>Selbsteinschätzung</b><span>Schätze am Kapitelende ein, was du schon kannst.</span></div></div><div class="leg"><span class="ics"><img class="ic" data-ic="helpc" alt=""></span><div><b>Hilfe</b><span>Stopp – erst selbst denken! Dann gestufte Hilfen 1, 2, 3 … und zuletzt die Lösung. Jede Hilfe kann vorgelesen werden (🔊).</span></div></div></div></div>
+  <div class="legend"><div class="leggrp"><div class="leg wide"><span class="ics"><img class="ic" data-ic="write" alt=""></span><div><b>Schreiben</b><span>Alle Stift-Werkzeuge findest du in der Leiste oben: ✋ Bedienen (blättern, antippen, mit der Tastatur tippen oder mit Scribble in die Felder schreiben), ✎ Stift mit Farbauswahl (●), Textmarker in sechs Farben, Radierer, Verschieben und ↶ Zurück. Mit Stift und Textmarker schreibst du in die Schreibfelder und auch direkt auf die Seiten. Hältst du den Stift am Ende eines Strichs kurz an, wird daraus eine perfekte Form: gerade Linie, Kreis, Ellipse, Dreieck, Rechteck, Quadrat, Viereck oder regelmäßiges Fünf-/Sechseck. Die Form kannst du danach an den Ecken vergrößern und an den Seitenmitten in Breite oder Höhe verändern. Mit „Verschieben“ umkreist du Geschriebenes, um es zu verschieben (in Schreibfeldern auch zu vergrößern oder mit ✨ zu verschönern). Kurz mit zwei Fingern tippen macht den letzten Schritt rückgängig. Nach dem ersten Stift-Kontakt schreibt nur noch der Stift – mit dem Finger blätterst du weiter, deine aufgelegte Hand stört nicht.</span></div></div><div class="leg"><span class="ics"><img class="ic" data-ic="calc" alt=""></span><div><b>Rechnen</b><span>Rechenaufgabe mit Ergebnis-Prüfung und gestuften Rechenweg-Hilfen. Deinen Rechenweg notierst du in der Schreibfläche.</span></div></div></div><div class="leggrp"><div class="leg"><span class="ics"><img class="ic" data-ic="exp" alt=""></span><div><b>Experimentieren</b><span>Schülerpraktikum oder Demonstrationsexperiment mit Material, Chemikalien und Durchführung.</span></div></div><div class="leg"><span class="ics"><img class="ic" data-ic="goggles" alt=""></span><div><b>Sicherheit</b><span>Schutzbrille auf! Sicherheitshinweise beachten.</span></div></div><div class="leg"><span class="ics"><img class="ic" data-ic="camera" alt=""></span><div><b>Foto</b><span>Platzhalter antippen: Die Kamera öffnet sich, dein Foto ersetzt den Platzhalter.</span></div></div><div class="leg"><span class="ics"><img class="ic" data-ic="film" alt=""></span><div><b>Film</b><span>Platzhalter antippen: Film aufnehmen, er ersetzt den Platzhalter.</span></div></div></div><div class="leggrp"><div class="leg"><span class="ics"><img class="ic" data-ic="audio" alt=""></span><div><b>Hören &amp; Sprechen</b><span>Audio aufnehmen oder Texte vorlesen lassen.</span></div></div><div class="leg"><span class="ics"><img class="ic" data-ic="practice" alt=""></span><div><b>Üben</b><span>Interaktive Übung mit sofortiger Rückmeldung.</span></div></div><div class="leg"><span class="ics"><img class="ic" data-ic="link" alt=""></span><div><b>Anwenden</b><span>Interaktive Anwendung (Simulation, Quiz, Memory) – PDF-Ergebnisse landen im eBook.</span></div></div><div class="leg"><span class="ics"><img class="ic" data-ic="brain" alt=""></span><div><b>Merken</b><span>Das Wichtigste zum Merken.</span></div></div><div class="leg"><span class="ics"><img class="ic" data-ic="self" alt=""></span><div><b>Selbsteinschätzung</b><span>Schätze am Kapitelende ein, was du schon kannst.</span></div></div><div class="leg"><span class="ics"><img class="ic" data-ic="helpc" alt=""></span><div><b>Hilfe</b><span>Stopp – erst selbst denken! Dann gestufte Hilfen 1, 2, 3 … und zuletzt die Lösung. Jede Hilfe kann vorgelesen werden (🔊).</span></div></div></div></div>
   <div class="pgbreak"></div>
   <h3>Aufgaben auf drei Niveaus</h3>
   <p>Wähle die Aufgaben, die zu dir passen – oder arbeite dich von Basis bis Profi hoch.</p>
@@ -1477,6 +1479,72 @@ function mkLineSel(o){ // o.get()->[[x,y],[x,y]] in Host-px, o.set(a,b), o.start
   document.addEventListener('pointerdown',e=>{if(api.on&&!el.contains(e.target)&&!bar.contains(e.target)&&!(o.keep&&o.keep(e)))api.hide()},true);
   return api}
 const segDist=(q,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy,u=L?Math.max(0,Math.min(1,((q[0]-a[0])*dx+(q[1]-a[1])*dy)/L)):0;return Math.hypot(q[0]-a[0]-u*dx,q[1]-a[1]-u*dy)};
+/* ---- Formerkennung (Stift am Ende kurz halten): Kreis/Ellipse, Dreieck, Rechteck/Quadrat, Viereck, regelmäßiges 5-/6-Eck ---- */
+function recogShape(p,px){ // p: Punkte [x,y,..] in beliebigen Einheiten, px: Pixel je Einheit → {s,x,y,w,h,pts?,circle?} oder null
+  if(p.length<10)return null;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const q of p){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}
+  const w=x1-x0,h=y1-y0,M=Math.max(w,h);if(M*px<22||Math.min(w,h)*px<8)return null;
+  if(Math.hypot(p[0][0]-p[p.length-1][0],p[0][1]-p[p.length-1][1])>.28*M)return null; // nicht geschlossen
+  let len=0;for(let i=1;i<p.length;i++)len+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(len<1.6*M)return null;
+  const cx=x0+w/2,cy=y0+h/2;let eE=0;for(const q of p)eE+=Math.abs(Math.hypot((q[0]-cx)/(w/2||1e-6),(q[1]-cy)/(h/2||1e-6))-1);eE/=p.length;
+  // Ecken: Douglas-Peucker auf dem geschlossenen Pfad, dann fast gestreckte Winkel entfernen
+  const rdp=(a,eps)=>{if(a.length<3)return a.slice();let dm=0,ix=0;const A=a[0],B=a[a.length-1];for(let i=1;i<a.length-1;i++){const d=segDist(a[i],A,B);if(d>dm){dm=d;ix=i}}
+    return dm>eps?[...rdp(a.slice(0,ix+1),eps).slice(0,-1),...rdp(a.slice(ix),eps)]:[A,B]};
+  // Startpunkt auf die vom Schwerpunkt entfernteste Stelle legen (liegt sicher auf einer Ecke)
+  let far=0,fi=0;p.forEach((q,i)=>{const d=Math.hypot(q[0]-cx,q[1]-cy);if(d>far){far=d;fi=i}});
+  const ring=[...p.slice(fi),...p.slice(0,fi)].map(q=>[q[0],q[1]]);ring.push(ring[0].slice());
+  let v=rdp(ring,.075*M).slice(0,-1);
+  const ang=(a,b,c)=>{const u=[a[0]-b[0],a[1]-b[1]],t=[c[0]-b[0],c[1]-b[1]];return Math.acos(Math.max(-1,Math.min(1,(u[0]*t[0]+u[1]*t[1])/(Math.hypot(...u)*Math.hypot(...t)||1))))*180/Math.PI};
+  for(let k=0;k<8&&v.length>3;k++){let rm=-1;for(let i=0;i<v.length;i++)if(ang(v[(i-1+v.length)%v.length],v[i],v[(i+1)%v.length])>150){rm=i;break}if(rm<0)break;v.splice(rm,1)}
+  // kurze Kanten zusammenfassen
+  for(let k=0;k<8&&v.length>3;k++){let rm=-1;for(let i=0;i<v.length;i++){const a=v[i],b=v[(i+1)%v.length];if(Math.hypot(a[0]-b[0],a[1]-b[1])<.12*M){rm=i;break}}if(rm<0)break;
+    const a=v[rm],b=v[(rm+1)%v.length];v[rm]=[(a[0]+b[0])/2,(a[1]+b[1])/2];v.splice((rm+1)%v.length,1)}
+  const n=v.length;
+  const ell=()=>Math.abs(w-h)/M<.2?{s:'ellipse',circle:1,x:cx-(w+h)/4,y:cy-(w+h)/4,w:(w+h)/2,h:(w+h)/2}:{s:'ellipse',x:x0,y:y0,w,h};
+  let pErr=0;for(const q of p){let d=1e9;for(let i=0;i<n;i++)d=Math.min(d,segDist(q,v[i],v[(i+1)%n]));pErr+=d}pErr/=p.length;
+  let eAbs=0;for(const q of p)eAbs+=Math.abs(Math.hypot((q[0]-cx)/(w/2||1e-6),(q[1]-cy)/(h/2||1e-6))-1)*(w+h)/4;eAbs/=p.length;
+  const polyBetter=n>=3&&n<=6&&pErr<.6*eAbs;
+  if(eE<.08&&n!==3&&n!==4&&!polyBetter)return ell();
+  const D=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),deg=a=>a*180/Math.PI;
+  const poly=pts=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const q of pts){a=Math.min(a,q[0]);c=Math.max(c,q[0]);b=Math.min(b,q[1]);d=Math.max(d,q[1])}
+    const W=Math.max(c-a,1e-6),H=Math.max(d-b,1e-6);return{s:'poly',x:a,y:b,w:W,h:H,pts:pts.map(q=>[+((q[0]-a)/W).toFixed(4),+((q[1]-b)/H).toFixed(4)])}};
+  const regular=(k,r,rot,ccx,ccy)=>Array.from({length:k},(_,i)=>[ccx+r*Math.cos(rot+i*2*Math.PI/k),ccy+r*Math.sin(rot+i*2*Math.PI/k)]);
+  if(n===3){const s=[D(v[0],v[1]),D(v[1],v[2]),D(v[2],v[0])],sm=(s[0]+s[1]+s[2])/3,g=[(v[0][0]+v[1][0]+v[2][0])/3,(v[0][1]+v[1][1]+v[2][1])/3];
+    if(Math.max(...s)/Math.min(...s)<1.18){ // gleichseitig, eine Seite waagerecht falls fast waagerecht
+      let rot=Math.atan2(v[0][1]-g[1],v[0][0]-g[0]);for(const t of[-Math.PI/2,Math.PI/2])for(let i=0;i<3;i++){const r=Math.atan2(v[i][1]-g[1],v[i][0]-g[0]);if(Math.abs(r-t)<.25){rot=t}}
+      return poly(regular(3,sm/Math.sqrt(3),rot,g[0],g[1]))}
+    for(let i=0;i<3;i++){const a=v[(i+2)%3],b=v[i],c=v[(i+1)%3];if(Math.abs(ang(a,b,c)-90)<12){ // rechtwinklig
+      const ax=(q)=>Math.abs(Math.sin(Math.atan2(q[1]-b[1],q[0]-b[0])*2))<.3; // Schenkel nahe an den Achsen
+      if(ax(a)&&ax(c)){const P=q=>Math.abs(q[0]-b[0])>Math.abs(q[1]-b[1])?[q[0],b[1]]:[b[0],q[1]];return poly([b,P(a),P(c)])}
+      const u=[c[0]-b[0],c[1]-b[1]],L=Math.hypot(...u),nn=[-u[1]/L,u[0]/L],sg=Math.sign((a[0]-b[0])*nn[0]+(a[1]-b[1])*nn[1])||1,la=D(a,b);
+      return poly([b,c,[b[0]+sg*nn[0]*la,b[1]+sg*nn[1]*la]])}}
+    return poly(v)}
+  if(n===4){const A=[0,1,2,3].map(i=>ang(v[(i+3)%4],v[i],v[(i+1)%4]));
+    if(A.every(a=>Math.abs(a-90)<14)){const rot=Math.atan2(v[1][1]-v[0][1],v[1][0]-v[0][0]),a=(D(v[0],v[1])+D(v[2],v[3]))/2,b=(D(v[1],v[2])+D(v[3],v[0]))/2,
+        g=[(v[0][0]+v[1][0]+v[2][0]+v[3][0])/4,(v[0][1]+v[1][1]+v[2][1]+v[3][1])/4],sq=Math.max(a,b)/Math.min(a,b)<1.15,A2=sq?(a+b)/2:a,B2=sq?(a+b)/2:b;
+      const m=((deg(rot)%90)+90)%90;if(m<10||m>80){const hor=Math.abs(Math.cos(rot))>.7,W=hor?A2:B2,H=hor?B2:A2;return{s:'rect',x:g[0]-W/2,y:g[1]-H/2,w:W,h:H}}
+      const e1=[Math.cos(rot),Math.sin(rot)],e2=[-e1[1],e1[0]];
+      return poly([[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[g[0]+i*e1[0]*A2/2+j*e2[0]*B2/2,g[1]+i*e1[1]*A2/2+j*e2[1]*B2/2]))}
+    return poly(v)}
+  if((n===5||n===6)&&(polyBetter||eE<.2)){const g=[v.reduce((a,q)=>a+q[0],0)/n,v.reduce((a,q)=>a+q[1],0)/n],r=v.reduce((a,q)=>a+D(q,g),0)/n,rs=v.map(q=>D(q,g));
+    if(Math.max(...rs)/Math.min(...rs)<1.3){let rot=Math.atan2(v[0][1]-g[1],v[0][0]-g[0]);const st=2*Math.PI/n,up=-Math.PI/2;
+      const k=Math.round((rot-up)/st);if(Math.abs(rot-up-k*st)<.25)rot=up+k*st;return poly(regular(n,r,rot,g[0],g[1]))}}
+  if(eE<.16)return ell();
+  return null}
+// Umriss einer Form als Punktliste (für Radierer und Lasso)
+function shapePts(s,ox=0,oy=0){if(s.s==='rect')return[[s.x,s.y],[s.x+s.w,s.y],[s.x+s.w,s.y+s.h],[s.x,s.y+s.h],[s.x,s.y]].map(q=>[q[0]+ox,q[1]+oy]);
+  if(s.s==='poly'){const a=s.pts.map(q=>[s.x+q[0]*s.w+ox,s.y+q[1]*s.h+oy]);a.push(a[0]);return a}
+  return Array.from({length:49},(_,i)=>[s.x+s.w/2+s.w/2*Math.cos(i/48*2*Math.PI)+ox,s.y+s.h/2+s.h/2*Math.sin(i/48*2*Math.PI)+oy])}
+function shapeTrace(ctx,s,f){ctx.beginPath(); // f: Punkt → Pixel
+  if(s.s==='ellipse'){const a=f([s.x,s.y]),b=f([s.x+s.w,s.y+s.h]);ctx.ellipse((a[0]+b[0])/2,(a[1]+b[1])/2,Math.abs(b[0]-a[0])/2,Math.abs(b[1]-a[1])/2,0,0,7);return}
+  const P=shapePts(s).slice(0,-1).map(f);ctx.moveTo(...P[0]);for(let i=1;i<P.length;i++)ctx.lineTo(...P[i]);ctx.closePath()}
+/* Auswahlrahmen für eine Form: Ecken = Größe, Seitenmitten = nur Breite bzw. nur Höhe, Fläche = verschieben */
+function shapeDrag(h,o,dx,dy,min,keepSq){let{x,y,w,h:H}=o;if(h==='move')return{x:x+dx,y:y+dy,w,h:H};
+  const L=h.includes('w'),R=h.includes('e'),T=h.includes('n'),B=h.includes('s');
+  let nw=L?w-dx:R?w+dx:w,nh=T?H-dy:B?H+dy:H;nw=Math.max(min,nw);nh=Math.max(min,nh);
+  if(keepSq&&(L||R)&&(T||B)){const m=Math.max(nw,nh);nw=nh=m}
+  return{x:L?x+w-nw:x,y:T?y+H-nh:y,w:nw,h:nh}}
+const SHAPE_HANDLES='<i data-h="nw"></i><i data-h="n"></i><i data-h="ne"></i><i data-h="e"></i><i data-h="se"></i><i data-h="s"></i><i data-h="sw"></i><i data-h="w"></i>';
+
 /* ---------- Zentrale Werkzeugleiste: gemeinsamer Zustand ---------- */
 let TOOL='pen';const UNDO=[];
 const setTool=t=>{TOOL=t;put('tool',t);document.dispatchEvent(new Event('toolchange'))};
@@ -1490,7 +1558,7 @@ $$('.write').forEach(w=>{
   function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);draw()}
   const isSh=s=>!!s.s; // Form (Rechteck/Kreis) statt Freihandstrich
   function hexA(c,a){const n=parseInt(c.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`}
-  function shapePath(s,W){ctx.beginPath();if(s.s==='rect')ctx.rect(s.x*W,s.y*W,s.w*W,s.h*W);else ctx.ellipse((s.x+s.w/2)*W,(s.y+s.h/2)*W,Math.abs(s.w/2*W),Math.abs(s.h/2*W),0,0,7)}
+  function shapePath(s,W){shapeTrace(ctx,s,q=>[q[0]*W,q[1]*W])}
   function draw(){const W=cv.width,d=devicePixelRatio||1;ctx.clearRect(0,0,cv.width,cv.height);ctx.lineCap=ctx.lineJoin='round';
     // Reihenfolge: Füllungen der Formen, Textmarker, Umrisse der Formen, Stiftstriche
     for(const s of strokes){if(!isSh(s)||!s.f)continue;shapePath(s,W);ctx.fillStyle=hexA(s.f,s.a??.35);ctx.fill()}
@@ -1505,7 +1573,9 @@ $$('.write').forEach(w=>{
   const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.width,e.pointerType==='pen'?Math.max(.05,e.pressure):.5]};
   const save=()=>{put(id+':ink',strokes);mark()};
   // Radierer: entfernt jeden Strich (auch Textmarker und Formen), den die Radierspitze berührt
-  function hitShape(s,q,r){const cx=s.x+s.w/2,cy=s.y+s.h/2,a=Math.abs(s.w/2),b=Math.abs(s.h/2);
+  function hitShape(s,q,r){if(s.s==='poly'){const P=shapePts(s);let inside=false;for(let i=0,j=P.length-2;i<P.length-1;j=i++){const a=P[i],b=P[j];if((a[1]>q[1])!==(b[1]>q[1])&&q[0]<(b[0]-a[0])*(q[1]-a[1])/(b[1]-a[1])+a[0])inside=!inside}
+      if(s.f&&inside)return true;for(let i=1;i<P.length;i++)if(segDist(q,P[i-1],P[i])<r)return true;return false}
+    const cx=s.x+s.w/2,cy=s.y+s.h/2,a=Math.abs(s.w/2),b=Math.abs(s.h/2);
     if(s.s==='rect'){const inX=q[0]>=s.x-r&&q[0]<=s.x+s.w+r,inY=q[1]>=s.y-r&&q[1]<=s.y+s.h+r;if(!(inX&&inY))return false;if(s.f)return true;
       return Math.min(Math.abs(q[0]-s.x),Math.abs(q[0]-s.x-s.w),Math.abs(q[1]-s.y),Math.abs(q[1]-s.y-s.h))<r}
     const k=Math.hypot((q[0]-cx)/(a||1e-6),(q[1]-cy)/(b||1e-6));return s.f?k<=1+r/Math.min(a,b):Math.abs(k-1)*Math.min(a,b)<r}
@@ -1516,19 +1586,7 @@ $$('.write').forEach(w=>{
     if(!hit.length)return;for(let j=hit.length-1;j>=0;j--){if(strokes[hit[j]]===selS)deselect();erasing.push([hit[j],strokes[hit[j]]]);strokes.splice(hit[j],1)}draw()}
 
   /* ---- Formerkennung: Rechteck oder Kreis zeichnen, am Ende kurz verweilen ---- */
-  function recognize(p){if(p.length<12)return null;const cw=cv.getBoundingClientRect().width;
-    let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const q of p){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}
-    const w=x1-x0,h=y1-y0,m=Math.min(w,h);if(w*cw<18||h*cw<18)return null;
-    if(Math.hypot(p[0][0]-p[p.length-1][0],p[0][1]-p[p.length-1][1])>.3*Math.max(w,h))return null; // Form nicht geschlossen
-    let len=0;for(let i=1;i<p.length;i++)len+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(len<1.3*(w+h))return null;
-    const cx=x0+w/2,cy=y0+h/2;let eE=0,eR=0,near=0;
-    for(const q of p){eE+=Math.abs(Math.hypot((q[0]-cx)/(w/2),(q[1]-cy)/(h/2))-1);
-      const d=Math.min(q[0]-x0,x1-q[0],q[1]-y0,y1-q[1]);eR+=d/m;if(d<.12*m)near++}
-    eE/=p.length;eR/=p.length;
-    const corners=[[x0,y0],[x1,y0],[x0,y1],[x1,y1]].filter(([a,b])=>p.some(q=>Math.hypot(q[0]-a,q[1]-b)<.17*m)).length;
-    if(corners>=3&&near/p.length>.8&&eR<.07)return{s:'rect',x:x0,y:y0,w,h};
-    if(eE<.14&&corners<=1){if(Math.abs(w-h)/Math.max(w,h)<.22){const r=(w+h)/2;return{s:'ellipse',circle:1,x:cx-r/2,y:cy-r/2,w:r,h:r}}return{s:'ellipse',x:x0,y:y0,w,h}}
-    return null}
+  function recognize(p){return recogShape(p,cv.getBoundingClientRect().width)}
   let dwell=null,anchor=null,downAt=0;
   let lineDrag=false;
   const armDwell=()=>{clearTimeout(dwell);dwell=setTimeout(()=>{if(!cur||pid===null||lineDrag)return;
@@ -1541,7 +1599,7 @@ $$('.write').forEach(w=>{
 
   /* ---- Auswahl einer Form: skalieren, verschieben, füllen, Deckkraft ---- */
   const area=$('.write-area',w),box=document.createElement('div');box.className='shapesel';box.hidden=true;
-  box.innerHTML='<i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i>';area.append(box);
+  box.innerHTML=SHAPE_HANDLES;area.append(box);
   const FILLS=['#ffe600','#ffa53a','#ff6ec7','#7cf05a','#5ac8ff','#c62828','#1b3a8a'];
   const bar=document.createElement('div');bar.className='shapebar';bar.hidden=true;
   bar.innerHTML='<span class="sb-lab">Füllung</span><button type="button" class="sb-f none" data-f="" title="ohne Füllung" aria-label="ohne Füllung">⌀</button>'+
@@ -1575,12 +1633,8 @@ $$('.write').forEach(w=>{
   box.addEventListener('pointerdown',e=>{if(!selS)return;e.preventDefault();e.stopPropagation();try{box.setPointerCapture(e.pointerId)}catch(_){}
     const r=cv.getBoundingClientRect();drag={h:e.target.dataset.h||'move',x:e.clientX,y:e.clientY,s:snap(),k:r.width,id:e.pointerId};before=snap()});
   box.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;e.preventDefault();const dx=(e.clientX-drag.x)/drag.k,dy=(e.clientY-drag.y)/drag.k,o=drag.s,min=14/drag.k;
-    let{x,y,w:W2,h:H2}=o;
-    if(drag.h==='move'){x+=dx;y+=dy}
-    else{const L=drag.h.includes('w'),T=drag.h.includes('n');let nw=Math.max(min,W2+(L?-dx:dx)),nh=Math.max(min,H2+(T?-dy:dy));
-      if(selS.circle){const m2=Math.max(nw,nh);nw=nh=m2}
-      if(L)x=o.x+o.w-nw;if(T)y=o.y+o.h-nh;W2=nw;H2=nh}
-    Object.assign(selS,{x,y,w:W2,h:H2});draw()});
+    if(selS.circle&&drag.h.length===1)delete selS.circle; // nur Breite/Höhe ändern → Ellipse
+    Object.assign(selS,shapeDrag(drag.h,o,dx,dy,min,!!selS.circle));draw()});
   const dEnd=e=>{if(!drag||e.pointerId!==drag.id)return;drag=null;commit()};
   box.addEventListener('pointerup',dEnd);box.addEventListener('pointercancel',dEnd);
   ['touchstart','touchmove'].forEach(ev=>box.addEventListener(ev,e=>{if(e.cancelable)e.preventDefault()},{passive:false}));
@@ -2488,7 +2542,8 @@ function recordHeights(){for(const b of allBlocks())hts.set(b,Math.round(b.offse
 
 /* ---------- Notizen und Textmarker auf den Seiten + zentrale Werkzeugleiste ---------- */
 (()=>{const PHL=20; // Breite des Textmarkers in Seiten-px
-  let marks=[],hist=[],keyEl=new Map(),elKey=new WeakMap(),cur=null,pid=null,dwell=null,anchor=null,lineDrag=false,downAt=0,erasing=null,lasso=null,drawPg=null;
+  let marks=[],hist=[],keyEl=new Map(),elKey=new WeakMap(),cur=null,pid=null,dwell=null,anchor=null,lineDrag=false,downAt=0,erasing=null,lasso=null,drawPg=null,shapeDone=false;
+  const mPts=(m,ox=0,oy=0)=>m.s?shapePts(m,ox,oy):m.p.map(q=>[q[0]+ox,q[1]+oy]);
   hist.push=function(...a){UNDO.push(undoPage);return Array.prototype.push.apply(this,a)};
   get('pagemarks').then(v=>{if(Array.isArray(v)){marks=v;redraw()}});
   const save=()=>{put('pagemarks',marks);mark()};
@@ -2508,17 +2563,18 @@ function recordHeights(){for(const b of allBlocks())hts.set(b,Math.round(b.offse
     const ctx=c.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);ctx.setTransform(s,0,0,s,0,0);ctx.lineCap=ctx.lineJoin='round';
     const hlp=(p,col,ox,oy)=>{ctx.save();ctx.globalAlpha=.42;ctx.lineWidth=PHL;ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(p[0][0]+ox,p[0][1]+oy);for(let i=1;i<p.length;i++)ctx.lineTo(p[i][0]+ox,p[i][1]+oy);
       if(p.length===1)ctx.lineTo(p[0][0]+ox+.1,p[0][1]+oy);ctx.stroke();ctx.restore()};
+    const shp=(m,ox,oy)=>{ctx.save();shapeTrace(ctx,m,q=>[q[0]+ox,q[1]+oy]);ctx.lineWidth=2.4;ctx.strokeStyle=m.c;ctx.stroke();ctx.restore()};
     const pen=(p,col,ox,oy)=>{ctx.save();ctx.strokeStyle=ctx.fillStyle=col;
       for(let i=1;i<p.length;i++){ctx.lineWidth=1.1+2.2*(p[i][2]??.5);ctx.beginPath();ctx.moveTo(p[i-1][0]+ox,p[i-1][1]+oy);ctx.lineTo(p[i][0]+ox,p[i][1]+oy);ctx.stroke()}
       if(p.length===1){ctx.beginPath();ctx.arc(p[0][0]+ox,p[0][1]+oy,1.5,0,7);ctx.fill()}ctx.restore()};
     const all=[...list,...(cur&&cur.pg===pg?[[cur,{x:0,y:0}]]:[])];
-    for(const[m,o]of all)if(!m.pen)hlp(m.p,m.c,o.x,o.y);
-    for(const[m,o]of all)if(m.pen)pen(m.p,m.c,o.x,o.y);
+    for(const[m,o]of all)if(!m.pen&&!m.s)hlp(m.p,m.c,o.x,o.y);
+    for(const[m,o]of all)if(m.pen){if(m.s)shp(m,o.x,o.y);else pen(m.p,m.c,o.x,o.y)}
     if(lasso&&lasso.pg===pg&&lasso.p.length>1){ctx.save();ctx.setLineDash([6,5]);ctx.lineWidth=1.6;ctx.strokeStyle='#2f6fd6';ctx.beginPath();ctx.moveTo(lasso.p[0][0],lasso.p[0][1]);for(const q of lasso.p)ctx.lineTo(q[0],q[1]);ctx.stroke();ctx.restore()}}
   function redraw(){if(!keyEl.size&&typeof flows!=='undefined')buildKeys();const by=new Map();
     for(const m of marks){const o=origin(m);if(!o)continue;if(!by.has(o.pg))by.set(o.pg,[]);by.get(o.pg).push([m,o])}
     $$('canvas.pmk').forEach(c=>{if(!by.has(c.parentElement))c.remove()});
-    for(const[pg,l]of by)paint(pg,l);if(cur)paint(cur.pg,by.get(cur.pg)||[]);ls.place();placeLs()}
+    for(const[pg,l]of by)paint(pg,l);if(cur)paint(cur.pg,by.get(cur.pg)||[]);ls.place();placeLs();placeSh()}
   const redrawPg=pg=>{const l=[];for(const m of marks){const o=origin(m);if(o&&o.pg===pg)l.push([m,o])}paint(pg,l)};
   window.pmRedraw=redraw;
   function anchorFor(pg,q){const r=pg.getBoundingClientRect(),k=kOf(pg);let best=null,bd=1e9;
@@ -2526,8 +2582,8 @@ function recordHeights(){for(const b of allBlocks())hts.set(b,Math.round(b.offse
       const d=q[1]<y0?y0-q[1]:q[1]>y1?q[1]-y1:0;if(d<bd){bd=d;best={k:key,x:(br.left-r.left)/k,y:y0}}}
     return best||{k:'P'+pages().indexOf(pg),x:0,y:0}}
   const ptOf=(e,pg)=>{const r=pg.getBoundingClientRect(),k=kOf(pg);return[(e.clientX-r.left)/k,(e.clientY-r.top)/k,e.pointerType==='pen'?Math.max(.05,e.pressure):.5]};
-  function eraseAt(pg,q){let hit=false;for(let i=marks.length-1;i>=0;i--){const m=marks[i],o=origin(m);if(!o||o.pg!==pg)continue;const p=m.p;
-      for(let j=0;j<p.length;j++){if(segDist(q,[p[j][0]+o.x,p[j][1]+o.y],[(p[j+1]||p[j])[0]+o.x,(p[j+1]||p[j])[1]+o.y])<(m.pen?10:PHL/2+8)){if(m===selM)ls.hide();erasing.push([i,m]);marks.splice(i,1);hit=true;break}}}
+  function eraseAt(pg,q){let hit=false;for(let i=marks.length-1;i>=0;i--){const m=marks[i],o=origin(m);if(!o||o.pg!==pg)continue;const p=mPts(m,o.x,o.y);
+      for(let j=0;j<p.length;j++){if(segDist(q,p[j],p[j+1]||p[j])<(m.pen?10:PHL/2+8)){if(m===selM)ls.hide();if(m===selSh)shDeselect();erasing.push([i,m]);marks.splice(i,1);hit=true;break}}}
     if(hit)redrawPg(pg)}
   // gerade Linie auswählen
   let selM=null,prev=null;
@@ -2541,19 +2597,19 @@ function recordHeights(){for(const b of allBlocks())hts.set(b,Math.round(b.offse
   const lbar=document.createElement('div');lbar.className='shapebar plbar';lbar.hidden=true;
   lbar.innerHTML='<span class="sb-lab">Auswahl verschieben</span><button type="button" class="sb-del" title="Auswahl löschen" aria-label="Auswahl löschen">🗑</button><button type="button" class="sb-ok" title="Fertig" aria-label="Fertig">✓</button>';
   document.body.append(lbar);
-  function bbox(items){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const m of items){const o=origin(m);for(const q of m.p){x0=Math.min(x0,q[0]+o.x);y0=Math.min(y0,q[1]+o.y);x1=Math.max(x1,q[0]+o.x);y1=Math.max(y1,q[1]+o.y)}}
+  function bbox(items){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const m of items){const o=origin(m);for(const q of mPts(m,o.x,o.y)){x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])}}
     const pad=PHL/2+4;return{x:x0-pad,y:y0-pad,w:x1-x0+2*pad,h:y1-y0+2*pad}}
   function placeLs(){if(!lsel)return;const b=bbox(lsel.items);Object.assign(lbox.style,{left:b.x+'px',top:b.y+'px',width:b.w+'px',height:b.h+'px'});
     const r=lbox.getBoundingClientRect(),bw=lbar.offsetWidth||220;let x=Math.max(8,Math.min(innerWidth-bw-8,r.left+r.width/2-bw/2)),y=r.bottom+10;if(y+56>innerHeight)y=Math.max(8,r.top-58);lbar.style.left=x+'px';lbar.style.top=y+'px'}
   function lDeselect(){lsel=null;ldrag=null;lbox.hidden=true;lbar.hidden=true}
   function lassoSelect(pg,poly){const inP=q=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a[1]>q[1])!==(b[1]>q[1])&&q[0]<(b[0]-a[0])*(q[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
-    const items=marks.filter(m=>{const o=origin(m);return o&&o.pg===pg&&m.p.filter(q=>inP([q[0]+o.x,q[1]+o.y])).length>=.6*m.p.length});
+    const items=marks.filter(m=>{const o=origin(m);if(!o||o.pg!==pg)return false;const P=mPts(m,o.x,o.y);return P.filter(q=>inP(q)).length>=.6*P.length});
     if(!items.length){toast('Keine Notizen umkreist.');return}lsel={pg,items};pg.append(lbox);lbox.hidden=false;lbar.hidden=false;placeLs()}
   lbox.addEventListener('pointerdown',e=>{if(!lsel)return;e.preventDefault();e.stopPropagation();try{lbox.setPointerCapture(e.pointerId)}catch(_){}
     ldrag={x:e.clientX,y:e.clientY,k:kOf(lsel.pg),snap:lsel.items.map(m=>JSON.parse(JSON.stringify(m))),id:e.pointerId}});
   lbox.addEventListener('pointermove',e=>{if(!ldrag||e.pointerId!==ldrag.id)return;e.preventDefault();const dx=(e.clientX-ldrag.x)/ldrag.k,dy=(e.clientY-ldrag.y)/ldrag.k;
-    lsel.items.forEach((m,i)=>{m.p=ldrag.snap[i].p.map(q=>[q[0]+dx,q[1]+dy,...q.slice(2)])});redrawPg(lsel.pg);placeLs()});
-  const lEnd=e=>{if(!ldrag||e.pointerId!==ldrag.id)return;const moved=lsel.items.some((m,i)=>m.p[0][0]!==ldrag.snap[i].p[0][0]||m.p[0][1]!==ldrag.snap[i].p[0][1]);
+    lsel.items.forEach((m,i)=>{const o=ldrag.snap[i];if(m.s){m.x=o.x+dx;m.y=o.y+dy}else m.p=o.p.map(q=>[q[0]+dx,q[1]+dy,...q.slice(2)])});redrawPg(lsel.pg);placeLs()});
+  const lEnd=e=>{if(!ldrag||e.pointerId!==ldrag.id)return;const moved=lsel.items.some((m,i)=>JSON.stringify(m)!==JSON.stringify(ldrag.snap[i]));
     if(moved){hist.push({multi:lsel.items.map((m,i)=>[m,ldrag.snap[i]])});save()}ldrag=null};
   lbox.addEventListener('pointerup',lEnd);lbox.addEventListener('pointercancel',lEnd);
   ['touchstart','touchmove'].forEach(ev=>lbox.addEventListener(ev,e=>{if(e.cancelable)e.preventDefault()},{passive:false}));
@@ -2563,14 +2619,36 @@ function recordHeights(){for(const b of allBlocks())hts.set(b,Math.round(b.offse
     else lDeselect()};
   addEventListener('scroll',()=>placeLs(),{passive:true,capture:true});
   document.addEventListener('pointerdown',e=>{if(lsel&&!lbox.contains(e.target)&&!lbar.contains(e.target))lDeselect()},true);
+  // Auswahl einer Form auf der Seite: Ecken = Größe, Seitenmitten = Breite/Höhe, Fläche = verschieben
+  const sbox=document.createElement('div');sbox.className='shapesel';sbox.hidden=true;sbox.innerHTML=SHAPE_HANDLES;let selSh=null,sdrag=null;
+  const sbar=document.createElement('div');sbar.className='shapebar plbar';sbar.hidden=true;
+  sbar.innerHTML='<span class="sb-lab">Form: Ecken = Größe, Seiten = Breite/Höhe</span><button type="button" class="sb-del" title="Form löschen" aria-label="Form löschen">🗑</button><button type="button" class="sb-ok" title="Fertig" aria-label="Fertig">✓</button>';
+  document.body.append(sbar);
+  function placeSh(){if(!selSh)return;const o=origin(selSh);if(!o){shDeselect();return}if(sbox.parentElement!==o.pg)o.pg.append(sbox);
+    Object.assign(sbox.style,{left:selSh.x+o.x+'px',top:selSh.y+o.y+'px',width:selSh.w+'px',height:selSh.h+'px'});
+    const r=sbox.getBoundingClientRect(),bw=sbar.offsetWidth||300;let x=Math.max(8,Math.min(innerWidth-bw-8,r.left+r.width/2-bw/2)),y=r.bottom+14;if(y+56>innerHeight)y=Math.max(8,r.top-62);sbar.style.left=x+'px';sbar.style.top=y+'px'}
+  function shSelect(m){ls.hide();lDeselect();selSh=m;sbox.hidden=false;sbar.hidden=false;placeSh()}
+  function shDeselect(){selSh=null;sdrag=null;sbox.hidden=true;sbar.hidden=true}
+  sbox.addEventListener('pointerdown',e=>{if(!selSh)return;e.preventDefault();e.stopPropagation();try{sbox.setPointerCapture(e.pointerId)}catch(_){}
+    const o=origin(selSh);sdrag={h:e.target.dataset.h||'move',x:e.clientX,y:e.clientY,k:kOf(o.pg),s:JSON.parse(JSON.stringify(selSh)),id:e.pointerId}});
+  sbox.addEventListener('pointermove',e=>{if(!sdrag||e.pointerId!==sdrag.id)return;e.preventDefault();const dx=(e.clientX-sdrag.x)/sdrag.k,dy=(e.clientY-sdrag.y)/sdrag.k;
+    if(selSh.circle&&sdrag.h.length===1)delete selSh.circle;Object.assign(selSh,shapeDrag(sdrag.h,sdrag.s,dx,dy,12,!!selSh.circle));const o=origin(selSh);redrawPg(o.pg);placeSh()});
+  const sEnd=e=>{if(!sdrag||e.pointerId!==sdrag.id)return;if(JSON.stringify(selSh)!==JSON.stringify(sdrag.s)){hist.push({mod:selSh,prev:sdrag.s});save()}sdrag=null};
+  sbox.addEventListener('pointerup',sEnd);sbox.addEventListener('pointercancel',sEnd);
+  ['touchstart','touchmove'].forEach(ev=>sbox.addEventListener(ev,e=>{if(e.cancelable)e.preventDefault()},{passive:false}));
+  sbar.addEventListener('pointerdown',e=>e.stopPropagation());
+  sbar.onclick=e=>{const b=e.target.closest('button');if(!b||!selSh)return;
+    if(b.classList.contains('sb-del')){const i=marks.indexOf(selSh),o=origin(selSh);if(i>=0){hist.push({del:[[i,selSh]]});marks.splice(i,1)}shDeselect();save();if(o)redrawPg(o.pg)}else shDeselect()};
+  addEventListener('scroll',()=>placeSh(),{passive:true,capture:true});
+  document.addEventListener('pointerdown',e=>{if(selSh&&!sbox.contains(e.target)&&!sbar.contains(e.target)&&!(e.target.closest&&e.target.closest('.pg')&&drawing()))shDeselect()},true);
   function undoPage(){const h=hist.pop();if(!h)return;
     if(h.add){const i=marks.lastIndexOf(h.add);if(i>=0)marks.splice(i,1);if(h.add===selM)ls.hide()}
     else if(h.del){for(let j=h.del.length-1;j>=0;j--){const[i,m]=h.del[j];marks.splice(Math.min(i,marks.length),0,m)}}
     else if(h.mod){Object.keys(h.mod).forEach(k=>delete h.mod[k]);Object.assign(h.mod,h.prev)}
     else if(h.multi){h.multi.forEach(([o,p])=>{Object.keys(o).forEach(k=>delete o[k]);Object.assign(o,JSON.parse(JSON.stringify(p)))})}
-    lDeselect();save();redraw()}
+    lDeselect();shDeselect();save();redraw()}
   // Eingabe direkt auf der Seite: Apple Pencil (und Maus), nicht auf Bedienelementen und nicht in Schreibfeldern
-  const NOPE='button,a,input,select,textarea,label,summary,video,audio,iframe,[contenteditable],.write,.linesel,.shapesel,.plsel,.imf-card,.cs-row,.match,.order,.memory,.cloze,.cam,.hints,.tbar';
+  const NOPE='button,a,input,select,textarea,label,summary,video,audio,iframe,[contenteditable],.write,.linesel,.shapesel,.plsel,.shapebar,.imf-card,.cs-row,.match,.order,.memory,.cloze,.cam,.hints,.tbar';
   const drawing=()=>TOOL!=='hand';
   function eligible(e){if(!drawing()||(e.pointerType!=='pen'&&e.pointerType!=='mouse')||(e.pointerType==='mouse'&&e.button!==0))return null;
     const t=e.target;if(!(t instanceof Element))return null;const pg=t.closest('.pg');if(!pg||t.closest(NOPE))return null;
@@ -2580,6 +2658,7 @@ function recordHeights(){for(const b of allBlocks())hts.set(b,Math.round(b.offse
   document.addEventListener('touchmove',e=>{if(pid!==null&&e.cancelable)e.preventDefault()},{passive:false,capture:true});
   document.addEventListener('pointerdown',e=>{if(pid!==null)return;const pg=eligible(e);if(!pg)return;e.preventDefault();drawPg=pg;try{pg.setPointerCapture(e.pointerId)}catch(_){}
     pid=e.pointerId;ls.hide();if(!keyEl.size)buildKeys();const q=ptOf(e,pg);
+    shDeselect();shapeDone=false;
     if(TOOL==='erase'||(e.buttons&32)){erasing=[];eraseAt(pg,q);return}
     if(TOOL==='lasso'){lDeselect();lasso={pg,p:[q.slice(0,2)]};return}
     const P=TOOL==='pen';cur={pg,p:[P?q:q.slice(0,2)],c:P?penCol:hlCol};if(P)cur.pen=1;downAt=Date.now();anchor=[e.clientX,e.clientY];redrawPg(pg);arm()},true);
@@ -2594,14 +2673,20 @@ function recordHeights(){for(const b of allBlocks())hts.set(b,Math.round(b.offse
   const end=e=>{if(e.pointerId!==pid)return;pid=null;clearTimeout(dwell);const pg=drawPg;
     if(erasing){if(erasing.length){hist.push({del:erasing});save()}erasing=null;return}
     if(lasso){const poly=lasso.p;lasso=null;redrawPg(pg);if(poly.length>5)lassoSelect(pg,poly);return}
+    if(shapeDone){shapeDone=false;return}
     if(!cur)return;const c=cur;cur=null;const wasLine=lineDrag;lineDrag=false;
     const k=kOf(pg),tap=c.p.every(z=>Math.hypot(z[0]-c.p[0][0],z[1]-c.p[0][1])*k<5)&&Date.now()-downAt<350;
     if(tap){const t=[...marks].reverse().find(m=>{const o=origin(m);return m.ln&&o&&o.pg===pg&&segDist(c.p[0],[m.p[0][0]+o.x,m.p[0][1]+o.y],[m.p[1][0]+o.x,m.p[1][1]+o.y])<(m.pen?10:PHL/2+6)});
-      if(t){redrawPg(pg);selectLine(t);return}}
+      if(t){redrawPg(pg);selectLine(t);return}
+      const z=c.p[0],sh=[...marks].reverse().find(m=>{const o=origin(m);return m.s&&o&&o.pg===pg&&z[0]>=m.x+o.x-8&&z[0]<=m.x+o.x+m.w+8&&z[1]>=m.y+o.y-8&&z[1]<=m.y+o.y+m.h+8});
+      if(sh){redrawPg(pg);shSelect(sh);return}}
     const a=anchorFor(pg,c.p[0]),m={k:a.k,p:c.p.map(q=>[+(q[0]-a.x).toFixed(1),+(q[1]-a.y).toFixed(1),...(c.pen?[+(q[2]??.5).toFixed(2)]:[])]),c:c.c};if(wasLine)m.ln=1;if(c.pen)m.pen=1;
     marks.push(m);hist.push({add:m});save();redrawPg(pg);if(wasLine)selectLine(m)};
   document.addEventListener('pointerup',end,true);document.addEventListener('pointercancel',end,true);
-  function arm(){clearTimeout(dwell);dwell=setTimeout(()=>{if(!cur||pid===null||lineDrag)return;const ln=lineOf(cur.p,kOf(cur.pg));if(!ln)return;
+  function arm(){clearTimeout(dwell);dwell=setTimeout(()=>{if(!cur||pid===null||lineDrag)return;
+    if(cur.pen){const sh=recogShape(cur.p,kOf(cur.pg));if(sh){const pg=cur.pg,a=anchorFor(pg,[sh.x,sh.y]),m={k:a.k,...sh,x:sh.x-a.x,y:sh.y-a.y,c:cur.c,pen:1};
+      cur=null;shapeDone=true;marks.push(m);hist.push({add:m});save();redrawPg(pg);shSelect(m);if(navigator.vibrate)navigator.vibrate(15);return}}
+    const ln=lineOf(cur.p,kOf(cur.pg));if(!ln)return;
     if(cur.pen){const pr=cur.p.reduce((a,q)=>a+(q[2]??.5),0)/cur.p.length;cur.p=[[...ln[0].slice(0,2),pr],[...ln[1].slice(0,2),pr]]}else cur.p=ln.map(q=>q.slice(0,2));
     lineDrag=true;redrawPg(cur.pg);if(navigator.vibrate)navigator.vibrate(15)},480)}
   // ---- zentrale Werkzeugleiste ----
@@ -2619,7 +2704,7 @@ function recordHeights(){for(const b of allBlocks())hts.set(b,Math.round(b.offse
   const sync=()=>{$$('.tb[data-t]',tb).forEach(b=>{b.classList.toggle('on',b.dataset.t===TOOL);b.setAttribute('aria-pressed',b.dataset.t===TOOL)});
     $$('.thl',tb).forEach(b=>{const on=TOOL==='hl'&&b.dataset.c===hlCol;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
     $('.tcol .dot',tb).style.background=penCol;$$('button',pop).forEach(b=>b.classList.toggle('sel',b.dataset.c===penCol));
-    document.body.classList.toggle('tdraw',drawing());if(!drawing()){ls.hide();lDeselect()}};
+    document.body.classList.toggle('tdraw',drawing());if(!drawing()){ls.hide();lDeselect();shDeselect()}};
   document.addEventListener('toolchange',sync);document.addEventListener('colchange',sync);
   tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
     if(b.dataset.t)setTool(b.dataset.t);
