@@ -4,8 +4,8 @@
 <title>IUPAC-Nomenklatur</title>
 <style>
 *{box-sizing:border-box}
-:root{--bg:#eef3fa;--bg2:#dce8f8;--card:#ffffffe0;--tx:#1b2634;--mu:#5a6b7e;--ac:#2f6fed;--bd:#d3deec;--chain:#ffe1b0;--chainb:#eea03a;--sd:#c9d9ef;--sdb:#4f7ab3;--fgc:#cdeed8;--fgb:#35a35f;--lc:#d6379b;--lc2:#e08a1e;--ln:#1b2634;--ok:#2e9b57;--no:#d64545;--ox:#d64545;--pl:#f3c6e6;--pm:#cdeccf;--ps:#c5d3f3;--pt:#ffe0b0;--pf:#bfe9e4;--sh:0 10px 30px #2a4a7a22;--hb:#f4f7fc;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-:root[data-theme=dark]{--bg:#0f1622;--bg2:#17233a;--card:#1a2436e0;--tx:#e8eef7;--mu:#95a6bb;--ac:#6ea2ff;--bd:#2c3b55;--chain:#5a4220;--chainb:#e0963a;--sd:#2c4468;--sdb:#6c98d0;--fgc:#1f4a35;--fgb:#4fc487;--lc:#ff7ccb;--lc2:#ffb35a;--ln:#e8eef7;--pl:#6d2a5a;--pm:#245a35;--ps:#2d4478;--pt:#6a4a1c;--pf:#1d5a55;--sh:0 10px 30px #0007;--hb:#18233a;--ox:#ff8a8a}
+:root{--bg:#eef3fa;--bg2:#dce8f8;--card:#ffffffe0;--tx:#1b2634;--mu:#5a6b7e;--ac:#2f6fed;--bd:#d3deec;--chain:#dde8f8;--chainb:#1F5FBF;--sd:#c9d9ef;--sdb:#4f7ab3;--fgc:#f6d3d3;--fgb:#C62828;--hk:#1F5FBF;--me:#2F9E44;--et:#8E44AD;--pr:#00838F;--nu:#E07B00;--meb:#dcf1e1;--etb:#ecdff3;--prb:#d3eef0;--nug:#9aa5b1;--lc:#d6379b;--lc2:#e08a1e;--ln:#1b2634;--ok:#2e9b57;--no:#d64545;--ox:#d64545;--pl:#f3c6e6;--pm:#cdeccf;--ps:#c5d3f3;--pt:#ffe0b0;--pf:#bfe9e4;--sh:0 10px 30px #2a4a7a22;--hb:#f4f7fc;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=dark]{--bg:#0f1622;--bg2:#17233a;--card:#1a2436e0;--tx:#e8eef7;--mu:#95a6bb;--ac:#6ea2ff;--bd:#2c3b55;--chain:#1c2f52;--chainb:#6ea0ec;--sd:#2c4468;--sdb:#6c98d0;--fgc:#4a1f1f;--fgb:#ff7b7b;--hk:#7fb0ff;--me:#5fd17a;--et:#c58be0;--pr:#4fd0da;--nu:#ffa940;--meb:#1f4a2c;--etb:#3d2650;--prb:#1b4547;--nug:#6b7889;--lc:#ff7ccb;--lc2:#ffb35a;--ln:#e8eef7;--pl:#6d2a5a;--pm:#245a35;--ps:#2d4478;--pt:#6a4a1c;--pf:#1d5a55;--sh:0 10px 30px #0007;--hb:#18233a;--ox:#ff8a8a}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;min-height:100vh;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:linear-gradient(160deg,var(--bg),var(--bg2));transition:background .5s,color .5s;overflow-x:hidden}
 .hx{position:fixed;width:120px;height:104px;background:var(--ac);opacity:.07;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);animation:fl 18s ease-in-out infinite;pointer-events:none;z-index:0}
@@ -35,20 +35,20 @@ nav button.on,.chip.on{background:var(--ac);border-color:var(--ac);color:#fff;tr
 .lb{fill:var(--ln);font:600 16px system-ui,sans-serif}.lb.sb{font-size:11px}.lo{fill:var(--ox)}.bd{stroke:var(--ln);stroke-width:2;stroke-linecap:round}.bd.lp{stroke-width:2.2}
 .a{opacity:0;transition:opacity .7s,transform .8s}.a.on{opacity:1}
 .hl{fill:var(--chain);stroke:var(--chainb);stroke-width:1.5;transform:scaleX(.02);transform-origin:left center;transform-box:fill-box}.hl.on{transform:none}
-.sbox{fill:var(--sd);stroke:var(--sdb);transform:scale(.5);transform-origin:center;transform-box:fill-box}.fbox{fill:var(--fgc);fill-opacity:.5;stroke:var(--fgb);stroke-width:1.6;transform:scale(.5);transform-origin:center;transform-box:fill-box}.sbox.on,.fbox.on{transform:none}
-.num{font:600 13px system-ui;text-anchor:middle;paint-order:stroke;stroke:var(--hb);stroke-width:5px;stroke-linejoin:round;transform:translateY(6px)}.num.on{transform:none}.num.f{fill:var(--lc)}.num.b{fill:var(--lc2)}
+.sbox{fill:var(--meb);stroke:var(--me);stroke-width:1.6;transform:scale(.5);transform-origin:center;transform-box:fill-box}.fbox{fill:var(--fgc);fill-opacity:.5;stroke:var(--fgb);stroke-width:1.6;transform:scale(.5);transform-origin:center;transform-box:fill-box}.sbox.L2{fill:var(--etb);stroke:var(--et)}.sbox.L3{fill:var(--prb);stroke:var(--pr)}.sbox.on,.fbox.on{transform:none}
+.num{font:600 13px system-ui;text-anchor:middle;paint-order:stroke;stroke:var(--hb);stroke-width:5px;stroke-linejoin:round;transform:translateY(6px)}.num.on{transform:none}.num{fill:var(--nug)}.num.w{fill:var(--nu);font-weight:800}
 .nm{text-align:center;font-size:clamp(20px,5.4vw,30px);margin-top:6px;min-height:1.7em}.nm.hid{visibility:hidden}
 .p{display:inline-block;max-width:0;opacity:0;overflow:hidden;white-space:pre;vertical-align:bottom;transition:max-width .8s,opacity .8s;border-radius:4px}.p.on{max-width:9em;opacity:1}
-.p.loc{background:var(--pl)}.p.mul{background:var(--pm)}.p.sub{background:var(--ps)}.p.stem,.p.un{background:var(--pt)}.p.fg{background:var(--pf)}
+.p{font-weight:700}.p.loc{color:var(--nu)}.p.mul,.p.sub{color:var(--me)}.p.L2{color:var(--et)}.p.L3{color:var(--pr)}.p.stem{color:var(--hk)}.p.un,.p.fg{color:var(--fgb)}
 .info{background:var(--card);border-left:5px solid var(--ac);border-radius:12px;padding:6px 14px;min-height:96px}.info h3{margin:6px 0}.info p{margin:4px 0 8px}
-.lg{font-size:13px;color:var(--mu);display:flex;gap:12px;flex-wrap:wrap}.lg .pk{color:var(--lc)}.lg .or{color:var(--lc2)}.lg b{font-weight:700}.g{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.g{grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);align-items:start}.sv svg{max-height:56vh}}
+.lg{font-size:13px;color:var(--mu);display:flex;gap:12px;flex-wrap:wrap}.lg .or{color:var(--nu)}.lg b{font-weight:700}.g{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.g{grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);align-items:start}.sv svg{max-height:56vh}}
 input{flex:1 1 200px;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx)}
 input:focus{outline:2px solid var(--ac)}
 .fb{min-height:48px;padding:4px 2px}.ok{color:var(--ok);animation:pop .5s}.no{color:var(--no)}
 .shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 @keyframes pop{40%{transform:scale(1.15)}}
 .sc{margin-left:auto;font-weight:600}.q{margin:6px 0;color:var(--mu)}
-.sk{display:flex;flex-wrap:wrap;gap:6px}.sk span{background:var(--pt);border-radius:8px;padding:3px 9px;font-size:14px}
+.sk{display:flex;flex-wrap:wrap;gap:6px}.sk span{background:var(--chain);border-radius:8px;padding:3px 9px;font-size:14px}
 details{margin:8px 0}summary{cursor:pointer;font-weight:600}
 table{border-collapse:collapse;margin:6px 0;font-size:14px}td,th{border:1px solid var(--bd);padding:4px 10px}th{background:var(--pf)}
 footer{text-align:center;color:var(--mu);font-size:13px;padding-bottom:24px}
@@ -68,9 +68,9 @@ const A={stem:1,un:1,fg:1,sub:2,mul:3,loc:4,h:4},E={stem:1,un:2,fg:2,sub:3,mul:3
 const CL={alkan:{g:'',e:''},en:{g:'C=C-Doppelbindung',e:'Endung -en',d:'Die <b>C=C-Doppelbindung</b> erhält die Endung <b>-en</b>; ihre Position (C-Atom, an dem sie beginnt) steht als Zahl davor, z. B. hex-2-en.'},
 in:{g:'C≡C-Dreifachbindung',e:'Endung -in',d:'Die <b>C≡C-Dreifachbindung</b> erhält die Endung <b>-in</b>; die Zahl davor gibt ihre Position an, z. B. hept-2-in.'},
 ol:{g:'Hydroxygruppe (−OH)',e:'Endung -ol',d:'Die <b>Hydroxygruppe −OH</b> wird durch die Endung <b>-ol</b> angezeigt; die Zahl davor nennt das C-Atom mit der OH-Gruppe, z. B. hexan-2-ol.'},
-al:{g:'Aldehydgruppe (−CHO)',e:'Endung -al',d:'Die <b>Aldehydgruppe −CHO</b> steht immer am Kettenende (= C1) und heißt <b>-al</b>. Eine Zahl ist nicht nötig, z. B. butanal.<br>Das C-Atom der Gruppe gehört zur Hauptkette <b>und</b> zur funktionellen Gruppe – es ist grün mitmarkiert.'},
-on:{g:'Carbonylgruppe (C=O)',e:'Endung -on',d:'Die <b>Carbonylgruppe C=O</b> in der Kette (Keton) heißt <b>-on</b>; die Zahl davor gibt ihre Position an, z. B. pentan-2-on.<br>Das C-Atom der Gruppe gehört zur Hauptkette <b>und</b> zur funktionellen Gruppe – es ist grün mitmarkiert.'},
-acid:{g:'Carboxygruppe (−COOH)',e:'Endung -säure',d:'Die <b>Carboxygruppe −COOH</b> steht am Kettenende (= C1) und heißt <b>-säure</b>, z. B. butansäure. Ihr C-Atom gehört zur Hauptkette <b>und</b> zur funktionellen Gruppe – es ist grün mitmarkiert.'}};
+al:{g:'Aldehydgruppe (−CHO)',e:'Endung -al',d:'Die <b>Aldehydgruppe −CHO</b> steht immer am Kettenende (= C1) und heißt <b>-al</b>. Eine Zahl ist nicht nötig, z. B. butanal.<br>Das C-Atom der Gruppe gehört zur Hauptkette <b>und</b> zur funktionellen Gruppe – es ist rot mitmarkiert.'},
+on:{g:'Carbonylgruppe (C=O)',e:'Endung -on',d:'Die <b>Carbonylgruppe C=O</b> in der Kette (Keton) heißt <b>-on</b>; die Zahl davor gibt ihre Position an, z. B. pentan-2-on.<br>Das C-Atom der Gruppe gehört zur Hauptkette <b>und</b> zur funktionellen Gruppe – es ist rot mitmarkiert.'},
+acid:{g:'Carboxygruppe (−COOH)',e:'Endung -säure',d:'Die <b>Carboxygruppe −COOH</b> steht am Kettenende (= C1) und heißt <b>-säure</b>, z. B. butansäure. Ihr C-Atom gehört zur Hauptkette <b>und</b> zur funktionellen Gruppe – es ist rot mitmarkiert.'}};
 const FIX={alkan:{n:8,subs:[{p:2,L:1},{p:4,L:1},{p:5,L:1},{p:5,L:2}],fg:[],un:null},
 en:{n:6,subs:[{p:4,L:1}],fg:[],un:{t:'en',p:2}},in:{n:7,subs:[{p:5,L:1}],fg:[],un:{t:'in',p:2}},
 ol:{n:6,subs:[{p:2,L:1},{p:4,L:1}],fg:[{t:'ol',p:5}],un:null},al:{n:6,subs:[{p:3,L:1}],fg:[{t:'al',p:6}],un:null},
@@ -104,7 +104,7 @@ function nameInfo(m){const n=m.n,c=[0,1].map(d=>{const P=p=>d?n+1-p:p,fg=m.fg.ma
  const w=!c[0].ok?c[1]:!c[1].ok?c[0]:(cmp(c[1],c[0])<0?c[1]:c[0]);
  const by={};w.subs.forEach(s=>(by[s.L]=by[s.L]||[]).push(s.q));
  const g=Object.keys(by).sort((a,b)=>ORD[a]-ORD[b]),parts=[],H=()=>({t:'h',s:'-'});
- g.forEach((L,i)=>{if(i)parts.push(H());const l=by[L].sort((a,b)=>a-b);parts.push({t:'loc',s:l.join(',')},H(),{t:'mul',s:MUL[l.length]},{t:'sub',s:AN[L]})});
+ g.forEach((L,i)=>{if(i)parts.push(H());const l=by[L].sort((a,b)=>a-b);parts.push({t:'loc',s:l.join(',')},H(),{t:'mul',s:MUL[l.length],L},{t:'sub',s:AN[L],L})});
  parts.push({t:'stem',s:STEM[n]});
  if(m.un){if(n>2)parts.push(H(),{t:'loc',s:String(w.un)},H());parts.push({t:'un',s:m.un.t})}else parts.push({t:'stem',s:'an'});
  const f=m.fg[0];if(f){if(f.t=='acid')parts.push({t:'fg',s:'säure'});else if(f.t=='al')parts.push({t:'fg',s:'al'});else{if((f.t=='one'&&n>3)||(f.t=='ol'&&n>2))parts.push(H(),{t:'loc',s:String(w.fg)},H());parts.push({t:'fg',s:f.t=='ol'?'ol':'on'})}}
@@ -141,7 +141,7 @@ function draw(m,cfg){const n=m.n,S=54,Rw=52,it=layout(m),rw=o=>o.k=='alk'?o.L:1,
  const byC={};fgs.forEach(g=>{if(g.inc)(byC[g.i]=byC[g.i]||[]).push(...g.p);else s+=bx(g.p)});
  Object.keys(byC).forEach(k=>{const x=X+k*S,c=ce[k];s+=bx(byC[k].concat([[x-c.l,y0-8],[x+c.r,y0+8]]))});
  it.forEach(o=>{if(o.k!='alk')return;const x=X+o.i*S,d=o.dir,r=o.L,a=y0+d*(Rw-17),b=y0+d*(r*Rw+17),e=lbl(0,0,[['C'],['H'],['3',1]],0);
-  s+=`<rect class="a sbox" data-s="${cfg.sbox}" x="${x-e.l-5}" y="${Math.min(a,b)}" width="${e.l+e.r+10}" height="${Math.abs(b-a)}" rx="9"/>`});
+  s+=`<rect class="a sbox L${r}" data-s="${cfg.sbox}" x="${x-e.l-5}" y="${Math.min(a,b)}" width="${e.l+e.r+10}" height="${Math.abs(b-a)}" rx="9"/>`});
  for(let k=0;k<n-1;k++){const o=ordB(m,k),x1=X+k*S+ce[k].r+3,x2=X+(k+1)*S-ce[k+1].l-3;(o==1?[0]:o==2?[-2.6,2.6]:[-4,0,4]).forEach(f=>s+=L(x1,y0+f,x2,y0+f))}
  it.forEach(o=>{if(o.k!='alk')return;const x=X+o.i*S,d=o.dir,r=o.L;for(let q=1;q<=r;q++){const yy=y0+d*q*Rw,ya=y0+d*(q-1)*Rw+d*13,yb=yy-d*12,t=tkC(q==r?3:2,false);
   s+=L(x,ya,x,yb)+lbl(x,yy,t[0],t[1]).s}});
@@ -149,8 +149,8 @@ function draw(m,cfg){const n=m.n,S=54,Rw=52,it=layout(m),rw=o=>o.k=='alk'?o.L:1,
  for(let i=0;i<n;i++){const x=X+i*S;s+=lbl(x,y0,hs[i][0],hs[i][1]).s;
   const nx=x+(dgs.some(o=>o.i==i)?(i==0?14:-14):0);s+=`<text class="a num f" data-s="4" x="${nx}" y="${y0+27}">${i+1}</text><text class="a num b" data-s="4" x="${nx}" y="${y0-22}">${n-i}</text>`}
  return s+'</svg>'}
-function mount(el){el.innerHTML='<div class="sv"></div><div class="nm"></div>';return{el,set(m,cfg){const ni=nameInfo(m);this.ni=ni;el.querySelector('.sv').innerHTML=draw(m,cfg);
-  el.querySelector('.nm').innerHTML=ni.parts.map(p=>`<span class="p ${p.t}" data-s="${cfg.show[p.t]}">${p.s}</span>`).join('');this.go(0)},
+function mount(el){el.innerHTML='<div class="sv"></div><div class="nm"></div>';return{el,set(m,cfg){const ni=nameInfo(m);this.ni=ni;el.querySelector('.sv').innerHTML=draw(m,cfg);el.querySelectorAll(ni.info.win?'.num.b':'.num.f').forEach(e=>e.classList.add('w'));
+  el.querySelector('.nm').innerHTML=ni.parts.map(p=>`<span class="p ${p.t}${p.L?' L'+p.L:''}" data-s="${cfg.show[p.t]}">${p.s}</span>`).join('');this.go(0)},
  go(k){el.querySelectorAll('[data-s]').forEach(e=>e.classList.toggle('on',+e.dataset.s<=k))}}}
 const grp=m=>{const c={};m.subs.forEach(s=>c[s.L]=(c[s.L]||0)+1);return Object.keys(c).sort((a,b)=>ORD[a]-ORD[b]).map(L=>c[L]+'× '+AN[L][0].toUpperCase()+AN[L].slice(1)).join(', ')};
 function txt(m,alk){const n=m.n,k=kind(m),i=nameInfo(m).info,sd=grp(m);
@@ -161,7 +161,7 @@ function txt(m,alk){const n=m.n,k=kind(m),i=nameInfo(m).info,sd=grp(m);
 const cfgOf=alk=>alk?{sbox:2,fbox:2,show:A}:{sbox:3,fbox:2,show:E};
 const DET=`<details><summary>Stammnamen &amp; Seitenketten</summary><div class="sk">${STEM.slice(1).map((s,i)=>`<span>${i+1} C: ${s[0].toUpperCase()+s.slice(1)}an</span>`).join('')}</div><table><tr><th>C</th><th>Rest</th><th>Name</th></tr><tr><td>1</td><td>−CH₃</td><td>Methyl</td></tr><tr><td>2</td><td>−CH₂−CH₃</td><td>Ethyl</td></tr><tr><td>3</td><td>−CH₂−CH₂−CH₃</td><td>Propyl</td></tr></table><p>Anzahl gleicher Seitenketten: 2 di · 3 tri · 4 tetra</p></details>`;
 function explain(root,cls){clr();const alk=cls=='alkan',cfg=cfgOf(alk);let m=cls=='mix'?FIX[['en','in','ol','al','on','acid'][R(0,5)]]:FIX[cls];
- root.innerHTML=`<div class="card"><div class="g"><div><div class="row"><button class="bt" id="rn">🎲 Neues Beispiel</button><span class="dots">${[1,2,3,4].map(i=>`<i data-k="${i}"></i>`).join('')}</span></div><div class="vw"></div><div class="lg"><span><b class="pk">pink</b>: von links gezählt</span><span><b class="or">orange</b>: von rechts gezählt</span></div></div><div><div class="info"><h3></h3><p></p></div><div class="row"><button class="bt" id="pv">◀ Zurück</button><button class="bt pr" id="pl">▶ Abspielen</button><button class="bt" id="nx">Weiter ▶</button></div>
+ root.innerHTML=`<div class="card"><div class="g"><div><div class="row"><button class="bt" id="rn">🎲 Neues Beispiel</button><span class="dots">${[1,2,3,4].map(i=>`<i data-k="${i}"></i>`).join('')}</span></div><div class="vw"></div><div class="lg"><span>unten: von links gezählt</span><span>oben: von rechts gezählt</span><span><b class="or">orange</b>: richtige Nummerierung</span></div></div><div><div class="info"><h3></h3><p></p></div><div class="row"><button class="bt" id="pv">◀ Zurück</button><button class="bt pr" id="pl">▶ Abspielen</button><button class="bt" id="nx">Weiter ▶</button></div>
  ${DET}</div></div></div>`;
  const v=mount(root.querySelector('.vw')),h3=root.querySelector('h3'),p=root.querySelector('.info p');let st=0;
  const show=k=>{st=k;v.go(k);root.querySelectorAll('.dots i').forEach(d=>d.classList.toggle('on',+d.dataset.k<=k));const t=txt(m,alk)[k-1];
