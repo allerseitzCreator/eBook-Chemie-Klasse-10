@@ -340,6 +340,7 @@ body.tdraw .pg{cursor:crosshair}
 .pdf-chaps.off{opacity:.4;pointer-events:none}.pdf-sel input{width:20px;height:20px;accent-color:#1f5fbf}
 .pdf-prog{min-height:22px;margin:12px 0 4px;font-weight:600;color:#1f5fbf}.pdf-note{display:block;margin-top:10px;color:#667}
 @media print{body.prsel section.prx{display:none!important}}
+body.pdfcap .pg canvas,body.pdfcap .pg img,body.pdfcap .pg video{visibility:hidden!important}
 .modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:rgba(10,20,30,.4)}
 .modal.open{display:flex}
 .sheet{background:#fff;width:min(720px,100%);border-radius:20px 20px 0 0;padding:22px 24px calc(26px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:up .22s ease}
@@ -1446,6 +1447,16 @@ const framed=(()=>{try{return window.self!==window.top}catch(e){return true}})()
  addEventListener('afterprint',()=>{document.body.classList.remove('prsel');secs().forEach(x=>x.classList.remove('prx'))});
  const HIDE='.bar,.drawer,.scrim,.modal,.vmodal,.appwin,.toast,.tbar,.write-tools,.wcheck,.mk-enter,.hint-row,.check,.show,.reset,.step,.speak,.recbtn,.redo,.fitbtn,.lc-go,.rec,.audio-del,.mv,.dcheck,.nt-again,.shapesel,.shapebar,.linesel,.plsel,.v3d-bar,.ps-empty,.pdfslot button';
  const filter=n=>!(n.nodeType===1&&n.matches&&n.matches(HIDE));
+ // Stift-Einträge, Fotos und Bilder direkt (ohne SVG-Umweg) auf die Seite malen – zuverlässig auch in Safari
+ const overlay=(C,pg,pr)=>{const ctx=C.getContext('2d'),P=pg.getBoundingClientRect();
+   for(const el of pg.querySelectorAll('canvas,img,video')){if(el.closest(HIDE)||!el.getClientRects().length)continue;
+     const r=el.getBoundingClientRect();if(r.width<1||r.height<1)continue;const x=(r.left-P.left)*pr,y=(r.top-P.top)*pr,W=r.width*pr,H=r.height*pr;
+     try{if(el.tagName==='CANVAS'){if(el.width&&el.height)ctx.drawImage(el,x,y,W,H);continue}
+       let sw,sh;if(el.tagName==='IMG'){if(!el.complete||!el.naturalWidth)continue;sw=el.naturalWidth;sh=el.naturalHeight}else{if(el.readyState<2)continue;sw=el.videoWidth;sh=el.videoHeight}
+       if(+getComputedStyle(el).opacity===0)continue;
+       const fit=getComputedStyle(el).objectFit;ctx.save();ctx.beginPath();ctx.rect(x,y,W,H);ctx.clip();
+       if(fit==='cover'||fit==='contain'){const k=(fit==='cover'?Math.max:Math.min)(W/sw,H/sh),dw=sw*k,dh=sh*k;ctx.drawImage(el,x+(W-dw)/2,y+(H-dh)/2,dw,dh)}
+       else ctx.drawImage(el,x,y,W,H);ctx.restore()}catch(e){}}};
  // minimale PDF-Erzeugung aus JPEG-Seiten
  const makePdf=pages=>{const enc=new TextEncoder(),parts=[],offs=[];let len=0;const add=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length};
    const obj=(n,body)=>{offs[n]=len;add(n+' 0 obj\n');body();add('\nendobj\n')};
@@ -1466,8 +1477,9 @@ const framed=(()=>{try{return window.self!==window.top}catch(e){return true}})()
    const out=[];try{prog.textContent='Schriften werden vorbereitet …';const fontEmbedCSS=await htmlToImage.getFontEmbedCSS(document.body).catch(()=>'');
      for(let i=0;i<pgs.length;i++){if(!busy)throw new Error('abort');prog.textContent=`Seite ${i+1} von ${pgs.length} wird erstellt …`;
        const pg=pgs[i],w=pg.offsetWidth,h=pg.offsetHeight,pr=1.6;
-       const url=await htmlToImage.toJpeg(pg,{quality:.86,pixelRatio:pr,backgroundColor:'#fff',width:w,height:h,filter,fontEmbedCSS,
+       const C=await htmlToImage.toCanvas(pg,{pixelRatio:pr,canvasWidth:w,canvasHeight:h,backgroundColor:'#fff',width:w,height:h,filter,fontEmbedCSS,
          style:{zoom:'1',transform:'none',margin:'0',boxShadow:'none',borderRadius:'0'}});
+       overlay(C,pg,pr);const url=C.toDataURL('image/jpeg',.86);C.width=C.height=0;
        out.push({data:b64(url),w:Math.round(w*pr),h:Math.round(h*pr)});await new Promise(r=>setTimeout(r,0))}
      const name='Chemie10-'+(mode()==='all'?'eBook':s.map(x=>x.dataset.chap?('Kap'+x.dataset.chap):x.id).join('-'))+'-'+new Date().toISOString().slice(0,10)+'.pdf';
      pdfFile=new File([makePdf(out)],name,{type:'application/pdf'});
