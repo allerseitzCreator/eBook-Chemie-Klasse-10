@@ -1,7 +1,7 @@
 /* Offline-Funktion für das eBook „Organische Chemie – Klasse 10“
    - Seiten und Anwendungen: erst aus dem Netz (damit Updates sofort ankommen), ohne Netz aus dem Speicher
    - Audios und Videos: aus dem Speicher, im Hintergrund aktualisiert (mit Unterstützung für Teilanfragen/Range) */
-const VERSION = 'chem10-v79';
+const VERSION = 'chem10-v80';
 const CORE = [
   './',
   'index.html',
