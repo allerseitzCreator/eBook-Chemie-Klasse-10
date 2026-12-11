@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alkane-Quiz</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef4fb;--card:#fff;--text:#12263f;--muted:#4a5f7a;--primary:#1d4ed8;--primary-t:#fff;--border:#b6c7de;--ok:#14663a;--ok-bg:#dcf5e5;--bad:#9b1c1c;--bad-bg:#fde4e4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1b2e;--card:#16283f;--text:#e8f0fb;--muted:#a9bcd6;--primary:#6ea8ff;--primary-t:#0d1b2e;--border:#3a5272;--ok:#7be0a4;--ok-bg:#12372a;--bad:#ff9d9d;--bad-bg:#3d1b1f}}
+:root[data-theme="dark"]{--bg:#0d1b2e;--card:#16283f;--text:#e8f0fb;--muted:#a9bcd6;--primary:#6ea8ff;--primary-t:#0d1b2e;--border:#3a5272;--ok:#7be0a4;--ok-bg:#12372a;--bad:#ff9d9d;--bad-bg:#3d1b1f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main,footer{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2em 0}
+h2{font-size:1.25rem;margin:.2em 0 .6em}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+p{margin:.5em 0}.muted{color:var(--muted);font-size:.9rem}
+button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid var(--border);background:var(--card);color:var(--text);padding:12px 14px;width:100%;text-align:left;margin:6px 0;min-height:48px}
+button:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+button.primary{background:var(--primary);color:var(--primary-t);border-color:var(--primary);text-align:center;font-weight:600}
+.opt:hover:not(:disabled){border-color:var(--primary)}
+.opt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.opt.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.bar{height:10px;background:var(--border);border-radius:6px;overflow:hidden}
+.bar>div{height:100%;background:var(--primary);width:0;transition:width .3s}
+.top{display:flex;justify-content:space-between;margin:8px 0}
+#fb{margin-top:10px;padding:12px;border-radius:10px;font-size:.95rem}
+#fb.ok{background:var(--ok-bg);color:var(--ok)}#fb.bad{background:var(--bad-bg);color:var(--bad)}
+.mol{text-align:center;overflow-x:auto}
+.mol svg{display:block;margin:6px auto;background:var(--bg);border-radius:10px;padding:4px}
+#fb svg{background:transparent}
+#fb .mol{margin-top:8px;color:var(--text)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>⚗️ Alkane-Quiz</h1><p class="muted">Nomenklatur der Kohlenwasserstoffe · Klassen 7–11</p></header>
+<main>
+<!-- Startbildschirm -->
+<section id="start" class="card" aria-labelledby="st">
+  <h2 id="st">Stufe wählen</h2>
+  <button class="primary" data-level="1">Stufe 1: Alkane</button>
+  <button class="primary" data-level="2">Stufe 2: Alkene, Alkine, Alkanole, Alkanale, Alkanone, Alkansäuren</button>
+  <p class="muted" id="best"></p>
+</section>
+<!-- Quiz -->
+<section id="quiz" class="card" hidden aria-labelledby="q">
+  <div class="top"><span id="prog">Frage 1/6</span><span id="score">Punkte: 0</span></div>
+  <div class="bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pb"><div id="pf"></div></div>
+  <h2 id="q" tabindex="-1" style="margin-top:16px"></h2>
+  <div id="mol" class="mol"></div>
+  <div id="opts" role="group" aria-labelledby="q"></div>
+  <div id="fb" role="status" aria-live="polite" hidden></div>
+  <button class="primary" id="next" hidden>Weiter</button>
+  <p class="muted">Tipp: Tasten 1–4 wählen eine Antwort, Enter geht weiter.</p>
+</section>
+<!-- Auswertung -->
+<section id="end" class="card" hidden aria-labelledby="et">
+  <h2 id="et" tabindex="-1">Auswertung</h2>
+  <p id="res"></p>
+  <button class="primary" id="again">Nochmal spielen</button>
+  <button class="primary" id="home">Zur Stufenwahl</button>
+</section>
+</main>
+<footer class="muted">Richtige Antwort: 10 Punkte. Beste Ergebnisse werden lokal im Browser gespeichert.</footer>
+
+<script>
+// ---------- Konfiguration ----------
+const N = 6; // Aufgaben pro Durchlauf
+// ---------- Aufgaben: q, a (richtig), w (falsche), e (Erklärung) ----------
+const POOL = {
+1: [
+ {q:"Welche Endung haben die systematischen Namen der Alkane?",a:"-an",w:["-en","-in","-ol"],e:"Alkane sind gesättigte Kohlenwasserstoffe (nur Einfachbindungen) und enden auf <b>-an</b>."},
+ {q:"Wie heißt C<sub>2</sub>H<sub>6</sub> systematisch?",a:"Ethan",w:["Ethen","Methan","Propan"],e:"Zwei C-Atome heißen „Eth-“, Einfachbindung → Endung -an: Ethan."},
+ {q:"Welche Formel gehört zu Methan?",a:"CH<sub>4</sub>",w:["C<sub>2</sub>H<sub>4</sub>","C<sub>3</sub>H<sub>8</sub>","C<sub>4</sub>H<sub>10</sub>"],e:"Methan hat 1 C-Atom: C<sub>n</sub>H<sub>2n+2</sub> = CH<sub>4</sub>."},
+ {q:"Welche Summenformel gehört zu Propan?",a:"C<sub>3</sub>H<sub>8</sub>",w:["C<sub>2</sub>H<sub>6</sub>","C<sub>4</sub>H<sub>10</sub>","C<sub>3</sub>H<sub>6</sub>"],e:"n = 3 → 2·3+2 = 8 Wasserstoffatome."},
+ {q:"Wie lautet die allgemeine Formel der Alkane?",a:"C<sub>n</sub>H<sub>2n+2</sub>",w:["C<sub>n</sub>H<sub>2n</sub>","C<sub>n</sub>H<sub>2n−2</sub>","C<sub>n</sub>H<sub>n</sub>"],e:"Alkane haben allgemein die Formel C<sub>n</sub>H<sub>2n+2</sub>."},
+ {q:"Welches Alkan hat 5 Kohlenstoffatome?",a:"Pentan",w:["Butan","Hexan","Propan"],e:"Methan, Ethan, Propan, Butan, <b>Pentan</b>, Hexan … (1, 2, 3, 4, 5, 6 C-Atome)."},
+ {q:"Welche Summenformel hat Butan?",a:"C<sub>4</sub>H<sub>10</sub>",w:["C<sub>4</sub>H<sub>8</sub>","C<sub>3</sub>H<sub>8</sub>","C<sub>5</sub>H<sub>12</sub>"],e:"n = 4 → 2·4+2 = 10 Wasserstoffatome."},
+ {q:"Welche Bindungen kommen zwischen den C-Atomen in Alkanen vor?",a:"Nur Einfachbindungen",w:["Doppelbindungen","Tripelbindungen","Ionenbindungen"],e:"Alkane sind „gesättigt“: alle C–C-Bindungen sind Einfachbindungen."}
+],
+2: [
+ {q:"Welche Endung kennzeichnet Alkene?",a:"-en",w:["-an","-in","-al"],e:"Alkene enthalten eine C=C-Doppelbindung und enden auf <b>-en</b>."},
+ {q:"Welche Endung kennzeichnet Alkine?",a:"-in",w:["-en","-on","-ol"],e:"Alkine haben eine C≡C-Dreifachbindung (Endung <b>-in</b>), z. B. Ethin."},
+ {q:"Welche Verbindung ist ein Alken?",a:"Propen (C<sub>3</sub>H<sub>6</sub>)",w:["Propan (C<sub>3</sub>H<sub>8</sub>)","Propin (C<sub>3</sub>H<sub>4</sub>)","Propanol (C<sub>3</sub>H<sub>8</sub>O)"],e:"Propen hat eine Doppelbindung; allgemeine Formel der Alkene: C<sub>n</sub>H<sub>2n</sub>."},
+ {q:"Welche Endung haben Alkohole (Alkanole)?",a:"-ol",w:["-al","-on","-säure"],e:"Alkanole tragen die Hydroxygruppe –OH: Methanol, Ethanol …"},
+ {q:"Wie heißen Aldehyde systematisch?",a:"Alkanale (Endung -al)",w:["Alkanone (Endung -on)","Alkanole (Endung -ol)","Alkansäuren"],e:"Die Aldehydgruppe –CHO sitzt am Kettenende: Methanal, Ethanal …"},
+ {q:"Welche Endung kennzeichnet Ketone?",a:"-on",w:["-al","-ol","-en"],e:"Ketone (Alkanone) haben eine C=O-Gruppe innerhalb der Kette, z. B. Propanon (Aceton)."},
+ {q:"Wie heißt die Carbonsäure mit 3 Kohlenstoffatomen?",a:"Propansäure",w:["Propanal","Propanol","Propanon"],e:"Carbonsäuren tragen die –COOH-Gruppe; Name: Alkan + „-säure“."},
+ {q:"Welche Formel hat Ethin?",a:"C<sub>2</sub>H<sub>2</sub>",w:["C<sub>2</sub>H<sub>4</sub>","C<sub>2</sub>H<sub>6</sub>","CH<sub>4</sub>"],e:"Ethin hat eine Dreifachbindung; Alkine: C<sub>n</sub>H<sub>2n−2</sub>."},
+ {q:"Welche Funktionsgruppe haben Carbonsäuren?",a:"–COOH",w:["–OH","–CHO","–CO–"],e:"Die Carboxygruppe –COOH macht die Verbindung sauer."},
+ {q:"Wie heißt Essigsäure systematisch?",a:"Ethansäure",w:["Methansäure","Ethanol","Ethanal"],e:"Zwei C-Atome (Eth-) + –COOH → Ethansäure."},
+ {q:"Welcher Stoff ist ein Aldehyd mit 1 C-Atom?",a:"Methanal",w:["Methanol","Methansäure","Methan"],e:"Methanal (Formaldehyd): H–CHO."},
+ {q:"Welche Verbindung ist ein Keton?",a:"Propanon",w:["Propanal","Propanol","Propansäure"],e:"Propanon: CH<sub>3</sub>–CO–CH<sub>3</sub>, die C=O-Gruppe liegt mitten in der Kette."}
+]};
+
+// ---------- Strukturformeln (Valenzstrichformeln) ----------
+// Skelett: Atome [Symbol,x,y] + Bindungen [i,j,Ordnung]. H-Atome und freie Elektronenpaare am O werden automatisch ergänzt.
+const C=(x,y)=>["C",x,y],O=(x,y)=>["O",x,y];
+const MOL={
+ methan:[[C(1,1)],[]],
+ ethan:[[C(1,1),C(2,1)],[[0,1,1]]],
+ propan:[[C(1,1),C(2,1),C(3,1)],[[0,1,1],[1,2,1]]],
+ butan:[[C(1,1),C(2,1),C(3,1),C(4,1)],[[0,1,1],[1,2,1],[2,3,1]]],
+ ethen:[[C(1,1),C(2,1)],[[0,1,2]]],
+ propen:[[C(1,1),C(2,1),C(3,1)],[[0,1,2],[1,2,1]]],
+ ethin:[[C(1,1),C(2,1)],[[0,1,3]]],
+ ethanol:[[C(1,1),C(2,1),O(3,1)],[[0,1,1],[1,2,1]]],
+ methanal:[[C(1,1),O(2,1)],[[0,1,2]]],
+ ethanal:[[C(1,1),C(2,1),O(3,1)],[[0,1,1],[1,2,2]]],
+ propanon:[[C(1,1),C(2,1),C(3,1),O(2,0)],[[0,1,1],[1,2,1],[1,3,2]]],
+ ethansaeure:[[C(1,1),C(2,1),O(2,0),O(3,1)],[[0,1,1],[1,2,2],[1,3,1]]],
+ propansaeure:[[C(1,1),C(2,1),C(3,1),O(3,0),O(4,1)],[[0,1,1],[1,2,1],[2,3,2],[2,4,1]]]
+};
+const D={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]},OPP={up:"down",down:"up",left:"right",right:"left"},PERP={up:["left","right"],down:["left","right"],left:["up","down"],right:["up","down"]},VAL={C:4,O:2};
+function mol(k){
+  const [A,B]=MOL[k],at=A.map(([s,x,y])=>({s,x,y,d:[],bo:0})),bonds=B.map(b=>b.slice());
+  const dir=(dx,dy)=>Object.keys(D).find(n=>D[n][0]==dx&&D[n][1]==dy);
+  B.forEach(([i,j,o])=>{const a=at[i],b=at[j],dx=Math.sign(b.x-a.x),dy=Math.sign(b.y-a.y);a.d.push(dir(dx,dy));b.d.push(dir(-dx,-dy));a.bo+=o;b.bo+=o});
+  const n0=at.length;
+  for(let i=0;i<n0;i++){const a=at[i],d0=a.d[0]||"left";
+    const pref=(a.s=="O"||a.bo>=3)?[OPP[d0],...PERP[d0]]:["up","down","left","right"];
+    pref.filter(n=>!a.d.includes(n)).slice(0,VAL[a.s]-a.bo).forEach(n=>{a.d.push(n);at.push({s:"H",x:a.x+D[n][0],y:a.y+D[n][1],d:[OPP[n]],bo:1});bonds.push([i,at.length-1,1])});
+    if(a.s=="O")a.lp=[...PERP[d0],OPP[d0]].filter(n=>!a.d.includes(n)).slice(0,2); // 2 freie Elektronenpaare
+  }
+  const S=44,P=26,mx=Math.min(...at.map(a=>a.x)),my=Math.min(...at.map(a=>a.y)),W=(Math.max(...at.map(a=>a.x))-mx)*S+2*P,H=(Math.max(...at.map(a=>a.y))-my)*S+2*P;
+  const px=a=>[(a.x-mx)*S+P,(a.y-my)*S+P];let s="";
+  bonds.forEach(([i,j,o])=>{const [x1,y1]=px(at[i]),[x2,y2]=px(at[j]),L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L;
+    ({1:[0],2:[-4,4],3:[-6,0,6]})[o].forEach(f=>{s+=`<line x1="${x1+ux*11-uy*f}" y1="${y1+uy*11+ux*f}" x2="${x2-ux*11-uy*f}" y2="${y2-uy*11+ux*f}"/>`})});
+  at.forEach(a=>{const [x,y]=px(a);s+=`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700" stroke="none" fill="currentColor">${a.s}</text>`;
+    (a.lp||[]).forEach(n=>{const [dx,dy]=D[n],cx=x+dx*17,cy=y+dy*17;s+=`<line x1="${cx+dy*5}" y1="${cy-dx*5}" x2="${cx-dy*5}" y2="${cy+dx*5}" stroke-width="3"/>`})});
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:${W}px;max-width:100%;color:var(--text)" role="img" aria-label="Strukturformel mit allen bindenden und freien Elektronenpaaren" stroke="currentColor" stroke-width="2" stroke-linecap="round">${s}</svg>`;
+}
+const LEGEND='<p class="muted">Striche zwischen Atomen = bindende Elektronenpaare · kurze Querstriche = freie (nichtbindende) Elektronenpaare</p>';
+
+// Strukturformeln zu bestehenden Aufgaben (erscheinen im Feedback)
+Object.entries({"1":{1:"ethan",2:"methan",3:"propan",6:"butan"},"2":{2:"propen",6:"propansaeure",7:"ethin",9:"ethansaeure",10:"methanal",11:"propanon"}}).forEach(([l,m])=>Object.entries(m).forEach(([i,k])=>POOL[l][i].s=k));
+// Neue Aufgaben mit Strukturformel in der Frage (m)
+POOL[1].push(
+ {m:"ethan",q:"Wie heißt die abgebildete Verbindung?",a:"Ethan",w:["Ethen","Methan","Propan"],e:"2 C-Atome, nur Einfachbindungen → Ethan (C<sub>2</sub>H<sub>6</sub>)."},
+ {m:"butan",q:"Wie heißt die abgebildete Verbindung?",a:"Butan",w:["Propan","Pentan","Ethan"],e:"4 C-Atome in einer Kette, nur Einfachbindungen → Butan."},
+ {m:"methan",q:"Wie viele bindende Elektronenpaare hat das C-Atom im abgebildeten Methan?",a:"4",w:["2","3","8"],e:"Kohlenstoff ist vierbindig: 4 Einfachbindungen = 4 bindende Elektronenpaare."},
+ {m:"propan",q:"Wie viele freie Elektronenpaare tragen die C-Atome in Alkanen?",a:"Keine",w:["Eines","Zwei","Vier"],e:"Alle 4 Valenzelektronen jedes C-Atoms sind an Bindungen beteiligt – es gibt keine freien Elektronenpaare."}
+);
+POOL[2].push(
+ {m:"ethen",q:"Wie heißt die abgebildete Verbindung?",a:"Ethen",w:["Ethan","Ethin","Ethanol"],e:"Zwei bindende Elektronenpaare zwischen den C-Atomen (Doppelbindung) → Alken."},
+ {m:"ethin",q:"Wie viele bindende Elektronenpaare liegen zwischen den C-Atomen?",a:"3",w:["1","2","4"],e:"Dreifachbindung = 3 gemeinsame Elektronenpaare → Alkin (Ethin)."},
+ {m:"ethanol",q:"Wie viele freie Elektronenpaare hat das O-Atom in Ethanol?",a:"2",w:["0","1","4"],e:"O bildet 2 Bindungen (C–O, O–H) und trägt 2 freie Elektronenpaare."},
+ {m:"ethanal",q:"Wie heißt die abgebildete Verbindung?",a:"Ethanal",w:["Ethanol","Propanon","Ethansäure"],e:"Die C=O-Gruppe am Kettenende mit H am C-Atom ist die Aldehydgruppe → Ethanal."},
+ {m:"propanon",q:"Zu welcher Stoffklasse gehört die abgebildete Verbindung?",a:"Keton",w:["Aldehyd","Alkohol","Carbonsäure"],e:"Die C=O-Gruppe sitzt mitten in der Kette (Propanon); das O trägt 2 freie Elektronenpaare."},
+ {m:"ethansaeure",q:"Wie heißt die abgebildete Carbonsäure?",a:"Ethansäure",w:["Propansäure","Ethanal","Ethanol"],e:"Die –COOH-Gruppe an 2 C-Atomen → Ethansäure (Essigsäure)."}
+);
+
+// ---------- Zustand ----------
+let level=1,qs=[],i=0,pts=0,done=false;
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const show=id=>["start","quiz","end"].forEach(s=>$(s).hidden=s!==id);
+function best(l){try{return localStorage.getItem("alkane-best-"+l)}catch(e){return null}}
+function saveBest(l,v){try{const b=+best(l)||0;if(v>b)localStorage.setItem("alkane-best-"+l,v)}catch(e){}}
+function showBest(){const b1=best(1),b2=best(2);$("best").textContent=(b1||b2)?`Bestwerte: Stufe 1 – ${b1??"–"} · Stufe 2 – ${b2??"–"} Punkte`:""}
+
+function start(l){level=l;qs=shuffle(POOL[l]).slice(0,N);i=0;pts=0;show("quiz");render()}
+function render(){
+  done=false;const t=qs[i];
+  $("prog").textContent=`Frage ${i+1}/${qs.length}`;$("score").textContent=`Punkte: ${pts}`;
+  const pct=i/qs.length*100;$("pf").style.width=pct+"%";$("pb").setAttribute("aria-valuenow",Math.round(pct));
+  $("q").innerHTML=t.q;$("mol").innerHTML=t.m?mol(t.m)+LEGEND:"";$("fb").hidden=true;$("next").hidden=true;
+  const box=$("opts");box.innerHTML="";
+  shuffle([t.a,...t.w]).forEach((o,k)=>{
+    const b=document.createElement("button");b.className="opt";b.innerHTML=`<b>${k+1}.</b> ${o}`;b.dataset.v=o;
+    b.onclick=()=>answer(b);box.appendChild(b);
+  });
+  $("q").focus();
+}
+function answer(btn){
+  if(done)return;done=true;const t=qs[i],ok=btn.dataset.v===t.a;
+  document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(b.dataset.v===t.a){b.classList.add("ok")}});
+  if(!ok)btn.classList.add("bad");
+  if(ok)pts+=10;$("score").textContent=`Punkte: ${pts}`;
+  const f=$("fb");f.className=ok?"ok":"bad";f.hidden=false;
+  f.innerHTML=(ok?"✔ Richtig! ":"✘ Leider falsch. ")+t.e+(t.s?`<div class="mol">${mol(t.s)}${LEGEND}</div>`:"");
+  const n=$("next");n.hidden=false;n.textContent=i===qs.length-1?"Auswertung":"Weiter";n.focus();
+}
+function finish(){
+  show("end");saveBest(level,pts);
+  const max=qs.length*10,r=pts/max;
+  $("res").innerHTML=`Du hast <b>${pts} von ${max} Punkten</b> erreicht (${qs.length-(max-pts)/10} von ${qs.length} richtig). `+(r===1?"Perfekt! 🎉":r>=.7?"Sehr gut!":r>=.4?"Gut – übe noch ein wenig.":"Wiederhole die Grundlagen und versuche es nochmal.");
+  $("again").hidden=false;$("et").focus();
+}
+$("next").onclick=()=>{i++;i<qs.length?render():finish()};
+$("again").onclick=()=>start(level);
+$("home").onclick=()=>{showBest();show("start")};
+document.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>start(+b.dataset.level));
+document.addEventListener("keydown",e=>{
+  if($("quiz").hidden)return;
+  if(!done&&/^[1-4]$/.test(e.key)){const b=document.querySelectorAll(".opt")[+e.key-1];if(b)b.click()}
+});
+showBest();
+</script>
+</body>
+</html>
