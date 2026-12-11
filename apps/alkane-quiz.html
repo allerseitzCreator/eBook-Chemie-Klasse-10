@@ -23,6 +23,12 @@ button.primary{background:var(--primary);color:var(--primary-t);border-color:var
 .opt:hover:not(:disabled){border-color:var(--primary)}
 .opt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
 .opt.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0}
+.mopt{text-align:center;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.mopt svg{max-width:100%;height:auto;background:transparent!important}
+.mopt.sel{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary) inset}
+.mopt.missed{border-style:dashed;border-color:var(--ok)}
+.mopt .nm{font-size:.85rem;color:var(--muted)}
 .bar{height:10px;background:var(--border);border-radius:6px;overflow:hidden}
 .bar>div{height:100%;background:var(--primary);width:0;transition:width .3s}
 .top{display:flex;justify-content:space-between;margin:8px 0}
@@ -36,13 +42,13 @@ button.primary{background:var(--primary);color:var(--primary-t);border-color:var
 </style>
 </head>
 <body>
-<header><h1>⚗️ Alkane-Quiz</h1><p class="muted">Nomenklatur der Kohlenwasserstoffe · Klassen 7–11</p></header>
+<header><h1>⚗️ Alkane-Quiz</h1><p class="muted">Alkane und Strukturisomere · Klasse 10</p></header>
 <main>
 <!-- Startbildschirm -->
 <section id="start" class="card" aria-labelledby="st">
   <h2 id="st">Stufe wählen</h2>
   <button class="primary" data-level="1">Stufe 1: Alkane</button>
-  <button class="primary" data-level="2">Stufe 2: Alkene, Alkine, Alkanole, Alkanale, Alkanone, Alkansäuren</button>
+  <button class="primary" data-level="2">Stufe 2: Strukturisomere und verzweigte Alkane</button>
   <p class="muted" id="best"></p>
 </section>
 <!-- Quiz -->
@@ -54,7 +60,7 @@ button.primary{background:var(--primary);color:var(--primary-t);border-color:var
   <div id="opts" role="group" aria-labelledby="q"></div>
   <div id="fb" role="status" aria-live="polite" hidden></div>
   <button class="primary" id="next" hidden>Weiter</button>
-  <p class="muted">Tipp: Tasten 1–4 wählen eine Antwort, Enter geht weiter.</p>
+  <p class="muted">Tipp: Tasten 1–4 wählen eine Antwort, Enter geht weiter. Bei Mehrfachauswahl alle passenden Formeln antippen und dann „Prüfen“.</p>
 </section>
 <!-- Auswertung -->
 <section id="end" class="card" hidden aria-labelledby="et">
@@ -82,28 +88,36 @@ const POOL = {
  {q:"Welche Bindungen kommen zwischen den C-Atomen in Alkanen vor?",a:"Nur Einfachbindungen",w:["Doppelbindungen","Tripelbindungen","Ionenbindungen"],e:"Alkane sind „gesättigt“: alle C–C-Bindungen sind Einfachbindungen."}
 ],
 2: [
- {q:"Welche Endung kennzeichnet Alkene?",a:"-en",w:["-an","-in","-al"],e:"Alkene enthalten eine C=C-Doppelbindung und enden auf <b>-en</b>."},
- {q:"Welche Endung kennzeichnet Alkine?",a:"-in",w:["-en","-on","-ol"],e:"Alkine haben eine C≡C-Dreifachbindung (Endung <b>-in</b>), z. B. Ethin."},
- {q:"Welche Verbindung ist ein Alken?",a:"Propen (C<sub>3</sub>H<sub>6</sub>)",w:["Propan (C<sub>3</sub>H<sub>8</sub>)","Propin (C<sub>3</sub>H<sub>4</sub>)","Propanol (C<sub>3</sub>H<sub>8</sub>O)"],e:"Propen hat eine Doppelbindung; allgemeine Formel der Alkene: C<sub>n</sub>H<sub>2n</sub>."},
- {q:"Welche Endung haben Alkohole (Alkanole)?",a:"-ol",w:["-al","-on","-säure"],e:"Alkanole tragen die Hydroxygruppe –OH: Methanol, Ethanol …"},
- {q:"Wie heißen Aldehyde systematisch?",a:"Alkanale (Endung -al)",w:["Alkanone (Endung -on)","Alkanole (Endung -ol)","Alkansäuren"],e:"Die Aldehydgruppe –CHO sitzt am Kettenende: Methanal, Ethanal …"},
- {q:"Welche Endung kennzeichnet Ketone?",a:"-on",w:["-al","-ol","-en"],e:"Ketone (Alkanone) haben eine C=O-Gruppe innerhalb der Kette, z. B. Propanon (Aceton)."},
- {q:"Wie heißt die Carbonsäure mit 3 Kohlenstoffatomen?",a:"Propansäure",w:["Propanal","Propanol","Propanon"],e:"Carbonsäuren tragen die –COOH-Gruppe; Name: Alkan + „-säure“."},
- {q:"Welche Formel hat Ethin?",a:"C<sub>2</sub>H<sub>2</sub>",w:["C<sub>2</sub>H<sub>4</sub>","C<sub>2</sub>H<sub>6</sub>","CH<sub>4</sub>"],e:"Ethin hat eine Dreifachbindung; Alkine: C<sub>n</sub>H<sub>2n−2</sub>."},
- {q:"Welche Funktionsgruppe haben Carbonsäuren?",a:"–COOH",w:["–OH","–CHO","–CO–"],e:"Die Carboxygruppe –COOH macht die Verbindung sauer."},
- {q:"Wie heißt Essigsäure systematisch?",a:"Ethansäure",w:["Methansäure","Ethanol","Ethanal"],e:"Zwei C-Atome (Eth-) + –COOH → Ethansäure."},
- {q:"Welcher Stoff ist ein Aldehyd mit 1 C-Atom?",a:"Methanal",w:["Methanol","Methansäure","Methan"],e:"Methanal (Formaldehyd): H–CHO."},
- {q:"Welche Verbindung ist ein Keton?",a:"Propanon",w:["Propanal","Propanol","Propansäure"],e:"Propanon: CH<sub>3</sub>–CO–CH<sub>3</sub>, die C=O-Gruppe liegt mitten in der Kette."}
+ {q:"Was versteht man unter Strukturisomeren?",a:"Stoffe mit gleicher Summenformel, aber unterschiedlicher Strukturformel",w:["Stoffe mit gleicher Strukturformel, aber unterschiedlicher Summenformel","Stoffe mit gleicher Siedetemperatur","Alkane mit unterschiedlicher Anzahl an C-Atomen"],e:"Strukturisomere haben dieselbe Summenformel, ihre Atome sind aber unterschiedlich miteinander verknüpft."},
+ {q:"Ab wie vielen C-Atomen gibt es bei den Alkanen Strukturisomere?",a:"ab 4 C-Atomen",w:["ab 2 C-Atomen","ab 3 C-Atomen","ab 5 C-Atomen"],e:"Zu C<sub>4</sub>H<sub>10</sub> gibt es zwei Strukturformeln: Butan und 2-Methylpropan."},
+ {q:"Wie viele Strukturisomere gibt es zur Summenformel C<sub>5</sub>H<sub>12</sub>?",a:"3",w:["2","4","5"],e:"Pentan, 2-Methylbutan und 2,2-Dimethylpropan."},
+ {q:"Wie viele Strukturisomere gibt es zur Summenformel C<sub>6</sub>H<sub>14</sub>?",a:"5",w:["3","4","6"],e:"Hexan, 2-Methylpentan, 3-Methylpentan, 2,2-Dimethylbutan und 2,3-Dimethylbutan."},
+ {q:"Welches Isomer des Pentans hat die niedrigste Siedetemperatur?",a:"2,2-Dimethylpropan",w:["Pentan","2-Methylbutan","Alle sieden gleich"],e:"Je stärker verzweigt, desto kugeliger das Molekül und desto kleiner die Kontaktfläche – die Van-der-Waals-Wechselwirkungen sind schwächer (Sdt. 10 °C)."},
+ {q:"Warum sinkt die Siedetemperatur mit zunehmender Verzweigung?",a:"Die Kontaktfläche zwischen den Molekülen wird kleiner, die Van-der-Waals-Wechselwirkungen werden schwächer.",w:["Die Moleküle werden leichter.","Es entstehen Wasserstoffbrücken.","Die Moleküle haben weniger C-Atome."],e:"Isomere haben dieselbe Masse – entscheidend ist die Molekülform und damit die Kontaktfläche."},
+ {q:"Welcher Name ist nach IUPAC <b>nicht</b> korrekt?",a:"2-Ethylpropan",w:["2-Methylbutan","2,2-Dimethylpropan","3-Methylpentan"],e:"Die Ethylgruppe gehört zur Hauptkette: Die längste Kette hat 4 C-Atome → richtig heißt der Stoff 2-Methylbutan."},
+ {q:"Welche Summenformel hat 2,2-Dimethylbutan?",a:"C<sub>6</sub>H<sub>14</sub>",w:["C<sub>4</sub>H<sub>10</sub>","C<sub>6</sub>H<sub>12</sub>","C<sub>8</sub>H<sub>18</sub>"],e:"4 C-Atome in der Hauptkette + 2 Methylgruppen = 6 C-Atome → C<sub>6</sub>H<sub>14</sub>: ein Isomer des Hexans."}
 ]};
 
 // ---------- Strukturformeln (Valenzstrichformeln) ----------
 // Skelett: Atome [Symbol,x,y] + Bindungen [i,j,Ordnung]. H-Atome und freie Elektronenpaare am O werden automatisch ergänzt.
-const C=(x,y)=>["C",x,y],O=(x,y)=>["O",x,y];
+const C=(x,y)=>["C",x,y],O=(x,y)=>["O",x,y],M=(x,y)=>["CH3",x,y];
 const MOL={
  methan:[[C(1,1)],[]],
  ethan:[[C(1,1),C(2,1)],[[0,1,1]]],
  propan:[[C(1,1),C(2,1),C(3,1)],[[0,1,1],[1,2,1]]],
  butan:[[C(1,1),C(2,1),C(3,1),C(4,1)],[[0,1,1],[1,2,1],[2,3,1]]],
+ pentan:[[C(1,1),C(2,1),C(3,1),C(4,1),C(5,1)],[[0,1,1],[1,2,1],[2,3,1],[3,4,1]]],
+ hexan:[[C(1,1),C(2,1),C(3,1),C(4,1),C(5,1),C(6,1)],[[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1]]],
+ butan_k:[[C(1,1),C(2,1),C(2,3),C(3,3)],[[0,1,1],[1,2,1],[2,3,1]]],
+ mpropan:[[C(1,1),C(2,1),C(3,1),M(2,0)],[[0,1,1],[1,2,1],[1,3,1]]],
+ mbutan:[[C(1,1),C(2,1),C(3,1),C(4,1),M(2,0)],[[0,1,1],[1,2,1],[2,3,1],[1,4,1]]],
+ mbutan_b:[[C(1,1),C(2,1),C(3,1),C(4,1),M(3,2)],[[0,1,1],[1,2,1],[2,3,1],[2,4,1]]],
+ dmpropan:[[C(1,1),C(2,1),C(3,1),M(2,0),M(2,2)],[[0,1,1],[1,2,1],[1,3,1],[1,4,1]]],
+ mpentan2:[[C(1,1),C(2,1),C(3,1),C(4,1),C(5,1),M(2,0)],[[0,1,1],[1,2,1],[2,3,1],[3,4,1],[1,5,1]]],
+ mpentan3:[[C(1,1),C(2,1),C(3,1),C(4,1),C(5,1),M(3,0)],[[0,1,1],[1,2,1],[2,3,1],[3,4,1],[2,5,1]]],
+ dmbutan22:[[C(1,1),C(2,1),C(3,1),C(4,1),M(2,0),M(2,2)],[[0,1,1],[1,2,1],[2,3,1],[1,4,1],[1,5,1]]],
+ dmbutan23:[[C(1,1),C(2,1),C(3,1),C(4,1),M(2,0),M(3,2)],[[0,1,1],[1,2,1],[2,3,1],[1,4,1],[2,5,1]]],
+ mhexan3:[[C(1,1),C(2,1),C(3,1),C(4,1),C(5,1),C(6,1),M(3,0)],[[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[2,6,1]]],
  ethen:[[C(1,1),C(2,1)],[[0,1,2]]],
  propen:[[C(1,1),C(2,1),C(3,1)],[[0,1,2],[1,2,1]]],
  ethin:[[C(1,1),C(2,1)],[[0,1,3]]],
@@ -114,7 +128,7 @@ const MOL={
  ethansaeure:[[C(1,1),C(2,1),O(2,0),O(3,1)],[[0,1,1],[1,2,2],[1,3,1]]],
  propansaeure:[[C(1,1),C(2,1),C(3,1),O(3,0),O(4,1)],[[0,1,1],[1,2,1],[2,3,2],[2,4,1]]]
 };
-const D={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]},OPP={up:"down",down:"up",left:"right",right:"left"},PERP={up:["left","right"],down:["left","right"],left:["up","down"],right:["up","down"]},VAL={C:4,O:2};
+const D={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]},OPP={up:"down",down:"up",left:"right",right:"left"},PERP={up:["left","right"],down:["left","right"],left:["up","down"],right:["up","down"]},VAL={C:4,O:2,CH3:1};
 function mol(k){
   const [A,B]=MOL[k],at=A.map(([s,x,y])=>({s,x,y,d:[],bo:0})),bonds=B.map(b=>b.slice());
   const dir=(dx,dy)=>Object.keys(D).find(n=>D[n][0]==dx&&D[n][1]==dy);
@@ -125,18 +139,18 @@ function mol(k){
     pref.filter(n=>!a.d.includes(n)).slice(0,VAL[a.s]-a.bo).forEach(n=>{a.d.push(n);at.push({s:"H",x:a.x+D[n][0],y:a.y+D[n][1],d:[OPP[n]],bo:1});bonds.push([i,at.length-1,1])});
     if(a.s=="O")a.lp=[...PERP[d0],OPP[d0]].filter(n=>!a.d.includes(n)).slice(0,2); // 2 freie Elektronenpaare
   }
-  const S=44,P=26,mx=Math.min(...at.map(a=>a.x)),my=Math.min(...at.map(a=>a.y)),W=(Math.max(...at.map(a=>a.x))-mx)*S+2*P,H=(Math.max(...at.map(a=>a.y))-my)*S+2*P;
+  const S=44,P=30,mx=Math.min(...at.map(a=>a.x)),my=Math.min(...at.map(a=>a.y)),W=(Math.max(...at.map(a=>a.x))-mx)*S+2*P,H=(Math.max(...at.map(a=>a.y))-my)*S+2*P;
   const px=a=>[(a.x-mx)*S+P,(a.y-my)*S+P];let s="";
   bonds.forEach(([i,j,o])=>{const [x1,y1]=px(at[i]),[x2,y2]=px(at[j]),L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L;
     ({1:[0],2:[-4,4],3:[-6,0,6]})[o].forEach(f=>{s+=`<line x1="${x1+ux*11-uy*f}" y1="${y1+uy*11+ux*f}" x2="${x2-ux*11-uy*f}" y2="${y2-uy*11+ux*f}"/>`})});
-  at.forEach(a=>{const [x,y]=px(a);s+=`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700" stroke="none" fill="currentColor">${a.s}</text>`;
+  at.forEach(a=>{const [x,y]=px(a);s+=a.s=="CH3"?`<text x="${x-6.5}" y="${y}" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="700" stroke="none" fill="currentColor">CH<tspan font-size="12" dy="5">3</tspan></text>`:`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="700" stroke="none" fill="currentColor">${a.s}</text>`;
     (a.lp||[]).forEach(n=>{const [dx,dy]=D[n],cx=x+dx*17,cy=y+dy*17;s+=`<line x1="${cx+dy*5}" y1="${cy-dx*5}" x2="${cx-dy*5}" y2="${cy+dx*5}" stroke-width="3"/>`})});
   return `<svg viewBox="0 0 ${W} ${H}" style="width:${W}px;max-width:100%;color:var(--text)" role="img" aria-label="Strukturformel mit allen bindenden und freien Elektronenpaaren" stroke="currentColor" stroke-width="2" stroke-linecap="round">${s}</svg>`;
 }
 const LEGEND='<p class="muted">Striche zwischen Atomen = bindende Elektronenpaare · kurze Querstriche = freie (nichtbindende) Elektronenpaare</p>';
 
 // Strukturformeln zu bestehenden Aufgaben (erscheinen im Feedback)
-Object.entries({"1":{1:"ethan",2:"methan",3:"propan",6:"butan"},"2":{2:"propen",6:"propansaeure",7:"ethin",9:"ethansaeure",10:"methanal",11:"propanon"}}).forEach(([l,m])=>Object.entries(m).forEach(([i,k])=>POOL[l][i].s=k));
+Object.entries({"1":{1:"ethan",2:"methan",3:"propan",6:"butan"},"2":{7:"dmbutan22"}}).forEach(([l,m])=>Object.entries(m).forEach(([i,k])=>POOL[l][i].s=k));
 // Neue Aufgaben mit Strukturformel in der Frage (m)
 POOL[1].push(
  {m:"ethan",q:"Wie heißt die abgebildete Verbindung?",a:"Ethan",w:["Ethen","Methan","Propan"],e:"2 C-Atome, nur Einfachbindungen → Ethan (C<sub>2</sub>H<sub>6</sub>)."},
@@ -144,13 +158,18 @@ POOL[1].push(
  {m:"methan",q:"Wie viele bindende Elektronenpaare hat das C-Atom im abgebildeten Methan?",a:"4",w:["2","3","8"],e:"Kohlenstoff ist vierbindig: 4 Einfachbindungen = 4 bindende Elektronenpaare."},
  {m:"propan",q:"Wie viele freie Elektronenpaare tragen die C-Atome in Alkanen?",a:"Keine",w:["Eines","Zwei","Vier"],e:"Alle 4 Valenzelektronen jedes C-Atoms sind an Bindungen beteiligt – es gibt keine freien Elektronenpaare."}
 );
+const NM={hexan:"Hexan",mpentan2:"2-Methylpentan",mpentan3:"3-Methylpentan",dmbutan22:"2,2-Dimethylbutan",dmbutan23:"2,3-Dimethylbutan",mbutan:"2-Methylbutan",mbutan_b:"2-Methylbutan",mhexan3:"3-Methylhexan",pentan:"Pentan",dmpropan:"2,2-Dimethylpropan",butan:"Butan",butan_k:"Butan",mpropan:"2-Methylpropan"};
 POOL[2].push(
- {m:"ethen",q:"Wie heißt die abgebildete Verbindung?",a:"Ethen",w:["Ethan","Ethin","Ethanol"],e:"Zwei bindende Elektronenpaare zwischen den C-Atomen (Doppelbindung) → Alken."},
- {m:"ethin",q:"Wie viele bindende Elektronenpaare liegen zwischen den C-Atomen?",a:"3",w:["1","2","4"],e:"Dreifachbindung = 3 gemeinsame Elektronenpaare → Alkin (Ethin)."},
- {m:"ethanol",q:"Wie viele freie Elektronenpaare hat das O-Atom in Ethanol?",a:"2",w:["0","1","4"],e:"O bildet 2 Bindungen (C–O, O–H) und trägt 2 freie Elektronenpaare."},
- {m:"ethanal",q:"Wie heißt die abgebildete Verbindung?",a:"Ethanal",w:["Ethanol","Propanon","Ethansäure"],e:"Die C=O-Gruppe am Kettenende mit H am C-Atom ist die Aldehydgruppe → Ethanal."},
- {m:"propanon",q:"Zu welcher Stoffklasse gehört die abgebildete Verbindung?",a:"Keton",w:["Aldehyd","Alkohol","Carbonsäure"],e:"Die C=O-Gruppe sitzt mitten in der Kette (Propanon); das O trägt 2 freie Elektronenpaare."},
- {m:"ethansaeure",q:"Wie heißt die abgebildete Carbonsäure?",a:"Ethansäure",w:["Propansäure","Ethanal","Ethanol"],e:"Die –COOH-Gruppe an 2 C-Atomen → Ethansäure (Essigsäure)."}
+ {m:"mpropan",q:"Wie heißt die abgebildete Verbindung?",a:"2-Methylpropan",w:["Butan","1-Methylpropan","2-Methylbutan"],e:"Hauptkette: 3 C-Atome (Propan), am 2. C-Atom eine Methylgruppe → 2-Methylpropan (Isomer des Butans)."},
+ {m:"mbutan",q:"Wie heißt die abgebildete Verbindung?",a:"2-Methylbutan",w:["3-Methylbutan","2-Methylpropan","Pentan"],e:"Hauptkette 4 C-Atome, Methylgruppe am 2. C-Atom (so nummerieren, dass die Zahl möglichst klein ist)."},
+ {m:"dmpropan",q:"Wie heißt die abgebildete Verbindung?",a:"2,2-Dimethylpropan",w:["2-Methylbutan","2,2-Methylpropan","Dimethylpropan"],e:"Zwei Methylgruppen am 2. C-Atom der Propankette: Positionen 2,2 und Vorsilbe „Di-“."},
+ {m:"mpentan3",q:"Wie heißt die abgebildete Verbindung?",a:"3-Methylpentan",w:["2-Ethylbutan","3-Methylbutan","2-Methylpentan"],e:"Hauptkette 5 C-Atome, Methylgruppe genau in der Mitte am 3. C-Atom."},
+ {m:"dmbutan23",q:"Wie heißt die abgebildete Verbindung?",a:"2,3-Dimethylbutan",w:["2,2-Dimethylbutan","2-Methylpentan","Dimethylbutan"],e:"Hauptkette 4 C-Atome, je eine Methylgruppe am 2. und 3. C-Atom."},
+ {m:"mpentan2",q:"Zu welcher Summenformel gehört die abgebildete Verbindung?",a:"C<sub>6</sub>H<sub>14</sub>",w:["C<sub>5</sub>H<sub>12</sub>","C<sub>6</sub>H<sub>12</sub>","C<sub>7</sub>H<sub>16</sub>"],e:"6 C-Atome (5 in der Kette + 1 Methylgruppe) → 2-Methylpentan, ein Isomer des Hexans."},
+ {multi:true,q:"Tippe <b>alle</b> Isomere des Hexans (C<sub>6</sub>H<sub>14</sub>) an.",ok:["hexan","mpentan2","mpentan3","dmbutan22","dmbutan23"],no:["mbutan","mhexan3","dmpropan"],e:"Die fünf Isomere des Hexans: Hexan, 2-Methylpentan, 3-Methylpentan, 2,2-Dimethylbutan, 2,3-Dimethylbutan. Zähle immer alle C-Atome!"},
+ {multi:true,q:"Tippe <b>alle</b> Isomere des Pentans (C<sub>5</sub>H<sub>12</sub>) an.",ok:["pentan","mbutan","dmpropan"],no:["butan","mpropan","mpentan2"],e:"Pentan, 2-Methylbutan und 2,2-Dimethylpropan haben alle die Summenformel C<sub>5</sub>H<sub>12</sub>."},
+ {multi:true,q:"Tippe <b>alle</b> Strukturformeln an, die <b>dasselbe</b> Molekül zeigen wie Butan.",ok:["butan","butan_k"],no:["mpropan","pentan"],e:"Eine geknickt gezeichnete Kette ist trotzdem eine unverzweigte Kette – es kommt auf die Verknüpfung an, nicht auf die Zeichnung."},
+ {multi:true,q:"Tippe <b>alle</b> Formeln an, die 2-Methylbutan zeigen.",ok:["mbutan","mbutan_b"],no:["pentan","dmpropan","mpentan2"],e:"Ob die Methylgruppe oben oder unten, links oder rechts gezeichnet ist, spielt keine Rolle – sie sitzt in beiden Fällen am 2. C-Atom einer 4er-Kette."}
 );
 
 // ---------- Zustand ----------
@@ -169,6 +188,12 @@ function render(){
   const pct=i/qs.length*100;$("pf").style.width=pct+"%";$("pb").setAttribute("aria-valuenow",Math.round(pct));
   $("q").innerHTML=t.q;$("mol").innerHTML=t.m?mol(t.m)+LEGEND:"";$("fb").hidden=true;$("next").hidden=true;
   const box=$("opts");box.innerHTML="";
+  if(t.multi){box.className="grid";
+    shuffle([...t.ok,...t.no]).forEach(k=>{const b=document.createElement("button");b.className="opt mopt";b.dataset.k=k;b.setAttribute("aria-pressed","false");
+      b.innerHTML=mol(k)+`<span class="nm" hidden>${NM[k]||k}</span>`;b.onclick=()=>{if(done)return;b.classList.toggle("sel");b.setAttribute("aria-pressed",b.classList.contains("sel"))};box.appendChild(b)});
+    const c=document.createElement("button");c.className="primary";c.id="chk";c.textContent="Prüfen";c.style.gridColumn="1/-1";c.onclick=()=>checkMulti(t);box.appendChild(c);
+    $("q").focus();return}
+  box.className="";
   shuffle([t.a,...t.w]).forEach((o,k)=>{
     const b=document.createElement("button");b.className="opt";b.innerHTML=`<b>${k+1}.</b> ${o}`;b.dataset.v=o;
     b.onclick=()=>answer(b);box.appendChild(b);
@@ -184,6 +209,14 @@ function answer(btn){
   f.innerHTML=(ok?"✔ Richtig! ":"✘ Leider falsch. ")+t.e+(t.s?`<div class="mol">${mol(t.s)}${LEGEND}</div>`:"");
   const n=$("next");n.hidden=false;n.textContent=i===qs.length-1?"Auswertung":"Weiter";n.focus();
 }
+function checkMulti(t){
+  if(done)return;done=true;let ok=true;
+  document.querySelectorAll(".mopt").forEach(b=>{const k=b.dataset.k,should=t.ok.includes(k),sel=b.classList.contains("sel");b.disabled=true;b.querySelector(".nm").hidden=false;
+    if(should&&sel)b.classList.add("ok");else if(!should&&sel){b.classList.add("bad");ok=false}else if(should&&!sel){b.classList.add("missed");ok=false}});
+  $("chk").hidden=true;if(ok)pts+=10;$("score").textContent=`Punkte: ${pts}`;
+  const f=$("fb");f.className=ok?"ok":"bad";f.hidden=false;f.innerHTML=(ok?"✔ Richtig! ":"✘ Leider nicht ganz. Gestrichelt umrandet: übersehen. ")+t.e;
+  const n=$("next");n.hidden=false;n.textContent=i===qs.length-1?"Auswertung":"Weiter";n.focus();
+}
 function finish(){
   show("end");saveBest(level,pts);
   const max=qs.length*10,r=pts/max;
@@ -196,7 +229,7 @@ $("home").onclick=()=>{showBest();show("start")};
 document.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>start(+b.dataset.level));
 document.addEventListener("keydown",e=>{
   if($("quiz").hidden)return;
-  if(!done&&/^[1-4]$/.test(e.key)){const b=document.querySelectorAll(".opt")[+e.key-1];if(b)b.click()}
+  if(!done&&!qs[i].multi&&/^[1-4]$/.test(e.key)){const b=document.querySelectorAll(".opt")[+e.key-1];if(b)b.click()}
 });
 showBest();
 </script>
