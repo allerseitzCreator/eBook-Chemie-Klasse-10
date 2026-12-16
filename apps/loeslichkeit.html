@@ -867,8 +867,8 @@ const SP = {
   wasser:{id:'wasser', cx:100, num:'1', layers:[], emul:0, emulMax:1, shake:0, drops:[], misch:false, capA:1},
   benzin:{id:'benzin', cx:330, num:'2', layers:[], emul:0, emulMax:1, shake:0, drops:[], misch:false, capA:1}
 };
-/* Dreiwegehahn zum Umfüllen: alpha = Sichtbarkeit, angle = Stellung des Hebels
-   (0° = zeigt nach rechts, 90° = nach unten, 180° = nach links; der Hebel zeigt auf den geschlossenen Anschluss),
+/* Dreiwegehahn zum Umfüllen: alpha = Sichtbarkeit, angle = Stellung des Griffs
+   (0° = waagrecht, parallel zur Leitung = offen; 90° = senkrecht, quer zur Leitung = geschlossen),
    flow = Flüssigkeit strömt, src = abgebende Spritze */
 const HAHN = {alpha:0, angle:0, flow:0, col:[200,200,200], src:'wasser'};
 function hahnSVG(now){
@@ -894,11 +894,10 @@ function hahnSVG(now){
   g+=`<rect x="${xc-9}" y="${yV+26}" width="18" height="9" rx="2" fill="#4a505b"/>`;
   if(HAHN.flow>0) g+=`<rect x="${xc-24}" y="${yV-3}" width="48" height="6" fill="${rgb(HAHN.col)}"/>`;
   g+=`<circle cx="${xc}" cy="${yV}" r="13" fill="#f7f8fa" stroke="#6f7888" stroke-width="1.5"/>`;
-  // Hebel
-  g+=`<g transform="rotate(${HAHN.angle.toFixed(1)} ${xc} ${yV})"><rect x="${xc-4}" y="${yV-5}" width="36" height="10" rx="5" fill="#2b56c6"/>`;
-  g+=`<text x="${xc+20}" y="${yV+3}" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">OFF</text></g>`;
+  // Griff: waagrecht = offen, senkrecht = geschlossen
+  g+=`<g transform="rotate(${HAHN.angle.toFixed(1)} ${xc} ${yV})"><rect x="${xc-30}" y="${yV-5}" width="60" height="10" rx="5" fill="#2b56c6"/></g>`;
   g+=`<circle cx="${xc}" cy="${yV}" r="5" fill="#1f3f96"/>`;
-  const offen=Math.abs(HAHN.angle-90)<5;
+  const offen=Math.abs(HAHN.angle)<5;
   g+=`<text x="${xc}" y="${yV+52}" font-size="12.5" font-weight="700" fill="#1c2230" text-anchor="middle">Dreiwegehahn</text>`;
   g+=`<text x="${xc}" y="${yV+66}" font-size="11" fill="#4a5366" text-anchor="middle">${offen?'offen: ① ↔ ②':'geschlossen'}</text>`;
   return g+'</g>';
@@ -1239,18 +1238,18 @@ async function zusammengeben(ziel){
   const qCol=sq.layers.length>1?mix(sq.layers[0].col,sq.layers[1].col,.5):sq.layers[0].col;
   const inc={l1:'Inhalt aus',l2:`Spritze ${sq.num}`,col:qCol,vol:0};
   // a) Verschlusskappen ab, Dreiwegehahn mit Schläuchen anschließen
-  const zu = quelle==='wasser'?180:0;          // Hebel zeigt auf die abgebende Spritze = geschlossen
+  const zu = 90;                               // Griff senkrecht = geschlossen
   HAHN.src=quelle; HAHN.angle=zu; HAHN.flow=0; HAHN.col=qCol;
   await tween(1000,p=>{ sq.capA=sz.capA=1-p; HAHN.alpha=ease(p); });
-  // b) Hahn öffnen (Hebel zeigt auf den unteren, verschlossenen Anschluss)
-  await tween(700,p=>{ HAHN.angle=zu+(90-zu)*ease(p); });
+  // b) Hahn öffnen: Griff in Richtung der Leitung drehen (waagrecht)
+  await tween(700,p=>{ HAHN.angle=zu*(1-ease(p)); });
   // c) Kolben der abgebenden Spritze hineindrücken – Flüssigkeit strömt durch den Hahn
   sz.layers=sz.layers.map(l=>Object.assign({},l)).concat([inc]);
   HAHN.flow=1;
   await tween(2400,p=>{const e=ease(p); sq.layers.forEach((l,i)=>l.vol=q0[i]*(1-e)); inc.vol=qv*e;});
   HAHN.flow=0; sq.layers=[];
   // d) Hahn schließen, abnehmen, Kappen wieder aufsetzen
-  await tween(700,p=>{ HAHN.angle=90+(zu-90)*ease(p); });
+  await tween(700,p=>{ HAHN.angle=zu*ease(p); });
   await tween(900,p=>{ HAHN.alpha=1-ease(p); sq.capA=sz.capA=p; });
   HAHN.alpha=0;
   WELT[quelle].leeren(); WELT[quelle].leerText=`Der Inhalt wurde in Spritze ${sz.num} gegeben.`;
