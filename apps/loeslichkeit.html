@@ -481,9 +481,9 @@ const STOFFE = [
   {id:'hexansaeure', name:'Hexansäure',  klasse:'sr', formel:'C₅H₁₁COOH', struktur:'CH₃–(CH₂)₄–COOH', dichte:0.93, tok:'C C C C C Cc O H',
    wasser:'kaum', benzin:'misch', wNote:'ca. 1 g in 100 mL Wasser'},
 
-  {id:'ethylethanoat', name:'Ethylethanoat', klasse:'es', formel:'C₄H₈O₂', struktur:'CH₃–COO–CH₂–CH₃', dichte:0.90, tok:'C Cc Oe C C',
+  {id:'ethylethanoat', name:'Essigsäureethylester', klasse:'es', formel:'C₄H₈O₂', struktur:'CH₃–COO–CH₂–CH₃', dichte:0.90, tok:'C Cc Oe C C',
    wasser:'begrenzt', benzin:'misch', wNote:'ca. 8 g in 100 mL Wasser'},
-  {id:'pentylethanoat',name:'Pentylethanoat',klasse:'es', formel:'C₇H₁₄O₂', struktur:'CH₃–COO–(CH₂)₄–CH₃', dichte:0.88, tok:'C Cc Oe C C C C C',
+  {id:'pentylethanoat',name:'Essigsäurepentylester',klasse:'es', formel:'C₇H₁₄O₂', struktur:'CH₃–COO–(CH₂)₄–CH₃', dichte:0.88, tok:'C Cc Oe C C C C C',
    wasser:'kaum', benzin:'misch', wNote:'ca. 0,2 g in 100 mL Wasser'}
 ];
 
@@ -1414,8 +1414,8 @@ function abTabellen(){
       t.appendChild(tr);
     });
   };
-  fill('A',['Hexan','Ethanol','Butan-1-ol','Hexan-1-ol','Propanon','Ethansäure','Ethylethanoat'],5,'tA',false);
-  fill('B',['Ethanol','Propanon','Butan-1-ol','Hexan','Ethylethanoat'],5,'tB',false);
+  fill('A',['Hexan','Ethanol','Butan-1-ol','Hexan-1-ol','Propanon','Ethansäure','Essigsäureethylester'],5,'tA',false);
+  fill('B',['Ethanol','Propanon','Butan-1-ol','Hexan','Essigsäureethylester'],5,'tB',false);
   fill('C',['',''],4,'tC',true);
 }
 function abFelder(){ return [...document.querySelectorAll('#abSheet .abf')]; }
