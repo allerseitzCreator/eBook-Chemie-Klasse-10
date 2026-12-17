@@ -23,7 +23,9 @@ main{padding:12px 22px;max-width:1150px;margin:0 auto;display:flex;flex-directio
 .card h2{font-size:1.08rem;margin:0 0 6px}
 .auftrag{border-left:5px solid var(--accent);background:#f4f7fe}
 .auftrag p{margin:4px 0}
-.ebook{display:block;margin-top:6px;padding:7px 10px;border-radius:6px;background:#fdeceb;border:1px solid #f1b9b3;color:#7a1f16;font-weight:600}
+.ebook{display:block;width:100%;text-align:left;margin-top:6px;padding:8px 12px;border-radius:6px;background:#fdeceb;border:1px solid #f1b9b3;color:#7a1f16;font-weight:600;cursor:pointer}
+.ebook:hover{background:#fbdcd9}.ebook .go{float:right;margin-left:10px;white-space:nowrap;text-decoration:underline}
+.zurueck{font-size:.85rem;color:var(--muted);margin:4px 0 0}
 .ebook[hidden]{display:none}
 #real{width:100%;height:auto;display:block}
 .note{font-size:.78rem;color:var(--muted);margin:4px 0 0;line-height:1.3}
@@ -60,7 +62,8 @@ canvas{display:block;border-radius:6px;background:#f9fbfd;border:1px solid #e3e7
   <section class="card auftrag" aria-live="polite">
     <h2 id="aTitel">Schritt 1: Realexperiment</h2>
     <p id="aText">Klicke auf <b>„① In die Kältemischung stellen“</b>. Die drei Reagenzgläser bleiben ca. 10 Minuten in der Kältemischung (in der Simulation stark verkürzt). Beobachte die Reagenzgläser und die Temperaturen.</p>
-    <span class="ebook" id="aEbook" hidden></span>
+    <button type="button" class="ebook" id="aEbook" hidden></button>
+    <p class="zurueck" id="aZur" hidden></p>
   </section>
   <section class="card">
     <h2>Realexperiment</h2>
@@ -84,7 +87,8 @@ canvas{display:block;border-radius:6px;background:#f9fbfd;border:1px solid #e3e7
     <h2>Schritt 2: Erklärung auf der Teilchenebene</h2>
     <p>Vergleiche die drei Flüssigkeiten <b>bei 20 °C</b> und <b>in der Kältemischung (−15 °C)</b>. Achte darauf,</p>
     <p>• wie sich die Teilchen bewegen, &nbsp;• wie die Teilchen angeordnet sind, &nbsp;• zwischen welchen Teilchen sich Wasserstoffbrücken ausbilden.</p>
-    <span class="ebook">✎ Bearbeite nun im eBook die Auswertung (Aufgaben 1 und 2) und schreibe deine Erklärung in das Feld „Auswertung“.</span>
+    <button type="button" class="ebook" data-n="1">✎ Bearbeite nun im eBook die Auswertung (Aufgaben 1 und 2) und schreibe deine Erklärung in das Feld „Auswertung“.<span class="go">→ zum eBook</span></button>
+    <p class="zurueck" hidden></p>
   </div>
   <div class="fenster">
     <div class="win"><h3>① Ethanol</h3><canvas id="c0"></canvas><div class="t" id="s0"></div></div>
@@ -119,13 +123,25 @@ const TUBES=[
 const RACK_X=[120,220,320], BATH_X=[580,680,780], KIPP_X=[335,545,750];
 const TL=200, TR=17, FILL=48;       // Rohrlänge, Innenradius, Füllhöhe (px)
 let S;                              // Zustand
-function reset(){
+function reset(clear){
+  if(clear){try{localStorage.removeItem(KEY)}catch(_){}}
   S={phase:0,tmin:0,tubes:TUBES.map((t,i)=>({...t,x:RACK_X[i],y:150,ang:0,T:20,f:0}))};
   $('btnKalt').disabled=false;$('btnKipp').disabled=true;$('btnTeil').disabled=true;
   auftrag('Schritt 1: Realexperiment','Klicke auf <b>„① In die Kältemischung stellen“</b>. Die drei Reagenzgläser bleiben ca. 10 Minuten in der Kältemischung (in der Simulation stark verkürzt). Beobachte die Reagenzgläser und die Temperaturen.','');
   draw();
 }
-function auftrag(t,txt,eb){$('aTitel').textContent=t;$('aText').innerHTML=txt;const e=$('aEbook');e.hidden=!eb;e.innerHTML=eb||''}
+function auftrag(t,txt,eb,n){$('aTitel').textContent=t;$('aText').innerHTML=txt;const e=$('aEbook');e.hidden=!eb;e.dataset.n=n||0;
+  e.innerHTML=eb?eb+'<span class="go">→ zum eBook</span>':'';$('aZur').hidden=true}
+/* Zurück ins eBook: Das eBook schließt die Simulation und springt zum passenden Schreibfeld.
+   Die Simulation bleibt dabei geladen; beim erneuten Öffnen geht es an derselben Stelle weiter. */
+document.addEventListener('click',e=>{const b=e.target.closest('.ebook');if(!b)return;speichern();
+  if(window.parent!==window){window.parent.postMessage({type:'ebook-feld',n:+b.dataset.n||0},'*');return}
+  try{window.close()}catch(_){}
+  setTimeout(()=>{const z=b.nextElementSibling;if(z&&z.classList.contains('zurueck')){z.hidden=false;z.textContent='Wechsle jetzt zum eBook (Tab bzw. Fenster des eBooks). Dein Stand in der Simulation bleibt gespeichert.'}},250)});
+/* Stand speichern / wiederherstellen (Phase des Experiments, Teilchenebene, Temperatur) */
+const KEY='frostschutz_stand_v1';
+function speichern(){try{localStorage.setItem(KEY,JSON.stringify({phase:S.phase,teil:$('teil').classList.contains('offen'),temp:TEMP}))}catch(_){}}
+function laden(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(_){return null}}
 
 // Innenraum eines Reagenzglases (lokal, Öffnung oben bei y=0)
 const INNER=(()=>{const p=[[-TR,0],[-TR,TL-TR]];for(let k=1;k<18;k++){const a=Math.PI*k/18;p.push([-TR*Math.cos(a),TL-TR+TR*Math.sin(a)])}p.push([TR,TL-TR],[TR,0]);return p})();
@@ -217,7 +233,7 @@ $('btnKalt').onclick=async()=>{
   // 10 Minuten in ca. 14 s
   await new Promise(res=>{let last=performance.now();(function f(now){const dt=Math.min(.1,(now-last)/1000)*(10/14);last=now;
     const n=Math.min(dt,10-S.tmin);S.tmin+=n;for(let k=0;k<5;k++)step(n/5);draw();S.tmin<10-1e-6?requestAnimationFrame(f):res()})(last)});
-  $('btnKipp').disabled=false;$('btnReset').disabled=false;
+  $('btnKipp').disabled=false;$('btnReset').disabled=false;S.phase=1;speichern();
   auftrag('Schritt 1: Realexperiment','Nach 10 Minuten: Klicke auf <b>„② Herausnehmen und kippen“</b> und beobachte, was in den Reagenzgläsern passiert.','');
 };
 $('btnKipp').onclick=async()=>{
@@ -225,11 +241,11 @@ $('btnKipp').onclick=async()=>{
   const st=S.tubes.map(t=>[t.x,t.y]);
   await tween(1400,p=>{const e=ease(p);S.tubes.forEach((t,i)=>{t.x=st[i][0]+(KIPP_X[i]-st[i][0])*e;t.y=st[i][1]+(60-st[i][1])*e});draw()});
   await tween(1500,p=>{S.tubes.forEach(t=>t.ang=-60*ease(p));draw()});
-  $('btnTeil').disabled=false;$('btnReset').disabled=false;
-  auftrag('Schritt 1: Realexperiment – Beobachtung','Vergleiche die drei Reagenzgläser beim Kippen. Du kannst das Experiment mit <b>„↺ Zurücksetzen“</b> wiederholen.',
-    '✎ Notiere deine Beobachtung im eBook im Feld „Beobachtung“. Klicke danach auf „③ 🔍 Teilchenebene“.');
+  $('btnTeil').disabled=false;$('btnReset').disabled=false;S.phase=2;speichern();nachKippen();
 };
-$('btnReset').onclick=reset;
+$('btnReset').onclick=()=>{reset(true);if($('teil').classList.contains('offen'))$('teilZu').click()};
+function nachKippen(){auftrag('Schritt 1: Realexperiment – Beobachtung','Vergleiche die drei Reagenzgläser beim Kippen. Tippe dann auf das rote Feld: Du kommst direkt zum Feld „Beobachtung“ im eBook. Öffnest du die Simulation danach wieder, geht es hier weiter mit „③ 🔍 Teilchenebene“.',
+    '✎ Notiere deine Beobachtung im eBook im Feld „Beobachtung“.',0)}
 
 /* ================= Teilchenebene ================= */
 const CW=300, CH=300, Rw=8, OH=11;
@@ -316,13 +332,22 @@ function render(w,now){
 let last=0,run=false;
 function loop(now){if(!run)return;const dt=Math.min(.05,(now-(last||now))/1000);last=now;WIN.forEach(w=>{physics(w,dt);render(w,now)});requestAnimationFrame(loop)}
 function setTemp(t){TEMP=t;$('tw').setAttribute('aria-pressed',t>0);$('tk').setAttribute('aria-pressed',t<0)}
-$('tw').onclick=()=>setTemp(20);$('tk').onclick=()=>setTemp(-15);
-$('btnTeil').onclick=()=>{setTemp(-15);WIN.forEach(w=>{if(w.idx===2){assignLattice(w);w.lat=true;w.ord=1}});
-  $('teil').classList.add('offen');$('teil').setAttribute('aria-hidden','false');run=true;last=0;requestAnimationFrame(loop);$('tw').focus()};
-$('teilZu').onclick=()=>{$('teil').classList.remove('offen');$('teil').setAttribute('aria-hidden','true');run=false;
-  auftrag('Schritt 2: Erklärung','Du hast die Teilchenebene untersucht.','✎ Bearbeite im eBook die Auswertung (Aufgaben 1 und 2) im Feld „Auswertung“.')};
+$('tw').onclick=()=>{setTemp(20);speichern()};$('tk').onclick=()=>{setTemp(-15);speichern()};
+$('btnTeil').onclick=()=>{oeffneTeil(-15)};
+function oeffneTeil(temp){setTemp(temp);WIN.forEach(w=>{if(w.idx===2){assignLattice(w);w.lat=true;w.ord=1}});
+  if(temp>0)WIN[2].ord=0;
+  $('teil').classList.add('offen');$('teil').setAttribute('aria-hidden','false');run=true;last=0;requestAnimationFrame(loop);speichern();$('tw').focus()}
+$('teilZu').onclick=()=>{$('teil').classList.remove('offen');$('teil').setAttribute('aria-hidden','true');run=false;speichern();
+  auftrag('Schritt 2: Erklärung','Du hast die Teilchenebene untersucht. Mit „③ 🔍 Teilchenebene“ kannst du sie jederzeit wieder öffnen.','✎ Bearbeite im eBook die Auswertung (Aufgaben 1 und 2) im Feld „Auswertung“.',1)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('teil').classList.contains('offen'))$('teilZu').click()});
 reset();
+// gespeicherten Stand wiederherstellen (z. B. nach dem Neuladen des eBooks)
+(()=>{const st=laden();if(!st||!st.phase)return;
+  S.tubes.forEach((t,i)=>{t.x=BATH_X[i];t.y=215});for(let k=0;k<1000;k++)step(0.01);S.tmin=10;S.phase=st.phase;
+  $('btnKalt').disabled=true;$('btnKipp').disabled=st.phase>=2;$('btnTeil').disabled=st.phase<2;
+  if(st.phase>=2){S.tubes.forEach((t,i)=>{t.x=KIPP_X[i];t.y=60;t.ang=-60});nachKippen()}
+  else auftrag('Schritt 1: Realexperiment','Nach 10 Minuten: Klicke auf <b>„② Herausnehmen und kippen“</b> und beobachte, was in den Reagenzgläsern passiert.','');
+  draw();if(st.phase>=2&&st.teil)oeffneTeil(st.temp>0?20:-15)})();
 </script>
 </body>
 </html>

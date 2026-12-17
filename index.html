@@ -649,7 +649,7 @@ table.mini th{background:#1F5FBF}
 .pdfslot.has{background:#fff!important}
 .linkcard .lc-go,.vidcard .vc-play,.pdfslot .ps-open{background:var(--f)!important;color:#fff!important;border-color:var(--f)!important}
 .vidcard .vc-play{box-shadow:0 6px 16px rgba(31,95,191,.35)!important}
-.wbox{display:flex;gap:12px;margin:12px 0;padding:5px 10px 4px}.pg-body>.wbox:last-child{margin-bottom:0}.wbox>.wb-body{flex:1;min-width:0}.wbox .write{margin:0;background:#fff}.wbox .write+.write{margin-top:10px}.wbox>.ic{width:40px;height:40px}
+.wbox{display:flex;gap:12px;margin:12px 0;padding:5px 10px 4px}.wbox.ziel{animation:zielblink 2.4s ease-out}@keyframes zielblink{0%,40%{box-shadow:0 0 0 4px #f0b400}100%{box-shadow:0 0 0 0 rgba(240,180,0,0)}}.pg-body>.wbox:last-child{margin-bottom:0}.wbox>.wb-body{flex:1;min-width:0}.wbox .write{margin:0;background:#fff}.wbox .write+.write{margin-top:10px}.wbox>.ic{width:40px;height:40px}
 @media print{.wbox{padding:8px 10px}}
 /* ---------- Horizontales Blättern ---------- */
 @media screen{
@@ -2073,8 +2073,14 @@ addEventListener('offline',netState);netState();
 
 /* ---------- Eingebundene Anwendungen im Vollbild-Fenster ---------- */
 const appwin=$('#appwin'),appFrame=$('#appFrame');
-function openApp(url,title,opener){appOpener=opener||null;$('#appTitle').textContent=title;appFrame.src=url;appwin.classList.add('open');document.body.style.overflow='hidden'}
-function closeApp(){appwin.classList.remove('open');document.body.style.overflow='';setTimeout(()=>{appFrame.src='about:blank'},50)}
+/* Die Anwendung bleibt nach dem Schließen geladen: Öffnet man sie wieder, geht es an derselben Stelle weiter. */
+function openApp(url,title,opener){appOpener=opener||null;$('#appTitle').textContent=title;if(appFrame.getAttribute('src')!==url)appFrame.src=url;appwin.classList.add('open');document.body.style.overflow='hidden'}
+function closeApp(){appwin.classList.remove('open');document.body.style.overflow=''}
+/* Anwendung bittet: zurück ins eBook zum n-ten Schreibfeld nach der Anwendungs-Karte (0 = erstes Feld) */
+addEventListener('message',e=>{const d=e.data;if(!d||d.type!=='ebook-feld'||e.source!==appFrame.contentWindow)return;
+  const op=appOpener;closeApp();if(!op)return;
+  const box=$$('.wbox').filter(w=>op.compareDocumentPosition(w)&Node.DOCUMENT_POSITION_FOLLOWING)[d.n|0];if(!box)return;
+  setTimeout(()=>{box.scrollIntoView({behavior:'smooth',block:'center'});box.classList.add('ziel');setTimeout(()=>box.classList.remove('ziel'),2600)},60)});
 /* ---------- Titelfilm: Endlosschleife sicherstellen ---------- */
 (()=>{const v=$('.cover-vid');if(!v)return;const mq=matchMedia('(prefers-reduced-motion: reduce)');
   const play=()=>{if(mq.matches){v.pause();return}const p=v.play();if(p&&p.catch)p.catch(()=>{})};
