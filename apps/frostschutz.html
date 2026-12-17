@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frostschutzmittel – Wasser, Ethanol und Gemisch in der Kältemischung – erstellt von Markus Seitz</title>
+<style>
+:root{--bg:#f3f4f7;--card:#fff;--ink:#1c2230;--muted:#566074;--line:#d7dbe3;--accent:#2b56c6;--hb:#1d5fd0;--write:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px}
+h1{font-size:1.35rem;margin:0}
+h1 .autor{font-weight:400;font-size:1rem;color:var(--muted)}
+.sub{color:var(--muted);margin:2px 0 10px;font-size:.88rem}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:.92rem;padding:7px 11px;border-radius:6px;border:1px solid #aeb5c2;background:#fff;cursor:pointer;color:var(--ink)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible{outline:3px solid #f0b400;outline-offset:2px}
+button.sw[aria-pressed="true"]{background:#e3ebfb;border-color:var(--accent);font-weight:600}
+main{padding:12px 22px;max-width:1150px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h2{font-size:1.08rem;margin:0 0 6px}
+.auftrag{border-left:5px solid var(--accent);background:#f4f7fe}
+.auftrag p{margin:4px 0}
+.ebook{display:block;margin-top:6px;padding:7px 10px;border-radius:6px;background:#fdeceb;border:1px solid #f1b9b3;color:#7a1f16;font-weight:600}
+.ebook[hidden]{display:none}
+#real{width:100%;height:auto;display:block}
+.note{font-size:.78rem;color:var(--muted);margin:4px 0 0;line-height:1.3}
+/* Teilchenebene */
+#teil{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;padding:14px 20px;transform:translateY(100%);visibility:hidden;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s linear .5s}
+#teil.offen{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.ov-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.ov-head h2{margin:0;font-size:1.3rem}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fenster{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.win{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px 10px;text-align:center}
+.win h3{margin:0 0 4px;font-size:1rem}
+.win .t{font-size:.85rem;color:var(--muted);margin-top:4px;min-height:1.3em}
+canvas{display:block;border-radius:6px;background:#f9fbfd;border:1px solid #e3e7ee}
+.legende{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem;align-items:center;justify-content:center}
+.legende span{display:inline-flex;align-items:center;gap:6px}
+.dot{display:inline-block;border-radius:50%;border:1.5px solid #333}
+@media (prefers-reduced-motion:reduce){#teil{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Frostschutzmittel im Scheibenwischwasser <span class="autor">erstellt von Markus Seitz</span></h1>
+  <p class="sub">Wasser, Ethanol und ein Ethanol/Wasser-Gemisch in der Kältemischung – zuerst die Stoffebene (Realexperiment), dann die Teilchenebene.</p>
+  <div class="controls">
+    <button id="btnKalt" class="primary">① In die Kältemischung stellen</button>
+    <button id="btnKipp" class="primary" disabled>② Herausnehmen und kippen</button>
+    <button id="btnTeil" class="primary" disabled>③ 🔍 Teilchenebene</button>
+    <button id="btnReset">↺ Zurücksetzen</button>
+  </div>
+</header>
+<main>
+  <section class="card auftrag" aria-live="polite">
+    <h2 id="aTitel">Schritt 1: Realexperiment</h2>
+    <p id="aText">Klicke auf <b>„① In die Kältemischung stellen“</b>. Die drei Reagenzgläser bleiben ca. 10 Minuten in der Kältemischung (in der Simulation stark verkürzt). Beobachte die Reagenzgläser und die Temperaturen.</p>
+    <span class="ebook" id="aEbook" hidden></span>
+  </section>
+  <section class="card">
+    <h2>Realexperiment</h2>
+    <svg id="real" viewBox="0 0 920 560" role="img" aria-label="Reagenzgläser mit Ethanol, Gemisch und Wasser, Reagenzglasständer und Wanne mit Kältemischung"></svg>
+    <p class="note">Farben nur zur Veranschaulichung – alle Flüssigkeiten sind in Wirklichkeit farblos. Füllhöhe je ca. 2 cm; die Zeit in der Kältemischung ist in der Simulation stark verkürzt.</p>
+  </section>
+</main>
+
+<section id="teil" aria-hidden="true" aria-label="Teilchenebene">
+  <div class="ov-head">
+    <h2>Teilchenebene</h2>
+    <div class="btns">
+      <span style="font-size:.9rem;color:var(--muted)">Temperatur:</span>
+      <button class="sw" id="tw" aria-pressed="true">20 °C (vorher)</button>
+      <button class="sw" id="tk" aria-pressed="false">−15 °C (in der Kältemischung)</button>
+      <label style="font-size:.9rem;display:flex;gap:5px;align-items:center"><input type="checkbox" id="hbOn" checked> Wasserstoffbrücken anzeigen</label>
+      <button id="teilZu" class="primary">✕ Zurück zum Realexperiment</button>
+    </div>
+  </div>
+  <div class="card auftrag">
+    <h2>Schritt 2: Erklärung auf der Teilchenebene</h2>
+    <p>Vergleiche die drei Flüssigkeiten <b>bei 20 °C</b> und <b>in der Kältemischung (−15 °C)</b>. Achte darauf,</p>
+    <p>• wie sich die Teilchen bewegen, &nbsp;• wie die Teilchen angeordnet sind, &nbsp;• zwischen welchen Teilchen sich Wasserstoffbrücken ausbilden.</p>
+    <span class="ebook">✎ Bearbeite nun im eBook die Auswertung (Aufgaben 1 und 2) und schreibe deine Erklärung in das Feld „Auswertung“.</span>
+  </div>
+  <div class="fenster">
+    <div class="win"><h3>① Ethanol</h3><canvas id="c0"></canvas><div class="t" id="s0"></div></div>
+    <div class="win"><h3>② Gemisch</h3><canvas id="c1"></canvas><div class="t" id="s1"></div></div>
+    <div class="win"><h3>③ Wasser</h3><canvas id="c2"></canvas><div class="t" id="s2"></div></div>
+  </div>
+  <div class="card legende">
+    <span><i class="dot" style="width:16px;height:16px;background:#e0412f"></i>O-Atom</span>
+    <span><i class="dot" style="width:10px;height:10px;background:#fff"></i>H-Atom</span>
+    <span><i class="dot" style="width:16px;height:16px;background:#6b717c"></i>CH₃- bzw. CH₂-Gruppe</span>
+    <span><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" stroke="#1d5fd0" stroke-width="2.2" stroke-dasharray="4 3"/></svg>Wasserstoffbrücke</span>
+    <span style="color:var(--muted)">Teilchen stark vergrößert, vereinfachte zweidimensionale Darstellung.</span>
+  </div>
+</section>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+function tween(ms,fn){return new Promise(r=>{if(reduce){fn(1);return r()}const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/ms);fn(p);p<1?requestAnimationFrame(f):r()})(t0)})}
+const fmt=x=>(Math.round(x*10)/10).toFixed(1).replace('.',',').replace('-','−');
+
+/* ================= Stoffebene ================= */
+const TB=-18;                       // Temperatur der Kältemischung
+const TUBES=[
+  {name:'Ethanol', num:'①', col:'#f2b8cf', fp:-114},
+  {name:'Gemisch', num:'②', col:'#dcc9ee', fp:-33},
+  {name:'Wasser',  num:'③', col:'#b9def0', fp:0}
+];
+const RACK_X=[120,220,320], BATH_X=[580,680,780], KIPP_X=[335,545,750];
+const TL=200, TR=17, FILL=48;       // Rohrlänge, Innenradius, Füllhöhe (px)
+let S;                              // Zustand
+function reset(){
+  S={phase:0,tmin:0,tubes:TUBES.map((t,i)=>({...t,x:RACK_X[i],y:150,ang:0,T:20,f:0}))};
+  $('btnKalt').disabled=false;$('btnKipp').disabled=true;$('btnTeil').disabled=true;
+  auftrag('Schritt 1: Realexperiment','Klicke auf <b>„① In die Kältemischung stellen“</b>. Die drei Reagenzgläser bleiben ca. 10 Minuten in der Kältemischung (in der Simulation stark verkürzt). Beobachte die Reagenzgläser und die Temperaturen.','');
+  draw();
+}
+function auftrag(t,txt,eb){$('aTitel').textContent=t;$('aText').innerHTML=txt;const e=$('aEbook');e.hidden=!eb;e.innerHTML=eb||''}
+
+// Innenraum eines Reagenzglases (lokal, Öffnung oben bei y=0)
+const INNER=(()=>{const p=[[-TR,0],[-TR,TL-TR]];for(let k=1;k<18;k++){const a=Math.PI*k/18;p.push([-TR*Math.cos(a),TL-TR+TR*Math.sin(a)])}p.push([TR,TL-TR],[TR,0]);return p})();
+const area=P=>{let s=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];s+=a[0]*b[1]-b[0]*a[1]}return Math.abs(s)/2};
+function clipBelow(P,h){ // Teil des Polygons mit y >= h
+  const out=[];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],ia=a[1]>=h,ib=b[1]>=h;
+    if(ia)out.push(a);if(ia!==ib){const t=(h-a[1])/(b[1]-a[1]);out.push([a[0]+t*(b[0]-a[0]),h])}}return out}
+const VOL=area(clipBelow(INNER,TL-FILL));
+const rot=(P,ang,cx,cy,ox,oy)=>{const c=Math.cos(ang),s=Math.sin(ang);return P.map(([x,y])=>{const u=x-ox,v=y-oy;return [cx+u*c-v*s,cy+u*s+v*c]})};
+const pts=P=>P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+
+function tubeSVG(t,i){
+  const piv=[0,TL/2], ang=t.ang*Math.PI/180, cx=t.x, cy=t.y+TL/2;
+  const W=P=>rot(P,ang,cx,cy,piv[0],piv[1]);
+  let g='';
+  const inner=W(INNER);
+  // Flüssigkeit bzw. Eis
+  const fest=t.f>=0.999;
+  if(fest){ // Eis bleibt in Rohr-Koordinaten an seiner Stelle
+    const ice=W(clipBelow(INNER,TL-FILL));
+    g+=`<polygon points="${pts(ice)}" fill="#e9f5fc" stroke="#8fb9d3" stroke-width="1.2"/>`;
+    g+=iceTex(t,W);
+  }else{
+    let lo=Math.min(...inner.map(p=>p[1])),hi=Math.max(...inner.map(p=>p[1]));
+    for(let k=0;k<40;k++){const m=(lo+hi)/2;area(clipBelow(inner,m))>VOL?lo=m:hi=m}
+    const liq=clipBelow(inner,(lo+hi)/2);
+    g+=`<polygon points="${pts(liq)}" fill="${t.col}"/>`;
+    if(t.f>0){const ice=W(clipBelow(INNER,TL-FILL));g+=`<g opacity="${t.f.toFixed(2)}"><polygon points="${pts(ice)}" fill="#e9f5fc"/>${iceTex(t,W)}</g>`}
+  }
+  // Glas
+  const outer=W([[-TR-2,-4],[-TR-2,TL-TR],...INNER.slice(2,-2).map(([x,y])=>[x*(TR+2)/TR,TL-TR+(y-(TL-TR))*(TR+2)/TR]),[TR+2,TL-TR],[TR+2,-4]]);
+  g+=`<polyline points="${pts(outer)}" fill="none" stroke="#3a3f48" stroke-width="3" stroke-linejoin="round"/>`;
+  const lip=W([[-TR-6,-4],[-TR-2,-4]]),lip2=W([[TR+2,-4],[TR+6,-4]]);
+  g+=`<polyline points="${pts(lip)}" stroke="#3a3f48" stroke-width="3"/><polyline points="${pts(lip2)}" stroke="#3a3f48" stroke-width="3"/>`;
+  // Beschriftung und Temperatur
+  const top=t.y-12+(-t.ang/60)*52;
+  g+=`<text x="${cx}" y="${top-22}" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2230">${t.num} ${t.name}</text>`;
+  g+=`<g><rect x="${cx-34}" y="${top-14}" width="68" height="20" rx="4" fill="#1c2230"/><text x="${cx}" y="${top+1}" text-anchor="middle" font-size="13" font-weight="700" fill="#7CFC9A" font-family="ui-monospace,Menlo,monospace">${fmt(t.T)} °C</text></g>`;
+  return g;
+}
+function iceTex(t,W){ // Kristall-Linien
+  let s='';const L=[[-12,TL-40,-2,TL-30],[4,TL-44,13,TL-33],[-8,TL-22,3,TL-14],[6,TL-24,-2,TL-12],[-14,TL-30,-6,TL-38],[10,TL-16,2,TL-24],[-4,TL-42,4,TL-36]];
+  L.forEach(([a,b,c,d])=>{const p=W([[a,b],[c,d]]);s+=`<polyline points="${pts(p)}" stroke="#ffffff" stroke-width="2"/><polyline points="${pts(p)}" stroke="#a9cbe0" stroke-width=".8"/>`});
+  return s;
+}
+function rackSVG(){
+  return `<rect x="70" y="230" width="300" height="10" rx="2" fill="#d4a86a" stroke="#3a3f48" stroke-width="2"/>
+    <rect x="70" y="330" width="300" height="10" rx="2" fill="#d4a86a" stroke="#3a3f48" stroke-width="2"/>
+    <rect x="62" y="222" width="10" height="130" fill="#d4a86a" stroke="#3a3f48" stroke-width="2"/>
+    <rect x="368" y="222" width="10" height="130" fill="#d4a86a" stroke="#3a3f48" stroke-width="2"/>
+    <text x="220" y="378" text-anchor="middle" font-size="13" fill="#566074">Reagenzglasständer</text>`;
+}
+const ICE=(()=>{const a=[];let s=7;const r=()=>(s=(s*9301+49297)%233280)/233280;for(let k=0;k<70;k++)a.push([500+r()*360,370+r()*120,7+r()*7,r()*90]);return a})();
+function bathBack(){
+  let s=`<rect x="490" y="355" width="380" height="150" fill="#cfe7f5"/>`;
+  ICE.forEach(([x,y,w,a])=>s+=`<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${w.toFixed(0)}" fill="#f2f9fd" stroke="#7fb0cf" stroke-width="1" transform="rotate(${a.toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`);
+  return s;
+}
+function bathFront(){
+  return `<rect x="490" y="355" width="380" height="150" fill="#bfe0f2" opacity=".35"/>
+    <polyline points="488,300 488,507 872,507 872,300" fill="none" stroke="#3a3f48" stroke-width="3"/>
+    <text x="680" y="530" text-anchor="middle" font-size="13" fill="#566074">Wanne mit Kältemischung (Eis + Kochsalz)</text>
+    <g transform="translate(860 250)"><rect x="-6" y="0" width="12" height="190" rx="6" fill="#fff" stroke="#3a3f48" stroke-width="2"/>
+    <circle cx="0" cy="196" r="10" fill="#d33" stroke="#3a3f48" stroke-width="2"/><rect x="-2.5" y="150" width="5" height="46" fill="#d33"/></g>
+    <rect x="500" y="472" width="84" height="24" rx="4" fill="#fff" stroke="#3a3f48"/><text x="542" y="489" text-anchor="middle" font-size="14" font-weight="700">${fmt(TB)} °C</text>`;
+}
+function draw(){
+  let s=bathBack()+rackSVG();
+  S.tubes.forEach((t,i)=>s+=tubeSVG(t,i));
+  s+=bathFront();
+  s+=`<text x="20" y="545" font-size="15" font-weight="700" fill="#1c2230">Zeit in der Kältemischung: ${Math.round(S.tmin)} min</text>`;
+  $('real').innerHTML=s;
+}
+// Abkühlung: Newton; Wasser bleibt beim Erstarren bei 0 °C
+function step(dt){ // dt in Minuten
+  S.tubes.forEach(t=>{
+    const k=0.25;
+    if(t.T<=t.fp+1e-9 && t.f<1){ t.T=t.fp; t.f=Math.min(1,t.f+dt*(t.fp-TB)/72); }
+    else { t.T+= -k*(t.T-TB)*dt; if(t.T<t.fp && t.f<1) t.T=t.fp; }
+  });
+}
+$('btnKalt').onclick=async()=>{
+  $('btnKalt').disabled=true;$('btnReset').disabled=true;
+  auftrag('Schritt 1: Realexperiment','Die Reagenzgläser werden in die Kältemischung gestellt …','');
+  // in die Wanne stellen
+  const st=S.tubes.map(t=>[t.x,t.y]);
+  await tween(1600,p=>{const e=ease(p);S.tubes.forEach((t,i)=>{t.x=st[i][0]+(BATH_X[i]-st[i][0])*e;t.y=st[i][1]+(215-st[i][1])*e-Math.sin(Math.PI*e)*90});draw()});
+  auftrag('Schritt 1: Realexperiment','Die Reagenzgläser kühlen in der Kältemischung ab. Beobachte die Temperaturen und die Flüssigkeiten in den Reagenzgläsern.','');
+  // 10 Minuten in ca. 14 s
+  await new Promise(res=>{let last=performance.now();(function f(now){const dt=Math.min(.1,(now-last)/1000)*(10/14);last=now;
+    const n=Math.min(dt,10-S.tmin);S.tmin+=n;for(let k=0;k<5;k++)step(n/5);draw();S.tmin<10-1e-6?requestAnimationFrame(f):res()})(last)});
+  $('btnKipp').disabled=false;$('btnReset').disabled=false;
+  auftrag('Schritt 1: Realexperiment','Nach 10 Minuten: Klicke auf <b>„② Herausnehmen und kippen“</b> und beobachte, was in den Reagenzgläsern passiert.','');
+};
+$('btnKipp').onclick=async()=>{
+  $('btnKipp').disabled=true;$('btnReset').disabled=true;
+  const st=S.tubes.map(t=>[t.x,t.y]);
+  await tween(1400,p=>{const e=ease(p);S.tubes.forEach((t,i)=>{t.x=st[i][0]+(KIPP_X[i]-st[i][0])*e;t.y=st[i][1]+(60-st[i][1])*e});draw()});
+  await tween(1500,p=>{S.tubes.forEach(t=>t.ang=-60*ease(p));draw()});
+  $('btnTeil').disabled=false;$('btnReset').disabled=false;
+  auftrag('Schritt 1: Realexperiment – Beobachtung','Vergleiche die drei Reagenzgläser beim Kippen. Du kannst das Experiment mit <b>„↺ Zurücksetzen“</b> wiederholen.',
+    '✎ Notiere deine Beobachtung im eBook im Feld „Beobachtung“. Klicke danach auf „③ 🔍 Teilchenebene“.');
+};
+$('btnReset').onclick=reset;
+
+/* ================= Teilchenebene ================= */
+const CW=300, CH=300, Rw=8, OH=11;
+const COLS={O:'#e0412f',H:'#ffffff',C:'#6b717c'};
+// lokale Geometrie (Atom: [x,y,r,Art]); Wasser: H-O-H 104,5°
+const W_GEO=[[0,0,Rw,'O'],[OH,0,4.6,'H'],[OH*Math.cos(-1.824),OH*Math.sin(-1.824),4.6,'H']];
+const E_GEO=[[-24,5,9,'C'],[-9,-4,9,'C'],[5,5,Rw,'O'],[15,-1,4.6,'H']];
+function makeWin(idx,nE,nW){
+  const cv=$('c'+idx),dpr=Math.max(1,window.devicePixelRatio||1);
+  cv.width=CW*dpr;cv.height=CH*dpr;cv.style.width=CW+'px';cv.style.height=CH+'px';
+  const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
+  const M=[];let s=idx*977+11;const r=()=>(s=(s*9301+49297)%233280)/233280;
+  const add=(type)=>{for(let k=0;k<200;k++){const x=20+r()*(CW-40),y=20+r()*(CH-40);
+    if(M.every(m=>Math.hypot(m.x-x,m.y-y)>(m.type==='e'||type==='e'?30:21))){M.push({type,x,y,a:r()*6.28,vx:0,vy:0,va:0});return}}
+    M.push({type,x:20+r()*(CW-40),y:20+r()*(CH-40),a:r()*6.28,vx:0,vy:0,va:0})};
+  for(let k=0;k<nE;k++)add('e');for(let k=0;k<nW;k++)add('w');
+  return {ctx,M,ord:0,lat:null,idx};
+}
+const WIN=[makeWin(0,24,0),makeWin(1,11,34),makeWin(2,0,56)];
+let TEMP=20;   // Anzeige-Temperatur der Teilchenebene
+// Eisgitter für Wasser (vereinfachte quadratische Anordnung, jedes O mit 4 Wasserstoffbrücken)
+const GAP=34;
+function latSites(n){const s=[];const nx=Math.floor((CW-20)/GAP),ny=Math.ceil(n/nx);const ox=(CW-(nx-1)*GAP)/2,oy=(CH-(ny-1)*GAP)/2;
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)if(s.length<n)s.push([ox+i*GAP,oy+j*GAP]);return s}
+function assignLattice(w){
+  const sites=latSites(w.M.length),free=sites.map((_,i)=>i);
+  w.M.forEach(m=>{let b=0,bd=1e9;free.forEach((si,k)=>{const d=Math.hypot(sites[si][0]-m.x,sites[si][1]-m.y);if(d<bd){bd=d;b=k}});m.lx=sites[free[b]][0];m.ly=sites[free[b]][1];free.splice(b,1);m.la=0.13});
+}
+function atoms(m,dx=0,dy=0){const G=m.type==='w'?W_GEO:E_GEO,c=Math.cos(m.a),s=Math.sin(m.a);return G.map(([x,y,r,k])=>[m.x+dx+x*c-y*s,m.y+dy+x*s+y*c,r,k])}
+function physics(w,dt){
+  const sp=Math.sqrt((TEMP+273)/293);         // Teilchengeschwindigkeit ~ Wurzel der absoluten Temperatur
+  const M=w.M, frozen=w.ord>0;
+  M.forEach(m=>{
+    m.vx+= (Math.random()-.5)*160*sp*dt; m.vy+=(Math.random()-.5)*160*sp*dt; m.va+=(Math.random()-.5)*14*sp*dt;
+    const vmax=34*sp*(TEMP<0?0.55:1);
+    const v=Math.hypot(m.vx,m.vy); if(v>vmax){m.vx*=vmax/v;m.vy*=vmax/v}
+    m.va=Math.max(-2.2*sp,Math.min(2.2*sp,m.va));
+  });
+  M.forEach(m=>{m.x+=m.vx*dt;m.y+=m.vy*dt;m.a+=m.va*dt});
+  // Stöße auf Atomebene (Teilchen dürfen sich nicht überlappen)
+  for(let it=0;it<2;it++){
+    const A=M.map(m=>atoms(m));
+    for(let i=0;i<M.length;i++)for(let j=i+1;j<M.length;j++){const a=M[i],b=M[j];if(Math.hypot(b.x-a.x,b.y-a.y)>64)continue;
+      A[i].forEach(p=>A[j].forEach(q=>{const dx=q[0]-p[0],dy=q[1]-p[1],d=Math.hypot(dx,dy)||.01,R=p[2]+q[2]+1.5;
+        if(d<R){const f=(R-d)/d*.5,ux=dx/d,uy=dy/d;a.x-=dx*f;a.y-=dy*f;b.x+=dx*f;b.y+=dy*f;
+          const rv=(b.vx-a.vx)*ux+(b.vy-a.vy)*uy;if(rv<0){a.vx+=rv*ux*.9;a.vy+=rv*uy*.9;b.vx-=rv*ux*.9;b.vy-=rv*uy*.9}}}))}
+  }
+  M.forEach(m=>{atoms(m).forEach(([x,y,r])=>{
+    if(x<r){m.x+=r-x;m.vx=Math.abs(m.vx)}if(x>CW-r){m.x-=x-(CW-r);m.vx=-Math.abs(m.vx)}
+    if(y<r){m.y+=r-y;m.vy=Math.abs(m.vy)}if(y>CH-r){m.y-=y-(CH-r);m.vy=-Math.abs(m.vy)}})});
+  // Erstarren nur beim reinen Wasser
+  const ziel=(w.idx===2&&TEMP<0)?1:0;
+  if(ziel===1&&!w.lat){assignLattice(w);w.lat=true}
+  w.ord+= (ziel-w.ord)*Math.min(1,dt*0.9);
+  if(ziel===0&&w.ord<0.02){w.ord=0;w.lat=null}
+}
+function render(w,now){
+  const ctx=w.ctx;ctx.clearRect(0,0,CW,CH);
+  const o=ease(Math.min(1,Math.max(0,w.ord)));
+  // Darstellungsposition: Mischung aus freier Bewegung und Gitterplatz (mit kleiner Schwingung)
+  const P=w.M.map((m,k)=>{if(!w.lat||o<=0)return {m,x:m.x,y:m.y,a:m.a};
+    const vib=1.2;const lx=m.lx+Math.sin(now*.006+k)*vib,ly=m.ly+Math.cos(now*.0053+k*1.7)*vib;
+    let da=((m.la-m.a)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;
+    return {m,x:m.x+(lx-m.x)*o,y:m.y+(ly-m.y)*o,a:m.a+da*o}});
+  const A=P.map(p=>atoms({type:p.m.type,x:p.x,y:p.y,a:p.a}));
+  // Wasserstoffbrücken: H eines Teilchens – O eines anderen Teilchens
+  if($('hbOn').checked){
+    ctx.save();ctx.strokeStyle='#1d5fd0';ctx.lineWidth=2;ctx.setLineDash([4,3]);
+    A.forEach((aa,i)=>aa.forEach(h=>{if(h[3]!=='H')return;let best=null,bd=1e9;
+      A.forEach((bb,j)=>{if(i===j)return;bb.forEach(oo=>{if(oo[3]!=='O')return;const d=Math.hypot(oo[0]-h[0],oo[1]-h[1]);if(d<bd){bd=d;best=oo}})});
+      if(best&&bd<26&&bd>6){ctx.beginPath();ctx.moveTo(h[0],h[1]);ctx.lineTo(best[0],best[1]);ctx.stroke()}}));
+    ctx.restore();
+  }
+  // Bindungen und Atome
+  A.forEach((aa,i)=>{const t=P[i].m.type;ctx.strokeStyle='#3a3f48';ctx.lineWidth=3;
+    const pairs=t==='w'?[[0,1],[0,2]]:[[0,1],[1,2],[2,3]];
+    pairs.forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(aa[a][0],aa[a][1]);ctx.lineTo(aa[b][0],aa[b][1]);ctx.stroke()});
+    aa.forEach(([x,y,r,k])=>{ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=COLS[k];ctx.fill();ctx.lineWidth=1.3;ctx.strokeStyle='#2b2f36';ctx.stroke()});
+  });
+  const txt=$('s'+w.idx);
+  const zust=w.idx===2?(o>0.95?'Eis (fest)':(o>0.05?'erstarrt …':'flüssig')):'flüssig';
+  txt.textContent=`${TEMP>0?'20 °C':'−15 °C'} · ${zust}`;
+}
+let last=0,run=false;
+function loop(now){if(!run)return;const dt=Math.min(.05,(now-(last||now))/1000);last=now;WIN.forEach(w=>{physics(w,dt);render(w,now)});requestAnimationFrame(loop)}
+function setTemp(t){TEMP=t;$('tw').setAttribute('aria-pressed',t>0);$('tk').setAttribute('aria-pressed',t<0)}
+$('tw').onclick=()=>setTemp(20);$('tk').onclick=()=>setTemp(-15);
+$('btnTeil').onclick=()=>{setTemp(-15);WIN.forEach(w=>{if(w.idx===2){assignLattice(w);w.lat=true;w.ord=1}});
+  $('teil').classList.add('offen');$('teil').setAttribute('aria-hidden','false');run=true;last=0;requestAnimationFrame(loop);$('tw').focus()};
+$('teilZu').onclick=()=>{$('teil').classList.remove('offen');$('teil').setAttribute('aria-hidden','true');run=false;
+  auftrag('Schritt 2: Erklärung','Du hast die Teilchenebene untersucht.','✎ Bearbeite im eBook die Auswertung (Aufgaben 1 und 2) im Feld „Auswertung“.')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('teil').classList.contains('offen'))$('teilZu').click()});
+reset();
+</script>
+</body>
+</html>
