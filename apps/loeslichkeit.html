@@ -123,8 +123,9 @@ th{background:#f0f2f6}
 #abCard.stift.finger #abInk{touch-action:none}
 #abCard.stift .ab-sheet textarea,#abCard.stift .ab-sheet input{pointer-events:none}
 .ab-kopf{font-size:15px;margin-bottom:14px}
-.ab-k1{display:grid;grid-template-columns:185px 1fr auto;border-bottom:1px solid #a6a6a6;padding-bottom:2px}
-.ab-k2{display:grid;grid-template-columns:120px 1fr;padding-top:2px}
+.ab-k1{display:grid;grid-template-columns:185px 1fr 185px;border-bottom:1px solid #a6a6a6;padding-bottom:2px}
+.ab-k2{display:grid;grid-template-columns:185px 1fr 185px;padding-top:2px}
+.ab-k1 > span:nth-child(2),.ab-k2 > span:nth-child(2){text-align:center}.ab-k1 > .r{text-align:right}
 .ab-namen{display:flex;gap:16px;margin:0 0 12px}
 .ab-namen label{display:flex;align-items:baseline;gap:6px;flex:1}
 .ab-namen label:first-child{flex:2}
@@ -311,12 +312,7 @@ body.ov-offen #abCard.offen{overflow:hidden}
         <article class="ab-sheet" id="abSheet">
           <div class="ab-kopf">
             <div class="ab-k1"><span>Chemie Klasse 10</span><span>Organische Chemie</span><span class="r">Stz</span></div>
-            <div class="ab-k2"><span>Aufgaben:</span><span>Löslichkeit organischer Stoffe</span></div>
-          </div>
-          <div class="ab-namen">
-            <label>Name: <input class="abf" data-id="name" autocomplete="off"></label>
-            <label>Klasse: <input class="abf" data-id="klasse" autocomplete="off"></label>
-            <label>Datum: <input class="abf" data-id="datum" autocomplete="off"></label>
+            <div class="ab-k2"><span>Aufgaben:</span><span>Löslichkeit organischer Stoffe</span><span></span></div>
           </div>
           <h3 class="ab-t0">Löslichkeit – mischen sich organische Stoffe mit Wasser oder mit Benzin?</h3>
           <p class="ab-txt">Manche organischen Stoffe mischen sich mit Wasser, andere mit Benzin, manche mit beidem. Mit der Simulation untersuchst du, wovon die Löslichkeit eines Stoffs abhängt und welche zwischenmolekularen Wechselwirkungen dafür verantwortlich sind.</p>
