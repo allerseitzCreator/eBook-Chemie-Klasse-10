@@ -3030,5 +3030,7 @@ $('#restoreIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{co
 $('#resetAll').onclick=()=>{openDrawer(false);sheet('Alles löschen?','Wirklich alle Einträge, Fotos und Aufnahmen auf diesem Gerät löschen? Das lässt sich <b>nicht</b> rückgängig machen.',null,{label:'Ja, alles löschen',fn:async()=>{for(const k of await allKeys())await del(k);location.reload()}})};
 })();
 </script>
+<!-- Anonyme Nutzungsstatistik (GoatCounter, ohne Cookies) -->
+<script data-goatcounter="https://allerseitz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
